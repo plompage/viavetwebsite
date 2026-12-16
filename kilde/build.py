@@ -508,7 +508,7 @@ blikunde = """
 <noscript><div class="svar"><p>Skjemaet trenger JavaScript. Du kan også sende en e-post til <a href="{{MAIL}}">{{EPOST}}</a>, så svarer vi med en invitasjon.</p></div></noscript>
 <div class="gang" id="kunde-gang"><p class="merke" id="kunde-gang-tekst" role="status">Steg 1 av 3</p><ol aria-hidden="true"><li></li><li></li><li></li></ol></div>
 
-<form id="kunde-skjema" novalidate data-epost="{{EPOST}}" data-endepunkt="">
+<form id="kunde-skjema" novalidate data-epost="{{EPOST}}">
 
 <div class="trinn">
 <h2 tabindex="-1">Fortell om praksisen</h2>
@@ -543,8 +543,9 @@ blikunde = """
 <input id="k-mobil" name="mobil" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next"></div>
 <div class="tekstfelt"><label for="k-praksis">Praksis eller foretak <small>(valgfritt)</small></label>
 <input id="k-praksis" name="praksis" type="text" autocomplete="organization" enterkeyhint="send"></div>
+<div class="lese" aria-hidden="true"><label for="k-kontroll">La dette feltet stå tomt</label><input id="k-kontroll" name="kontrollfelt" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="videre"><button class="knapp" type="submit" id="kunde-send">Send og få invitasjon</button><button class="tilbake" type="button">Tilbake</button></div>
-<p class="trygg">Du betaler ingenting nå, og ingenting trekkes automatisk. Vi bruker opplysningene til å sette opp tilgangen din og svare deg, ikke til noe annet.</p>
+<p class="trygg">Du betaler ingenting nå, og ingenting trekkes automatisk. Svarene sendes til ViaVet og lagres på en server i Sverige. Vi bruker dem til å sette opp tilgangen din og svare deg, ikke til noe annet.</p>
 </div>
 </form>
 
@@ -552,7 +553,7 @@ blikunde = """
 <div id="ferdig-epost">
 <p class="merke">Ett trykk igjen</p>
 <h2 tabindex="-1">Send e-posten som åpnet seg</h2>
-<p>E-postprogrammet ditt skal ha åpnet en ferdig utfylt e-post til {{EPOST}}. Trykk send der, så svarer vi med en invitasjon.</p>
+<p>Vi fikk ikke sendt bestillingen direkte. E-postprogrammet ditt skal i stedet ha åpnet en ferdig utfylt e-post til {{EPOST}}. Trykk send der, så svarer vi med en invitasjon.</p>
 <div class="boks"><h3>Åpnet det seg ingen e-post?</h3>
 <p>Kopier meldingen og send den til <a href="mailto:{{EPOST}}">{{EPOST}}</a> fra e-posten du vanligvis bruker.</p>
 <pre id="kunde-melding" tabindex="0"></pre>
@@ -561,8 +562,8 @@ blikunde = """
 </div>
 <div id="ferdig-direkte" hidden>
 <p class="merke">Mottatt</p>
-<h2 tabindex="-1">Takk, vi har fått svarene dine</h2>
-<p>Du får en invitasjon på e-post.</p>
+<h2 tabindex="-1">Takk, bestillingen er mottatt</h2>
+<p>Vi setter opp tilgangen din og sender en invitasjon på e-post.</p>
 </div>
 <p>Invitasjonen sendes til <strong id="ferdig-adresse"></strong>. <button class="tilbake" type="button" id="kunde-endre">Endre svarene</button></p>
 </div>

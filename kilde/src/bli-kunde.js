@@ -1,13 +1,19 @@
-/* Bli kunde: tre korte steg som ender i en ferdig utfylt melding.
-   Ingenting lagres i nettleseren, og ingenting sendes før brukeren selv sender. */
+/* Bli kunde: tre korte steg. Bestillingen sendes til ViaVet og vises på adminsiden.
+   Når ikke sendingen fram, lages en ferdig utfylt e-post i stedet. Ingenting lagres i nettleseren. */
 (function () {
   var skjema = document.getElementById('kunde-skjema');
   if (!skjema) return;
   document.documentElement.classList.add('js');
 
   var EPOST = skjema.dataset.epost;
-  // Når appen får eget mottak for påmeldinger, settes adressen i data-endepunkt. Da sendes svarene direkte.
-  var ENDEPUNKT = skjema.dataset.endepunkt || '';
+  // Mottaket er funksjonen ny_bestilling i databasen til ViaVet. Nøkkelen er den åpne nøkkelen som også står i appen:
+  // den kan bare legge inn en bestilling, ikke lese eller endre noe.
+  // Bare de ekte adressene sender til den ekte databasen. Alle andre adresser, og ?test=1, sender til testdatabasen.
+  var EKTE_ADRESSER = ['viavet.no', 'www.viavet.no', 'plompage.github.io'];
+  var ER_TEST = EKTE_ADRESSER.indexOf(location.hostname) < 0 || /[?&]test=1(&|$)/.test(location.search);
+  var MOTTAK = ER_TEST
+    ? { adresse: 'https://mmfgmayxrgaqtzkhtovu.supabase.co', nokkel: 'sb_publishable_x97kpHLbWo1lC4bgtcs8Ag_5ciIZ3ie' }
+    : { adresse: 'https://tqevdxcoiotqxascdbxj.supabase.co', nokkel: 'sb_publishable_j1oPE5y9maDECOlNxyPxyg_RNAm9fJ_' };
   var trinn = Array.prototype.slice.call(skjema.querySelectorAll('.trinn'));
   var ferdig = document.getElementById('kunde-ferdig');
   var gang = document.getElementById('kunde-gang');
@@ -115,19 +121,24 @@
     ferdig.scrollIntoView({ block: 'start' });
   }
 
+  var sender = false;
   function send() {
+    if (sender) return;
     var s = svar();
-    if (ENDEPUNKT && window.fetch) {
-      var knapp = document.getElementById('kunde-send');
-      knapp.disabled = true; knapp.textContent = 'Sender …';
-      fetch(ENDEPUNKT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(s) })
-        .then(function (r) { if (!r.ok) throw new Error(); visFerdig(true); })
-        .catch(function () { window.location.href = epostlenke(s); visFerdig(false); })
-        .then(function () { knapp.disabled = false; knapp.textContent = 'Send og få invitasjon'; });
-      return;
-    }
-    window.location.href = epostlenke(s);
-    visFerdig(false);
+    function reserve() { window.location.href = epostlenke(s); visFerdig(false); }
+    if (!window.fetch) return reserve();
+    var knapp = document.getElementById('kunde-send'), tekst = knapp.textContent;
+    sender = true; knapp.disabled = true; knapp.textContent = 'Sender …';
+    var data = { navn: s.navn, epost: s.epost, mobil: s.mobil, praksis: s.praksis, vet: s.vet, dyr: s.dyr,
+      regnskap: s.regnskap, kundeliste: s.kundeliste, kilde: 'viavet.no/bli-kunde', nettsted: felt('k-kontroll') };
+    var avbryt = window.AbortController ? new AbortController() : null;
+    var klokke = setTimeout(function () { if (avbryt) avbryt.abort(); }, 8000);
+    fetch(MOTTAK.adresse + '/rest/v1/rpc/ny_bestilling', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': MOTTAK.nokkel },
+      body: JSON.stringify({ d: data }), signal: avbryt ? avbryt.signal : undefined
+    }).then(function (r) { if (!r.ok) throw new Error('avvist'); visFerdig(true); })
+      .catch(reserve)
+      .then(function () { clearTimeout(klokke); sender = false; knapp.disabled = false; knapp.textContent = tekst; });
   }
 
   skjema.addEventListener('submit', function (e) {

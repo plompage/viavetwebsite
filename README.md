@@ -21,7 +21,7 @@ Appen blir liggende på https://plompage.github.io/vet-oppdrag/. «Logg inn» p�
 
 - [ ] **post@viavet.no finnes og leses.** Alle knappene «Be om prøvetilgang» åpner en e-post dit.
 - [x] **Prisen:** bestemt 16.12.2026. Ordinært 890 kr per måned (850, 798 og 689 kr per måned ved 3, 6 og 12 måneder). Lanseringspris 50 % i to år, vist med ordinær pris overstrøket.
-- [ ] **Bli kunde** (`bli-kunde/`): skjemaet lager en ferdig utfylt e-post til post@viavet.no. Ingenting sendes før brukeren selv sender e-posten. Sjekk at teksten om hva som skjer etterpå stemmer med hvordan du faktisk tar imot nye kunder.
+- [ ] **Bli kunde** (`bli-kunde/`): skjemaet sender bestillingen til ViaVet, der den vises på adminsiden. Når ikke sendingen fram, lages en ferdig utfylt e-post til post@viavet.no i stedet. Adressen `bli-kunde/?test=1` sender til testdatabasen. Sjekk at teksten om hva som skjer etterpå stemmer med hvordan du faktisk tar imot nye kunder.
 - [ ] **90 dager** tilgang etter prøveperioden, og sletting fra sikkerhetskopier innen 90 dager.
 - [ ] **Sikkerhetskopi:** siden sier «minst én gang i måneden» og at gjenoppretting testes. Ta første test før siden går ut.
 - [ ] **Sammenligningen med Dyrejournal** (`viavet-eller-dyrejournal/`). Tallene er fra nettsidene deres 03.12.2026. Les gjennom, og kontroller dem på nytt hver tredje måned. Sammenlignende reklame må være korrekt og etterprøvbar.
