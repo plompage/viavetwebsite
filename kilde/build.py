@@ -108,12 +108,12 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 # ---------- Forsiden ----------
 FAQ = [
     ("Hva er ViaVet?", "ViaVet er et journalsystem for veterinærer som jobber med produksjonsdyr ute hos bonden. Du registrerer dyr, diagnose, legemidler og tjenester på telefonen under besøket. Når besøket er fullført, er journalen skrevet, rapporten til Dyrehelseportalen klar til å kopieres inn, og fakturagrunnlaget ligger klart for regnskapet."),
-    ("Hva koster ViaVet?", f"Ordinær pris er {PRIS} kr per veterinær per måned, eks. mva. Nå er det lanseringspris: {LANS} kr per måned i to år. Betaler du for 12 måneder om gangen, er lanseringsprisen 4 134 kr per år (ordinært 8 268 kr). Etter to år betaler du ordinær pris slik den er da. Alle funksjoner er med, og regnskapsføreren får egen bruker uten kostnad. De første 30 dagene er gratis, uten kort."),
+    ("Hva koster ViaVet?", f"Ordinær pris er {PRIS} kr per veterinær per måned, eks. mva. Nå er det lanseringspris: {LANS} kr per måned i to år. Betaler du for 12 måneder om gangen, er lanseringsprisen 4 134 kr per år (ordinært 8 268 kr). Etter to år betaler du ordinær pris slik den er da. Alle funksjoner er med, og regnskapsføreren får egen bruker uten kostnad. De første 30 dagene er gratis, og du trenger ikke oppgi betalingskort."),
     ("Virker det uten dekning?", "Ja. Uten nett lagres alt på telefonen og sendes når dekningen er tilbake. Du kan starte besøk, skrive journal og fullføre oppdrag i et fjøs uten mobilsignal."),
     ("Må jeg installere noe?", "Nei. ViaVet åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC. På telefonen legger du det på hjemskjermen, så starter det som en vanlig app."),
-    ("Er ViaVet koblet direkte til Dyrehelseportalen?", "Ikke ennå. ViaVet lager rapporten med én rad per legemiddel per dyr, og du kopierer den inn i Dyrehelseportalen med ett trykk. En direkte kobling er noe vi arbeider for å få på plass."),
+    ("Er ViaVet koblet direkte til Dyrehelseportalen?", "Ikke ennå. ViaVet lager rapporten med én rad per legemiddel per dyr, og du kopierer den inn i Dyrehelseportalen med ett trykk. Vi arbeider for å få til en direkte kobling."),
     ("Hvilke regnskapsprogram virker ViaVet med?", "Ordrefilen lages i dag for Duett, og kundelisten importeres fra Duett slik at kundenumrene er like begge steder. Journal, rapport og fakturagrunnlag virker uansett hvilket program du bruker. Si fra hva du bruker, så ser vi på det."),
-    ("Hvem kan lese journalene?", "Bare veterinærene i praksisen, med journalpassordet. Journalene krypteres på telefonen før de sendes, så verken regnskapsføreren eller vi som lager ViaVet kan lese dem."),
+    ("Hvem kan lese journalene?", "Bare du. Hver veterinær har tilgang til sine egne journaler, og ingen andre kan lese dem. Det gjelder også regnskapsføreren og oss i Daltek. ViaVet følger kravene i forskrift om journal for dyrehelsepersonell og personvernreglene (GDPR)."),
     ("Hva skjer etter 30 dager?", "Du får beskjed før prøveperioden er over. Vil du fortsette, velger du hvordan du vil betale. Vil du ikke, trekkes ingenting, og du kan logge inn og hente ut det du har lagt inn i 90 dager."),
     ("Får jeg med meg dataene hvis jeg slutter?", "Ja. Du laster ned alt selv, når som helst, på mobil, nettbrett og PC, uten å bestille eller betale for det: en full kopi og et lesbart journalutdrag per kunde. Journalene skal oppbevares i ti år, også om du bytter system eller legger ned praksisen."),
     ("Hvem står bak?", "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026."),
@@ -123,7 +123,7 @@ faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "a
 app_ld = {"@type": "SoftwareApplication", "@id": BASE + "#app", "name": "ViaVet", "applicationCategory": "BusinessApplication",
           "applicationSubCategory": "Journalsystem for veterinærer", "operatingSystem": "Web, iOS, Android, macOS, Windows",
           "inLanguage": "nb", "url": BASE, "image": BASE + "bilder/deling.png",
-          "description": "Journalsystem for produksjonsdyrveterinærer. Journal, rapport til Dyrehelseportalen og fakturagrunnlag er klare når besøket er fullført.",
+          "description": "Journalsystem for produksjonsdyrveterinærer. Du registrerer på telefonen under besøket, og ViaVet lager journal, rapport til Dyrehelseportalen og fakturagrunnlag.",
           "audience": {"@type": "Audience", "audienceType": "Veterinærer i produksjonsdyrpraksis"},
           "featureList": ["Journal per dyr med øremerke", "Rapport til Dyrehelseportalen", "Fakturagrunnlag og ordrefil til Duett", "Virker uten dekning", "DVP-besøk og avtaler", "Semin for Geno", "Vakt og vaktlag", "Egen bruker for regnskapsfører"],
           "offers": {"@type": "Offer", "price": LANS, "priceCurrency": "NOK", "description": f"Lanseringspris per veterinær per måned i to år, eks. mva. Ordinær pris er {PRIS} kr. 30 dager gratis."},
@@ -133,15 +133,15 @@ forside = """
 <section class="apning"><div class="innhold">
 <div>
 <p class="hvem">Journalsystem for produksjonsdyrveterinærer</p>
-<h1>Ferdig når du kjører fra gården</h1>
-<p class="ingress">ViaVet samler inn alt mens du står i fjøset. Når du trykker Fullfør, er journalen skrevet, rapporten til Dyrehelseportalen klar og fakturagrunnlaget på plass.</p>
+<h1>Journal, rapport og fakturagrunnlag fra samme registrering</h1>
+<p class="ingress">Du registrerer dyr, behandling og tjenester på telefonen under besøket. ViaVet bruker opplysningene i journalen, i rapporten til Dyrehelseportalen og i fakturagrunnlaget.</p>
 <div class="valg"><a class="knapp" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a><a class="lenke-lys" href="#dagen">Se en arbeidsdag</a></div>
-<p class="under">30 dager gratis med alle funksjoner. Uten kort.</p>
+<p class="under">Alle funksjoner er med i prøveperioden. Du trenger ikke oppgi betalingskort.</p>
 </div>
 <div class="besok" data-besok aria-label="Eksempel: ett besøk blir til journal, rapport og fakturagrunnlag">
 <div class="skjerm">
 <p class="gard">Nordre Haugen gård</p>
-<p class="sted" data-status>Kl. 09:41: alt er ferdig</p>
+<p class="sted" data-status>Kl. 09:41: besøket er fullført</p>
 <ol class="steg">
 <li>Start besøk<small>Grunnhonorar og kjøring legges på</small></li>
 <li><span class="merke">NO 12345 0417</span><small>Subklinisk ketose. Becoplex 20 ml</small></li>
@@ -162,69 +162,66 @@ forside = """
 <p data-steg="4"><span>Legemidler</span><span>334,00</span></p>
 <p class="sum" data-steg="4"><span>Sum</span><span>1 652,00</span></p></div>
 </div>
-<div class="besok-fot"><span>Oppdiktede data. Slik ser ett besøk ut i ViaVet.</span><button type="button" data-spill>Vis besøket en gang til</button></div>
+<div class="besok-fot"><span>Eksempel på et besøk, med oppdiktede data.</span><button type="button" data-spill>Vis på nytt</button></div>
 </div>
 </div></section>
 
 <section class="dagen" id="dagen"><div class="innhold">
-<h2>En arbeidsdag der ingenting skrives to ganger</h2>
-<p class="forklaring">Du registrerer én gang, på gården. Det samme blir brukt til journalen, til rapporten og til fakturaen.</p>
+<h2>En arbeidsdag med ViaVet</h2>
+<p class="forklaring">Du registrerer opplysningene én gang, på gården. De brukes i journalen, i rapporten og i fakturagrunnlaget.</p>
 <ol class="logg">
 <li>
 <div><p class="kl"><span class="merke">07:52</span></p><h3>Telefonen ringer</h3>
-<p>Du legger inn kunden, når på dagen det passer, om det haster og om bonden vil ha en telefon før du kommer. Dagens besøk står i den rekkefølgen du kjører dem.</p>
-<ul><li>Ring og Naviger rett fra oppdraget</li><li>Kjør dagens rute åpner gårdene i kartet</li><li>Appen husker hva hver bonde pleier å ønske</li></ul></div>
+<p>Du legger inn kunden, når på dagen det passer, om det haster og om bonden vil at du ringer før du kommer. Dagens besøk står i den rekkefølgen du kjører dem.</p>
+<ul><li>Ring kunden eller start navigasjonen fra oppdraget</li><li>Åpne dagens gårder som en rute i kartet</li></ul></div>
 <div class="tlf"><img src="{{P}}bilder/arbeidsdagen.webp" width="600" height="1212" loading="lazy" alt="Arbeidsdagen i ViaVet: neste besøk merket Haster, med knappene Ring, Naviger og Start besøk. Oppdiktede data."></div>
 </li>
 <li>
 <div><p class="kl"><span class="merke">09:14</span></p><h3>I fjøset</h3>
-<p>Øremerke, diagnose, legemiddel og mengde føres per dyr, direkte på telefonen. Malene fyller inn det vanlige. Får mange dyr samme behandling, registrerer du dem samlet, med eller uten øremerker.</p>
-<ul><li>Virker uten dekning, og sender når nettet er tilbake</li><li>Store knapper, laget for én hånd</li><li>Tidligere behandlinger av dyret står rett under</li></ul></div>
+<p>Øremerke, diagnose, legemiddel og mengde føres per dyr på telefonen. Maler fyller inn det vanligste. Får mange dyr samme behandling, registrerer du dem samlet, med eller uten øremerker.</p>
+<ul><li>Virker uten dekning. Opplysningene sendes når du er på nett igjen</li><li>Store knapper som kan brukes med én hånd</li><li>Tidligere behandlinger av dyret står rett under</li></ul></div>
 <div class="tlf"><img src="{{P}}bilder/behandling.webp" width="600" height="1212" loading="lazy" alt="Behandling i ViaVet: to storfe med øremerker, diagnosene subklinisk ketose og klinisk mastitt, og legemidler med mengde. Oppdiktede data."></div>
 </li>
 <li>
 <div><p class="kl"><span class="merke">09:41</span></p><h3>Fullfør</h3>
-<p>Tjenestene foreslås fra journalen, og sjekklisten viser om noe mangler. Når du trykker Fullfør, er besøket avsluttet. Det er ingen notater å renskrive.</p>
-<ul><li>Grunnhonorar og kjøring er lagt på fra start</li><li>Appen viser neste oppdrag med en gang</li></ul></div>
+<p>Tjenestene foreslås fra journalen, og sjekklisten viser om noe mangler. Når du trykker Fullfør, er besøket avsluttet og journalen skrevet.</p>
+<ul><li>Grunnhonorar og kjøring legges på når du starter besøket</li></ul></div>
 <div class="tlf"><img src="{{P}}bilder/fullfor.webp" width="600" height="1212" loading="lazy" alt="Fullfør i ViaVet: grunnhonorar og kjøring er lagt på, og tjenester foreslås fra journalen. Oppdiktede data."></div>
 </li>
 <li>
-<div><p class="kl"><span class="merke">15:30</span></p><h3>Rapporten ligger klar</h3>
+<div><p class="kl"><span class="merke">15:30</span></p><h3>Rapport til Dyrehelseportalen</h3>
 <p>Legemidlene du har registrert, står i rapporten til Dyrehelseportalen med én rad per legemiddel per dyr. Du kopierer den inn med ett trykk. Fristen står som gjøremål til rapporten er levert.</p>
 <ul><li>Dyr, produsentnummer, legemiddel og mengde er med</li><li>Du ser hva som ikke er rapportert ennå</li></ul></div>
 <div class="tlf"><img src="{{P}}bilder/rapport.webp" width="600" height="1212" loading="lazy" alt="Rapport til Dyrehelseportalen i ViaVet: to rader med legemiddel, mengde, øremerke og produsentnummer, og knappen Kopier rapport. Oppdiktede data."></div>
 </li>
 <li class="bred">
-<div><p class="kl"><span class="merke">15:40</span></p><h3>Fakturagrunnlaget også</h3>
+<div><p class="kl"><span class="merke">15:40</span></p><h3>Fakturagrunnlag</h3>
 <p>Alle fullførte besøk er samlet per kunde, med tjenester, legemidler og mengder spesifisert. Du laster ned ordrefilen og importerer den i regnskapsprogrammet. I dag lages filen for Duett.</p>
 <ul><li>Én faktura per kunde for perioden</li><li>Varsel om det som bør sjekkes før du sender</li></ul></div>
 <div class="brett"><img src="{{P}}bilder/fakturering.webp" width="1040" height="610" loading="lazy" alt="Fakturering i ViaVet på PC: sum for perioden, knappen Last ned ordrefil og én rad per kunde. Oppdiktede data."></div>
-</li>
-<li class="stille">
-<div><p class="kl"><span class="merke">21:00</span></p>
-<div class="tomlogg"><p>Journaler som gjenstår: 0</p><p>Rapporter som gjenstår: 0</p><p>Fakturagrunnlag som gjenstår: 0</p><strong>Kvelden er din.</strong></div></div>
 </li>
 </ol>
 </div></section>
 
 <section class="flate hvit"><div class="innhold to">
-<div><h2>Også med i prisen</h2><p>Det som skjer rundt oppdragene. Alt er inkludert, uten tilleggsmoduler.</p></div>
+<div><h2>Også med i prisen</h2><p>Du betaler ikke ekstra for noen av funksjonene.</p></div>
 <ul class="liste">
 <li><strong>DVP-besøk og avtaler</strong><span>Forberedelse, notater og avvik med frist. Oversikt over hvem som skal ha neste besøk.</span></li>
 <li><strong>Vakt og vaktlag</strong><span>Vaktene i kalenderen, og kollegene med navn og Ring-knapp.</span></li>
 <li><strong>Semin for Geno</strong><span>Tell inseminasjoner, bomturer og drektighetskontroller.</span></li>
-<li><strong>Telefon, nettbrett og PC</strong><span>Samme konto overalt. Det du registrerer ute, ligger klart inne.</span></li>
+<li><strong>Telefon, nettbrett og PC</strong><span>Du bruker samme konto på alle enhetene.</span></li>
 <li><strong>Lønnsberegning</strong><span>Fakturert, Geno og vakt samlet, og hva du bør sette av til mva og skatt.</span></li>
-<li><strong>Meldinger til oss</strong><span>Spørsmål, feil og ønsker sendes fra appen. Du får svar fra den som lager den.</span></li>
+<li><strong>Meldinger til oss</strong><span>Spørsmål, feil og ønsker sendes fra appen. Du får svar fra utvikleren.</span></li>
 </ul>
 </div></section>
 
 <section class="flate mork"><div class="innhold to">
-<div><h2>Regnskapsføreren ser tallene, ikke journalene</h2>
-<p>Regnskapsføreren får egen bruker uten kostnad. Journalene krypteres på telefonen din med et journalpassord bare du har, så ingen andre kan lese dem. Det gjelder også oss.</p>
+<div><h2>Bare du kan lese journalene dine</h2>
+<p>Hver veterinær har bare tilgang til sine egne journaler. Ingen andre kan lese dem, heller ikke regnskapsføreren eller vi i Daltek. Regnskapsføreren får egen bruker uten kostnad og ser kunder, oppdrag og fakturagrunnlag.</p>
+<p>ViaVet følger kravene i forskrift om journal for dyrehelsepersonell og personvernreglene (GDPR). Du inngår en databehandleravtale med oss før du legger inn data.</p>
 <p><a href="{{P}}sikkerhet/">Les om sikkerhet og dine data</a></p></div>
 <div class="rull"><table>
-<thead><tr><th scope="col">Hvem ser hva</th><th scope="col">Veterinær</th><th scope="col">Regnskapsfører</th><th scope="col">Daltek</th></tr></thead>
+<thead><tr><th scope="col">Hvem ser hva</th><th scope="col">Du</th><th scope="col">Regnskapsfører</th><th scope="col">Daltek</th></tr></thead>
 <tbody>
 <tr><th scope="row">Kunder og oppdrag</th><td class="ja">Ja</td><td class="ja">Ja</td><td>Ved support</td></tr>
 <tr><th scope="row">Fakturagrunnlag</th><td class="ja">Ja</td><td class="ja">Ja</td><td>Ved support</td></tr>
@@ -235,19 +232,19 @@ forside = """
 
 <section class="flate"><div class="innhold to">
 <div class="bilde"><img src="{{P}}bilder/ku.webp" width="800" height="1000" loading="lazy" alt="Rødbrun ku med bjelle på skogsbeite."></div>
-<div><h2>Laget sammen med en veterinær som bruker det hver dag</h2>
-<p>ViaVet er utviklet i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026, og de fleste endringene kommer fra det hun møter på gårdene.</p>
-<p>Har du et spørsmål, finner en feil eller savner noe, sender du en melding fra appen. Svaret kommer fra den som har laget den.</p>
+<div><h2>Utviklet sammen med en veterinær</h2>
+<p>ViaVet er utviklet i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026, og de fleste endringene bygger på erfaringene hennes fra gårdsbesøk.</p>
+<p>Har du et spørsmål, finner en feil eller savner noe, kan du sende en melding fra appen. Du får svar fra utvikleren.</p>
 <p><a href="{{P}}om/">Hvem som står bak ViaVet</a></p></div>
 </div></section>
 
 <section class="flate pris" id="pris"><div class="innhold to">
-<div><h2>Prøv det på neste besøk</h2>
+<div><h2>Pris og prøveperiode</h2>
 <p class="merke">Lanseringspris: halv pris i to år</p>
 <p class="tall"><span class="na">{{LANS}} kr</span> <del><span class="lese">Ordinær pris </span>{{PRIS}} kr</del><small>per veterinær per måned, eks. mva</small></p>
-<p style="margin-top:24px">De første 30 dagene er gratis, med alle funksjoner og på dine egne oppdrag. Du trenger ikke kort, og ingenting trekkes automatisk. Det du legger inn, er ditt og blir med videre.</p>
+<p style="margin-top:24px">De første 30 dagene er gratis, med alle funksjoner. Du trenger ikke oppgi betalingskort, og ingenting trekkes automatisk. Hvis du fortsetter, beholder du det du har lagt inn.</p>
 <a class="knapp" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a>
-<p style="font-size:15px;margin-top:14px">Tre korte steg, omtrent ett minutt. Vi svarer med en invitasjon og hjelper deg med kundelisten.</p></div>
+<p style="font-size:15px;margin-top:14px">Du fyller ut et kort skjema og får en invitasjon på e-post. Vi kan hjelpe deg med å legge inn kundelisten.</p></div>
 <div><div class="rull"><table class="pristabell">
 <thead><tr><th scope="col">Betal for</th><th scope="col">Per måned</th><th scope="col">Du betaler</th></tr></thead>
 <tbody>
@@ -266,9 +263,9 @@ FAQ_HER
 </div></section>
 
 <section class="slutt"><div class="innhold">
-<h2>Ta neste oppdrag i ViaVet</h2>
+<h2>Prøv ViaVet i 30 dager</h2>
 <a class="knapp" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a>
-<p>30 dager gratis. Uten kort. Du kan laste ned alt du har lagt inn, også om du ikke fortsetter.</p>
+<p>Det er gratis, og du trenger ikke oppgi betalingskort. Du kan laste ned alt du har lagt inn, også om du ikke fortsetter.</p>
 </div></section>
 """.replace("FAQ_HER", faq_html)
 
@@ -649,7 +646,7 @@ def main():
         shutil.copy(ROT / "src/bilder" / f, UT / "bilder" / f)
 
     side("", "ViaVet – journalsystem for produksjonsdyrveterinærer",
-         "ViaVet samler inn alt mens du er på gården. Journal, rapport til Dyrehelseportalen og fakturagrunnlag er klare når besøket er fullført. 30 dager gratis.",
+         "Journalsystem for produksjonsdyrveterinærer. Du registrerer på telefonen under besøket, og ViaVet lager journal, rapport til Dyrehelseportalen og fakturagrunnlag. 30 dager gratis.",
          forside, ld=[{"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "ViaVet", "inLanguage": "nb", "publisher": {"@id": BASE + "#org"}}, app_ld, faq_ld],
          skript='<script src="{{P}}js/site.js" defer></script>')
     t = "Sikkerhet og dine data – ViaVet"; d = "Journalene i ViaVet krypteres på telefonen. Du eier dataene og kan laste ned alt, også etter prøveperioden. Her står hvem som kan se hva."

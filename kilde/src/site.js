@@ -19,7 +19,7 @@
     for (var j = 0; j < linjer.length; j++) {
       linjer[j].classList.toggle('skjult', Number(linjer[j].getAttribute('data-steg')) > n);
     }
-    if (status) status.textContent = n === 0 ? 'Besøket er ikke startet' : n < 4 ? 'Kl. ' + tider[n - 1] + ' på gården' : 'Kl. 09:41: alt er ferdig';
+    if (status) status.textContent = n === 0 ? 'Besøket er ikke startet' : n < 4 ? 'Kl. ' + tider[n - 1] + ' på gården' : 'Kl. 09:41: besøket er fullført';
   }
   function spill() {
     clearTimeout(tid);
@@ -29,7 +29,7 @@
     (function neste() {
       tid = setTimeout(function () {
         n += 1; vis(n);
-        if (n < 4) neste(); else if (knapp) knapp.textContent = 'Vis besøket en gang til';
+        if (n < 4) neste(); else if (knapp) knapp.textContent = 'Vis på nytt';
       }, n === 0 ? 700 : 1300);
     })();
   }
