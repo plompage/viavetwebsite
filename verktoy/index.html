@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verktøy for veterinærer: VetReg-frist, DVP-frist, tilbakeholdelsestid og medisinpriser – ViaVet</title>
-<meta name="description" content="Gratis verktøy for produksjonsdyrveterinærer: frist for rapportering til VetReg, neste DVP-besøk, når tilbakeholdelsestiden er over, og salgspris på medisiner per ml med påslag.">
+<title>Verktøy for veterinærer: medisinpriser, VetReg-frist, DVP-frist og tilbakeholdelsestid – ViaVet</title>
+<meta name="description" content="Gratis verktøy for produksjonsdyrveterinærer: salgspris på medisiner per ml med påslag, frist for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over.">
 <link rel="canonical" href="https://viavet.no/verktoy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ViaVet">
 <meta property="og:locale" content="nb_NO">
-<meta property="og:title" content="Verktøy for veterinærer: VetReg-frist, DVP-frist, tilbakeholdelsestid og medisinpriser – ViaVet">
-<meta property="og:description" content="Gratis verktøy for produksjonsdyrveterinærer: frist for rapportering til VetReg, neste DVP-besøk, når tilbakeholdelsestiden er over, og salgspris på medisiner per ml med påslag.">
+<meta property="og:title" content="Verktøy for veterinærer: medisinpriser, VetReg-frist, DVP-frist og tilbakeholdelsestid – ViaVet">
+<meta property="og:description" content="Gratis verktøy for produksjonsdyrveterinærer: salgspris på medisiner per ml med påslag, frist for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over.">
 <meta property="og:url" content="https://viavet.no/verktoy/">
 <meta property="og:image" content="https://viavet.no/bilder/deling.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,10 +41,20 @@
 <section class="hode"><div class="innhold">
 <p class="smuler"><a href="../index.html">ViaVet</a> / Verktøy</p>
 <h1>Verktøy for produksjonsdyrveterinærer</h1>
-<p class="ingress">Regn ut fristen for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over, og salgsprisen på medisiner per ml. Verktøyene er gratis og krever ikke innlogging. Det du skriver inn, blir ikke lagret eller sendt.</p>
-<p class="hopplenker"><a href="#vr-dato">VetReg-frist</a> <a href="#dvp-art">DVP-frist</a> <a href="#tb-dato">Tilbakeholdelsestid</a> <a href="#medisinpriser">Medisinpriser</a></p>
+<p class="ingress">Regn ut salgsprisen på medisiner, fristen for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over. Verktøyene er gratis og krever ikke innlogging. Det du skriver inn, blir ikke lagret eller sendt.</p>
+<p class="hopplenker"><a href="#medisinpriser">Medisinpriser</a> <a href="#vr-dato">VetReg-frist</a> <a href="#dvp-art">DVP-frist</a> <a href="#tb-dato">Tilbakeholdelsestid</a></p>
 </div></section>
 <article class="artikkel"><div class="innhold smal">
+
+<div class="boks" id="medisinpriser"><h2>Priskalkulator for medisiner</h2>
+<p>Legg inn pakningen slik du kjøper den, for eksempel en flaske på 300 ml. Kalkulatoren legger på påslaget ditt og regner ut salgsprisen per pakning og per ml eller stk. Alle priser er uten mva.</p>
+<label for="med-paslag">Påslag i prosent</label><input type="text" id="med-paslag" value="10" inputmode="decimal" autocomplete="off" style="width:8em">
+<div id="med-rader" class="medrader"></div>
+<datalist id="pakninger"><option value="flaske"><option value="eske"><option value="pose"><option value="tube"><option value="boks"><option value="kanne"><option value="pakke"></datalist>
+<datalist id="innholdsenheter"><option value="ml"><option value="stk"><option value="dose"><option value="g"><option value="tablett"><option value="tube"></datalist>
+<div class="medknapper"><button type="button" class="knapp gronn liten" id="med-ny">Legg til medisin</button><button type="button" class="knapp liten lys" id="med-kopier">Kopier som tabell</button><button type="button" class="knapp liten lys" id="med-last">Last ned som fil</button></div>
+<p id="med-status" class="kilde" role="status" aria-live="polite" style="margin:12px 0 0"></p>
+<p class="kilde" style="margin:10px 0 0">Tabellen har to linjer per medisin, én per ml eller stk og én per pakning, slik de legges inn som enheter i medisinlisten i ViaVet. Ingenting du skriver inn, lagres eller sendes noe sted.</p></div>
 
 <div class="boks"><h2>Frist for rapportering til VetReg</h2>
 <p>Bruk av legemidler på matproduserende dyr skal rapporteres innen 7 dager.</p>
@@ -66,16 +76,6 @@
 <output id="tb-svar" for="tb-dato tb-dager" aria-live="polite"><small>Velg dato for siste behandling og antall døgn fra preparatomtalen.</small></output>
 <p class="kilde" style="margin:14px 0 0">Kontroller alltid mot preparatomtalen. Ved økologisk produksjon gjelder lengre tilbakeholdelsestid.</p></div>
 
-<div class="boks" id="medisinpriser"><h2>Priskalkulator for medisiner</h2>
-<p>Legg inn pakningen slik du kjøper den, for eksempel en flaske på 300 ml. Kalkulatoren legger på påslaget ditt og regner ut salgsprisen per pakning og per ml eller stk. Alle priser er uten mva.</p>
-<label for="med-paslag">Påslag i prosent</label><input type="text" id="med-paslag" value="10" inputmode="decimal" autocomplete="off" style="width:8em">
-<div id="med-rader" class="medrader"></div>
-<datalist id="pakninger"><option value="flaske"><option value="eske"><option value="pose"><option value="tube"><option value="boks"><option value="kanne"><option value="pakke"></datalist>
-<datalist id="innholdsenheter"><option value="ml"><option value="stk"><option value="dose"><option value="g"><option value="tablett"><option value="tube"></datalist>
-<div class="medknapper"><button type="button" class="knapp gronn liten" id="med-ny">Legg til medisin</button><button type="button" class="knapp liten lys" id="med-kopier">Kopier som tabell</button><button type="button" class="knapp liten lys" id="med-last">Last ned som fil</button></div>
-<p id="med-status" class="kilde" role="status" aria-live="polite" style="margin:12px 0 0"></p>
-<p class="kilde" style="margin:10px 0 0">Tabellen har to linjer per medisin, én per ml eller stk og én per pakning, slik de legges inn som enheter i medisinlisten i ViaVet. Ingenting du skriver inn, lagres eller sendes noe sted.</p></div>
-
 <h2>Frister i ViaVet</h2>
 <p>Når du fører journal i ViaVet, står rapporten til Dyrehelseportalen som gjøremål til den er levert, og kunder med DVP-frist innen 60 dager vises på arbeidsdagen din.</p>
 <p><a class="knapp gronn" href="../bli-kunde/index.html">Prøv gratis i 30 dager</a></p>
@@ -89,7 +89,7 @@
 <nav aria-label="Om ViaVet"><strong>ViaVet</strong>
 <a href="../index.html#dagen">Arbeidsdagen</a><a href="../index.html#pris">Pris og prøveperiode</a><a href="../sikkerhet/index.html">Sikkerhet og dine data</a></nav>
 <nav aria-label="Veiledning"><strong>Veiledning</strong>
-<a href="../journalsystem-produksjonsdyr/index.html">Velge journalsystem</a><a href="../viavet-eller-dyrejournal/index.html">ViaVet eller Dyrejournal</a><a href="../verktoy/index.html">Fristkalkulator</a><a href="../verktoy/index.html#medisinpriser">Priskalkulator for medisiner</a></nav>
+<a href="../journalsystem-produksjonsdyr/index.html">Velge journalsystem</a><a href="../viavet-eller-dyrejournal/index.html">ViaVet eller Dyrejournal</a><a href="../verktoy/index.html#medisinpriser">Priskalkulator for medisiner</a><a href="../verktoy/index.html">Fristkalkulator</a></nav>
 <nav aria-label="Kontakt"><strong>Kontakt</strong>
 <a href="mailto:post@viavet.no">post@viavet.no</a><a href="https://plompage.github.io/vet-oppdrag/">Logg inn i appen</a><span>Ingen informasjonskapsler og ingen sporing</span></nav>
 </div></footer>
