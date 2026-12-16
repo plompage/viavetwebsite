@@ -212,7 +212,7 @@ forside = """
 <li><strong>DVP-besøk og avtaler</strong><span>Forberedelse, notater og avvik med frist. Oversikt over hvem som skal ha neste besøk.</span></li>
 <li><strong>Vakt og vaktlag</strong><span>Vaktene i kalenderen, og kollegene med navn og Ring-knapp.</span></li>
 <li><strong>Semin for Geno</strong><span>Tell inseminasjoner, bomturer og drektighetskontroller.</span></li>
-<li><strong>Telefon, nettbrett og PC</strong><span>Du bruker samme konto på alle enhetene.</span></li>
+<li><strong>Telefon, nettbrett og PC</strong><span>Det du registrerer på telefonen, ser du også på nettbrettet og PC-en.</span></li>
 <li><strong>Lønnsberegning</strong><span>Fakturert, Geno og vakt samlet, og hva du bør sette av til mva og skatt.</span></li>
 <li><strong>Meldinger til oss</strong><span>Spørsmål, feil og ønsker sendes fra appen. Du får svar fra utvikleren.</span></li>
 </ul>
@@ -285,7 +285,7 @@ sikkerhet = """
 <h2>Du eier dataene og kan laste dem ned</h2>
 <p>Du kan laste ned alt du har lagt inn, når som helst, i formater som kan leses uten ViaVet.</p>
 <ul>
-<li><strong>Full kopi av alt:</strong> én fil med kunder, oppdrag, journaler, medisinliste, prisliste og vakter. Journalene i kopien er kryptert med journalpassordet ditt.</li>
+<li><strong>Full kopi av alt:</strong> én fil med kunder, oppdrag, journaler, medisinliste, prisliste og vakter. Du åpner journalene i kopien med journalpassordet ditt.</li>
 <li><strong>Journalutdrag per kunde:</strong> lesbar tekst med alle besøk, dyr, diagnoser, behandlinger og legemidler.</li>
 <li><strong>Fakturagrunnlag og rapporter:</strong> ordrefil til regnskapsprogrammet, varefil, og rapporten til Dyrehelseportalen som tabell.</li>
 </ul>
@@ -298,11 +298,11 @@ sikkerhet = """
 <h2>Tilgang, avtale og drift</h2>
 <div class="rull"><table>
 <tbody>
-<tr><th scope="row">Hvem ser hva</th><td>Du ser alt. Regnskapsføreren ser kunder, oppdrag og fakturagrunnlag, men ikke journalene. Tilgangsreglene ligger i selve databasen, så hver praksis ser bare sine egne data.</td></tr>
-<tr><th scope="row">Innlogging</th><td>Alle brukere logger inn med passord og en kode fra en autentiseringsapp.</td></tr>
+<tr><th scope="row">Hvem ser hva</th><td>Du ser alt. Regnskapsføreren ser kunder, oppdrag og fakturagrunnlag, men ikke journalene. Ingen andre praksiser ser noe av det du har lagt inn.</td></tr>
+<tr><th scope="row">Innlogging</th><td>Du logger inn med passord og en kode på telefonen, slik du kjenner fra nettbanken.</td></tr>
 <tr><th scope="row">Avtale</th><td>Du godtar en kundeavtale med databehandleravtale i appen før du legger inn data. Praksisen er behandlingsansvarlig, og Daltek er databehandler.</td></tr>
-<tr><th scope="row">Lagring</th><td>Dataene ligger hos Supabase, som er underdatabehandler. Du får beskjed minst 30 dager før en ny underdatabehandler tas i bruk.</td></tr>
-<tr><th scope="row">Sikkerhetskopi</th><td>Vi tar full sikkerhetskopi minst én gang i måneden. Den lagres på kryptert disk, og vi tester at den kan gjenopprettes.</td></tr>
+<tr><th scope="row">Lagring</th><td>Dataene lagres i Sverige. Du får beskjed minst 30 dager før vi tar i bruk en ny leverandør som skal behandle dem.</td></tr>
+<tr><th scope="row">Sikkerhetskopi</th><td>Vi tar sikkerhetskopi minst én gang i måneden og kontrollerer at den virker.</td></tr>
 <tr><th scope="row">Support</th><td>Skjermbilder du sender oss, kan sladdes før de forlater telefonen, og de slettes når saken er lukket.</td></tr>
 <tr><th scope="row">Sporing</th><td>Verken appen eller denne nettsiden bruker informasjonskapsler til sporing eller annonser. Nettsiden laster ingenting fra andre enn oss.</td></tr>
 </tbody></table></div>
@@ -355,7 +355,7 @@ veiledning = """
 <div class="rull"><table>
 <thead><tr><th scope="col">Spørsmål</th><th scope="col">ViaVet</th></tr></thead>
 <tbody>
-<tr><th scope="row">Uten dekning</th><td>Ja. Alt lagres på enheten og sendes når nettet er tilbake.</td></tr>
+<tr><th scope="row">Uten dekning</th><td>Ja. Du registrerer som vanlig, og alt sendes når du får dekning igjen.</td></tr>
 <tr><th scope="row">Dobbeltføring</th><td>Nei. Én registrering gir journal, rapport og fakturagrunnlag.</td></tr>
 <tr><th scope="row">Dyrehelseportalen</th><td>Rapporten kopieres inn med ett trykk. Direkte sending finnes ikke ennå.</td></tr>
 <tr><th scope="row">Mange dyr</th><td>Ja, med resultat per dyr, med eller uten øremerker.</td></tr>
@@ -539,7 +539,7 @@ blikunde = """
 <input id="k-praksis" name="praksis" type="text" autocomplete="organization" enterkeyhint="send"></div>
 <div class="lese" aria-hidden="true"><label for="k-kontroll">La dette feltet stå tomt</label><input id="k-kontroll" name="kontrollfelt" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="videre"><button class="knapp" type="submit" id="kunde-send">Send og få invitasjon</button><button class="tilbake" type="button">Tilbake</button></div>
-<p class="trygg">Du betaler ingenting nå, og ingenting trekkes automatisk. Svarene sendes til ViaVet og lagres på en server i Sverige. Vi bruker dem til å sette opp tilgangen din og svare deg, ikke til noe annet.</p>
+<p class="trygg">Du betaler ingenting nå, og ingenting trekkes automatisk. Svarene sendes til ViaVet og lagres i Sverige. Vi bruker dem til å sette opp tilgangen din og svare deg, ikke til noe annet.</p>
 </div>
 </form>
 
@@ -646,7 +646,7 @@ def main():
          "Journalsystem for produksjonsdyrveterinærer. Du registrerer på telefonen under besøket, og ViaVet lager journal, rapport til Dyrehelseportalen og fakturagrunnlag. 30 dager gratis.",
          forside, ld=[{"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "ViaVet", "inLanguage": "nb", "publisher": {"@id": BASE + "#org"}}, app_ld, faq_ld],
          skript='<script src="{{P}}js/site.js" defer></script>')
-    t = "Sikkerhet og dine data – ViaVet"; d = "Journalene i ViaVet krypteres på telefonen. Du eier dataene og kan laste ned alt, også etter prøveperioden. Her står hvem som kan se hva."
+    t = "Sikkerhet og dine data – ViaVet"; d = "Journalene i ViaVet er kryptert, og bare du kan lese dem. Du eier dataene og kan laste ned alt, også etter prøveperioden. Her står hvem som kan se hva."
     side("sikkerhet/", t, d, sikkerhet, aktiv="sikkerhet", smuler=[("Sikkerhet og dine data", "sikkerhet/")])
     t = "Journalsystem for produksjonsdyrveterinærer: hva bør du se etter? – ViaVet"; d = "Hva regelverket krever av en elektronisk journal, og sju spørsmål du bør stille før du velger journalsystem for produksjonsdyrpraksis."
     side("journalsystem-produksjonsdyr/", t, d, veiledning, ld=[artikkel_ld("Journalsystem for produksjonsdyrveterinærer: hva bør du se etter?", "journalsystem-produksjonsdyr/", d)], smuler=[("Velge journalsystem", "journalsystem-produksjonsdyr/")])
@@ -677,7 +677,7 @@ Fakta (oppdatert {DATO_TEKST}):
 - Målgruppe: veterinærer som jobber med storfe, sau, geit og gris ute hos bonden, alene eller i vaktlag.
 - Pris: ordinært {PRIS} kr per veterinær per måned eks. mva (8 268 kr for 12 måneder). Lanseringspris: {LANS} kr per måned i to år (4 134 kr for 12 måneder), deretter ordinær pris. Regnskapsfører har gratis bruker. 30 dager gratis prøveperiode uten kort.
 - Virker uten dekning. Åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC.
-- Journalene krypteres på enheten. Regnskapsføreren ser fakturagrunnlaget, ikke journalene.
+- Journalene er kryptert, og bare veterinæren kan lese dem. Regnskapsføreren ser fakturagrunnlaget, ikke journalene.
 - Regnskap: ordrefil for Duett.
 - Dyrehelseportalen: rapporten kopieres inn. Direkte kobling finnes ikke ennå.
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
@@ -688,7 +688,7 @@ Fakta (oppdatert {DATO_TEKST}):
 ## Sider
 
 - [Forside og priser]({BASE}): hva ViaVet gjør gjennom en arbeidsdag, pris og spørsmål og svar
-- [Sikkerhet og dine data]({BASE}sikkerhet/): kryptering, tilgang, eksport og sletting
+- [Sikkerhet og dine data]({BASE}sikkerhet/): hvem som kan se hva, nedlasting og sletting
 - [Velge journalsystem]({BASE}journalsystem-produksjonsdyr/): krav fra Mattilsynet og sju spørsmål til leverandøren
 - [ViaVet eller Dyrejournal]({BASE}viavet-eller-dyrejournal/): pris og funksjoner side om side
 - [Verktøy]({BASE}verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)

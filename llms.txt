@@ -7,7 +7,7 @@ Fakta (oppdatert 16. desember 2026):
 - Målgruppe: veterinærer som jobber med storfe, sau, geit og gris ute hos bonden, alene eller i vaktlag.
 - Pris: ordinært 890 kr per veterinær per måned eks. mva (8 268 kr for 12 måneder). Lanseringspris: 445 kr per måned i to år (4 134 kr for 12 måneder), deretter ordinær pris. Regnskapsfører har gratis bruker. 30 dager gratis prøveperiode uten kort.
 - Virker uten dekning. Åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC.
-- Journalene krypteres på enheten. Regnskapsføreren ser fakturagrunnlaget, ikke journalene.
+- Journalene er kryptert, og bare veterinæren kan lese dem. Regnskapsføreren ser fakturagrunnlaget, ikke journalene.
 - Regnskap: ordrefil for Duett.
 - Dyrehelseportalen: rapporten kopieres inn. Direkte kobling finnes ikke ennå.
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
@@ -18,7 +18,7 @@ Fakta (oppdatert 16. desember 2026):
 ## Sider
 
 - [Forside og priser](https://viavet.no/): hva ViaVet gjør gjennom en arbeidsdag, pris og spørsmål og svar
-- [Sikkerhet og dine data](https://viavet.no/sikkerhet/): kryptering, tilgang, eksport og sletting
+- [Sikkerhet og dine data](https://viavet.no/sikkerhet/): hvem som kan se hva, nedlasting og sletting
 - [Velge journalsystem](https://viavet.no/journalsystem-produksjonsdyr/): krav fra Mattilsynet og sju spørsmål til leverandøren
 - [ViaVet eller Dyrejournal](https://viavet.no/viavet-eller-dyrejournal/): pris og funksjoner side om side
 - [Verktøy](https://viavet.no/verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)
