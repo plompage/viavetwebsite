@@ -303,7 +303,6 @@ sikkerhet = """
 <tr><th scope="row">Avtale</th><td>Før du starter, godtar du en avtale i appen. Den sier at vi bare bruker opplysningene dine til å levere ViaVet til deg.</td></tr>
 <tr><th scope="row">Lagring</th><td>Dataene lagres i Sverige.</td></tr>
 <tr><th scope="row">Sikkerhetskopi</th><td>Vi tar sikkerhetskopi av alt minst én gang i måneden.</td></tr>
-<tr><th scope="row">Support</th><td>Vi svarer på spørsmål og hjelper deg i gang, også med å legge inn kundelisten.</td></tr>
 <tr><th scope="row">Reklame</th><td>Ingen sporing eller reklame, verken i appen eller på nettsiden.</td></tr>
 </tbody></table></div>
 
