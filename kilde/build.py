@@ -135,9 +135,9 @@ app_ld = {"@type": "SoftwareApplication", "@id": BASE + "#app", "name": "ViaVet"
 forside = """
 <section class="apning"><div class="innhold">
 <div>
-<p class="hvem">For veterinærer i produksjonsdyrpraksis</p>
-<h1>Journalsystem for gårdsbesøk</h1>
-<p class="ingress">Du fører journalen på telefonen i fjøset, også uten dekning. Rapporten til Dyrehelseportalen og fakturagrunnlaget lages fra de samme opplysningene.</p>
+<p class="hvem">Journalsystem for produksjonsdyrveterinærer</p>
+<h1>Journal, rapport og fakturagrunnlag fra samme registrering</h1>
+<p class="ingress">Du registrerer dyr, behandling og tjenester på telefonen under besøket. ViaVet bruker opplysningene i journalen, i rapporten til Dyrehelseportalen og i fakturagrunnlaget.</p>
 <div class="valg"><a class="knapp" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a><a class="lenke-lys" href="#dagen">Se en arbeidsdag</a></div>
 <p class="under">Alle funksjoner er med i prøveperioden. Du trenger ikke oppgi betalingskort.</p>
 </div>
