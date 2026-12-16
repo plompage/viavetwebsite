@@ -214,7 +214,7 @@ forside = """
 <li><strong>Semin for Geno</strong><span>Tell inseminasjoner, bomturer og drektighetskontroller.</span></li>
 <li><strong>Telefon, nettbrett og PC</strong><span>Det du registrerer på telefonen, ser du også på nettbrettet og PC-en.</span></li>
 <li><strong>Lønnsberegning</strong><span>Fakturert, Geno og vakt samlet, og hva du bør sette av til mva og skatt.</span></li>
-<li><strong>Meldinger til oss</strong><span>Spørsmål, feil og ønsker sendes fra appen. Du får svar fra utvikleren.</span></li>
+<li><strong>Meldinger til oss</strong><span>Send spørsmål, feil og ønsker fra appen, så svarer vi.</span></li>
 </ul>
 </div></section>
 
@@ -238,7 +238,7 @@ forside = """
 <div class="bilde"><img src="{{P}}bilder/ku.webp" width="800" height="1000" loading="lazy" alt="Rødbrun ku med bjelle på skogsbeite."></div>
 <div><h2>Utviklet sammen med en veterinær</h2>
 <p>ViaVet er utviklet i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026, og de fleste endringene bygger på erfaringene hennes fra gårdsbesøk.</p>
-<p>Har du et spørsmål, finner en feil eller savner noe, kan du sende en melding fra appen. Du får svar fra utvikleren.</p>
+<p>Har du et spørsmål, finner en feil eller savner noe, kan du sende oss en melding fra appen.</p>
 <p><a href="{{P}}om/">Hvem som står bak ViaVet</a></p></div>
 </div></section>
 
@@ -305,12 +305,12 @@ sikkerhet = """
 <tr><th scope="row">Avtale</th><td>Før du starter, godtar du en avtale i appen. Den sier at vi bare bruker opplysningene dine til å levere ViaVet til deg.</td></tr>
 <tr><th scope="row">Lagring</th><td>Dataene lagres i Sverige.</td></tr>
 <tr><th scope="row">Sikkerhetskopi</th><td>Vi tar sikkerhetskopi av alt minst én gang i måneden.</td></tr>
-<tr><th scope="row">Support</th><td>Du sender spørsmål fra appen eller på e-post, og får svar fra utvikleren. Når du starter, hjelper vi deg med å få inn kundelisten.</td></tr>
+<tr><th scope="row">Support</th><td>Vi svarer på spørsmål og hjelper deg i gang, også med å legge inn kundelisten.</td></tr>
 <tr><th scope="row">Reklame</th><td>Ingen sporing eller reklame, verken i appen eller på nettsiden.</td></tr>
 </tbody></table></div>
 
 <h2>Spørsmål om personvern eller avtalen?</h2>
-<p>Skriv til <a href="mailto:{{EPOST}}">{{EPOST}}</a> før du starter. Du får svar fra utvikleren.</p>
+<p>Skriv til <a href="mailto:{{EPOST}}">{{EPOST}}</a>, så svarer vi.</p>
 <p class="oppdatert">Sist oppdatert {{DATO}}.</p>
 </div></article>
 """
@@ -485,7 +485,7 @@ om = """
 <p>ViaVet begynte som et verktøy for én produksjonsdyrveterinær i Gudbrandsdalen. Hun skrev journal i notatbok i fjøset, førte legemidlene inn i Dyrehelseportalen etterpå og skrev fakturaene om kvelden. De samme opplysningene ble skrevet tre ganger.</p>
 <p>Appen ble bygget rundt arbeidsdagen hennes, og har vært i daglig bruk i praksisen siden november 2026. De fleste endringene bygger på erfaringene hennes fra gårdsbesøk.</p>
 <h2>Kontaktperson</h2>
-<p>Erik Duhamel utvikler ViaVet. Skriver du til oss, får du svar fra ham.</p>
+<p>Erik Duhamel står bak ViaVet. Skriver du til oss, får du svar fra ham.</p>
 <h2>Kontakt</h2>
 <p>E-post: <a href="mailto:{{EPOST}}">{{EPOST}}</a></p>
 <p>Daltek AS (under stiftelse)<br>Follebu, Gausdal</p>
@@ -584,7 +584,7 @@ blikunde = """
 <section class="flate hvit"><div class="innhold">
 <h2 style="margin-bottom:36px">Dette skjer etter at du har sendt</h2>
 <ol class="liste rekke">
-<li><strong>Du får en invitasjon</strong><span>Vi svarer på e-post med en lenke til ViaVet. Du får svar fra utvikleren.</span></li>
+<li><strong>Du får en invitasjon</strong><span>Vi svarer på e-post med en lenke til ViaVet.</span></li>
 <li><strong>Du legger ViaVet på hjemskjermen</strong><span>Det åpnes i nettleseren på telefon, nettbrett og PC. Du installerer ingenting.</span></li>
 <li><strong>Kundene kommer inn</strong><span>Har du en kundeliste, hjelper vi deg å få den inn før første besøk.</span></li>
 <li><strong>Du tar første besøk</strong><span>Når du trykker Fullfør, er journalen, rapporten til Dyrehelseportalen og fakturagrunnlaget klare.</span></li>
