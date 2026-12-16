@@ -276,14 +276,14 @@ FAQ_HER
 sikkerhet = """
 <section class="hode"><div class="innhold">
 <p class="smuler"><a href="{{P}}">ViaVet</a> / Sikkerhet og dine data</p>
-<h1>Dine data og dine journaler</h1>
-<p class="ingress">Det du legger inn i ViaVet, er ditt. Her står hvordan du får det ut igjen, hvordan journalene er beskyttet, og hvem som kan se hva.</p>
+<h1>Sikkerhet og dine data</h1>
+<p class="ingress">Her står hvem som kan lese journalene, hvordan de er beskyttet, og hvordan du henter ut det du har lagt inn.</p>
 </div></section>
 <article class="artikkel"><div class="innhold smal">
-<div class="svar"><p>Journalene i ViaVet krypteres på telefonen før de sendes til serveren. Bare veterinærene i praksisen kan lese dem. Du kan når som helst laste ned en full kopi av alt du har lagt inn.</p></div>
+<div class="svar"><p>Journalene er kryptert, og bare du kan lese dem. Du kan når som helst laste ned en full kopi av alt du har lagt inn.</p></div>
 
-<h2>Du eier dataene, og kan ta dem med deg</h2>
-<p>Du skal aldri måtte fortsette med et system bare for å beholde dine egne opplysninger. Derfor kan du laste ned alt, når som helst, i formater du kan bruke uten oss.</p>
+<h2>Du eier dataene og kan laste dem ned</h2>
+<p>Du kan laste ned alt du har lagt inn, når som helst, i formater som kan leses uten ViaVet.</p>
 <ul>
 <li><strong>Full kopi av alt:</strong> én fil med kunder, oppdrag, journaler, medisinliste, prisliste og vakter. Journalene i kopien er kryptert med journalpassordet ditt.</li>
 <li><strong>Journalutdrag per kunde:</strong> lesbar tekst med alle besøk, dyr, diagnoser, behandlinger og legemidler.</li>
@@ -308,7 +308,7 @@ sikkerhet = """
 </tbody></table></div>
 
 <h2>Spørsmål om personvern eller avtalen?</h2>
-<p>Skriv til <a href="mailto:{{EPOST}}">{{EPOST}}</a> før du starter. Du får svar fra den som har laget løsningen.</p>
+<p>Skriv til <a href="mailto:{{EPOST}}">{{EPOST}}</a> før du starter. Du får svar fra utvikleren.</p>
 <p class="oppdatert">Sist oppdatert {{DATO}}.</p>
 </div></article>
 """
@@ -360,7 +360,7 @@ veiledning = """
 <tr><th scope="row">Dyrehelseportalen</th><td>Rapporten kopieres inn med ett trykk. Direkte sending finnes ikke ennå.</td></tr>
 <tr><th scope="row">Mange dyr</th><td>Ja, med resultat per dyr, med eller uten øremerker.</td></tr>
 <tr><th scope="row">Regnskap</th><td>Ordrefil for Duett. Regnskapsfører har egen bruker uten journaltilgang, uten kostnad.</td></tr>
-<tr><th scope="row">Pris</th><td>Lanseringspris {{LANS}} kr per veterinær per måned i to år, eks. mva. Ordinær pris er {{PRIS}} kr. Alt er inkludert.</td></tr>
+<tr><th scope="row">Pris</th><td>Lanseringspris {{LANS}} kr per veterinær per måned i to år, eks. mva. Ordinær pris er {{PRIS}} kr. Alle funksjoner er inkludert.</td></tr>
 <tr><th scope="row">Data ut</th><td>Full kopi og lesbart journalutdrag per kunde. Du laster ned selv, når som helst, uten kostnad.</td></tr>
 </tbody></table></div>
 <p>Trenger du timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør for smådyr, er ViaVet ikke riktig valg. Da bør du se på et klinikksystem. Se også <a href="{{P}}viavet-eller-dyrejournal/">ViaVet eller Dyrejournal</a>.</p>
@@ -430,7 +430,7 @@ verktoy = """
 <section class="hode"><div class="innhold">
 <p class="smuler"><a href="{{P}}">ViaVet</a> / Verktøy</p>
 <h1>Verktøy for produksjonsdyrveterinærer</h1>
-<p class="ingress">Regn ut fristen for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over, og salgsprisen på medisiner per ml. Gratis og uten innlogging. Ingenting du skriver inn, sendes noe sted.</p>\n<p class="hopplenker"><a href="#vr-dato">VetReg-frist</a> <a href="#dvp-art">DVP-frist</a> <a href="#tb-dato">Tilbakeholdelsestid</a> <a href="#medisinpriser">Medisinpriser</a></p>
+<p class="ingress">Regn ut fristen for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over, og salgsprisen på medisiner per ml. Verktøyene er gratis og krever ikke innlogging. Det du skriver inn, blir ikke lagret eller sendt.</p>\n<p class="hopplenker"><a href="#vr-dato">VetReg-frist</a> <a href="#dvp-art">DVP-frist</a> <a href="#tb-dato">Tilbakeholdelsestid</a> <a href="#medisinpriser">Medisinpriser</a></p>
 </div></section>
 <article class="artikkel"><div class="innhold smal">
 
@@ -464,7 +464,7 @@ verktoy = """
 <p id="med-status" class="kilde" role="status" aria-live="polite" style="margin:12px 0 0"></p>
 <p class="kilde" style="margin:10px 0 0">Tabellen har to linjer per medisin, én per ml eller stk og én per pakning, slik de legges inn som enheter i medisinlisten i ViaVet. Ingenting du skriver inn, lagres eller sendes noe sted.</p></div>
 
-<h2>I ViaVet står fristene der av seg selv</h2>
+<h2>Frister i ViaVet</h2>
 <p>Når du fører journal i ViaVet, står rapporten til Dyrehelseportalen som gjøremål til den er levert, og kunder med DVP-frist innen 60 dager vises på arbeidsdagen din.</p>
 <p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
 <p class="oppdatert">Sist oppdatert {{DATO}}. Kalkulatoren er et hjelpemiddel. Du har selv ansvaret for fristene.</p>
@@ -475,14 +475,14 @@ verktoy = """
 om = """
 <section class="hode"><div class="innhold">
 <p class="smuler"><a href="{{P}}">ViaVet</a> / Hvem som står bak</p>
-<h1>Laget i Gausdal, for veterinærer på gårdsbesøk</h1>
+<h1>Hvem som står bak ViaVet</h1>
 <p class="ingress">ViaVet er utviklet og levert av Daltek AS, et lite programvareselskap i Follebu i Gausdal.</p>
 </div></section>
 <article class="artikkel"><div class="innhold smal">
-<h2>Hvorfor ViaVet finnes</h2>
+<h2>Bakgrunn</h2>
 <p>ViaVet begynte som et verktøy for én produksjonsdyrveterinær i Gudbrandsdalen. Hun skrev journal i notatbok i fjøset, førte legemidlene inn i Dyrehelseportalen etterpå og skrev fakturaene om kvelden. De samme opplysningene ble skrevet tre ganger.</p>
-<p>Appen ble bygget rundt arbeidsdagen hennes, og har vært i daglig bruk i praksisen siden november 2026. De fleste endringene kommer fra det hun møter på gårdene, og mange ønsker blir bygget samme uke.</p>
-<h2>Hvem du snakker med</h2>
+<p>Appen ble bygget rundt arbeidsdagen hennes, og har vært i daglig bruk i praksisen siden november 2026. De fleste endringene bygger på erfaringene hennes fra gårdsbesøk.</p>
+<h2>Kontaktperson</h2>
 <p>Erik Duhamel utvikler ViaVet. Skriver du til oss, får du svar fra ham.</p>
 <h2>Kontakt</h2>
 <p>E-post: <a href="mailto:{{EPOST}}">{{EPOST}}</a></p>
@@ -495,7 +495,7 @@ blikunde = """
 <section class="hode"><div class="innhold">
 <p class="smuler"><a href="{{P}}">ViaVet</a> / Bli kunde</p>
 <h1>Prøv ViaVet gratis i 30 dager</h1>
-<p class="ingress">Svar på tre korte steg, så setter vi opp ViaVet for praksisen din. Det tar omtrent ett minutt. Du betaler ingenting nå, og du trenger ikke kort.</p>
+<p class="ingress">Fyll ut skjemaet, så setter vi opp ViaVet for praksisen din. Det tar omtrent ett minutt. Du betaler ingenting nå og trenger ikke oppgi betalingskort.</p>
 </div></section>
 
 <section class="kunde"><div class="innhold">
@@ -582,7 +582,7 @@ blikunde = """
 <section class="flate hvit"><div class="innhold">
 <h2 style="margin-bottom:36px">Dette skjer etter at du har sendt</h2>
 <ol class="liste rekke">
-<li><strong>Du får en invitasjon</strong><span>Vi svarer på e-post med en lenke til ViaVet. Svaret kommer fra den som har laget appen.</span></li>
+<li><strong>Du får en invitasjon</strong><span>Vi svarer på e-post med en lenke til ViaVet. Du får svar fra utvikleren.</span></li>
 <li><strong>Du legger ViaVet på hjemskjermen</strong><span>Det åpnes i nettleseren på telefon, nettbrett og PC. Du installerer ingenting.</span></li>
 <li><strong>Kundene kommer inn</strong><span>Har du en kundeliste, hjelper vi deg å få den inn før første besøk.</span></li>
 <li><strong>Du tar første besøk</strong><span>Når du trykker Fullfør, er journalen, rapporten til Dyrehelseportalen og fakturagrunnlaget klare.</span></li>
@@ -591,7 +591,7 @@ blikunde = """
 
 <section class="flate"><div class="innhold smal">
 <h2 style="margin-bottom:28px">Før du sender</h2>
-<details><summary>Binder jeg meg til noe?</summary><p>Nei. De første 30 dagene er gratis. Du trenger ikke kort, og ingenting trekkes automatisk. Du velger selv om du vil fortsette.</p></details>
+<details><summary>Binder jeg meg til noe?</summary><p>Nei. De første 30 dagene er gratis. Du trenger ikke oppgi betalingskort, og ingenting trekkes automatisk. Du velger selv om du vil fortsette.</p></details>
 <details><summary>Hva koster det etter prøveperioden?</summary><p>Lanseringsprisen er {{LANS}} kr per veterinær per måned i to år, eks. mva. Betaler du for 12 måneder om gangen, blir det 344,50 kr per måned. Ordinær pris er {{PRIS}} kr. Regnskapsføreren har gratis bruker. <a href="{{P}}#pris">Se alle prisene</a></p></details>
 <details><summary>Må jeg slutte med systemet jeg har i dag?</summary><p>Nei. Du kan ta noen besøk i ViaVet ved siden av det du bruker nå, og bestemme deg etterpå.</p></details>
 <details><summary>Hva om jeg ikke fortsetter?</summary><p>Det du har lagt inn, er ditt. Du laster ned full kopi og lesbart journalutdrag per kunde selv, uten kostnad. <a href="{{P}}sikkerhet/">Les om sikkerhet og dine data</a></p></details>
@@ -657,7 +657,7 @@ def main():
          ld=[{"@type": "WebApplication", "name": "Verktøy for produksjonsdyrveterinærer", "url": BASE + "verktoy/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "nb", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}}])
     t = "Hvem som står bak ViaVet – Daltek AS i Gausdal"; d = "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Kontakt oss her."
     side("om/", t, d, om, smuler=[("Hvem som står bak", "om/")])
-    t = "Bli kunde: prøv ViaVet gratis i 30 dager"; d = "Kom i gang med ViaVet på tre korte steg. 30 dager gratis med alle funksjoner, uten kort. Vi svarer med en invitasjon og hjelper deg med kundelisten."
+    t = "Bli kunde: prøv ViaVet gratis i 30 dager"; d = "Prøv ViaVet gratis i 30 dager med alle funksjoner. Du trenger ikke oppgi betalingskort. Vi svarer med en invitasjon og hjelper deg med kundelisten."
     side("bli-kunde/", t, d, blikunde, aktiv="kunde", smuler=[("Bli kunde", "bli-kunde/")], skript='<script src="{{P}}js/bli-kunde.js" defer></script>')
     # 404 med absolutte stier (GitHub Pages viser den fra alle adresser)
     side("x404/", "Siden finnes ikke – ViaVet", "Siden finnes ikke.", feil)
