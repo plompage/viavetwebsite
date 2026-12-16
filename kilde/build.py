@@ -116,7 +116,7 @@ FAQ = [
     ("Må jeg installere noe?", "Nei. ViaVet åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC. På telefonen legger du det på hjemskjermen, så starter det som en vanlig app."),
     ("Er ViaVet koblet direkte til Dyrehelseportalen?", "Ikke ennå. ViaVet lager rapporten med én rad per legemiddel per dyr, og du kopierer den inn i Dyrehelseportalen med ett trykk. Vi arbeider for å få til en direkte kobling."),
     ("Hvilke regnskapsprogram virker ViaVet med?", "Ordrefilen lages i dag for Duett, og kundelisten importeres fra Duett slik at kundenumrene er like begge steder. Journal, rapport og fakturagrunnlag virker uansett hvilket program du bruker. Si fra hva du bruker, så ser vi på det."),
-    ("Hvem kan lese journalene?", "Bare du. Hver veterinær har tilgang til sine egne journaler, og ingen andre kan lese dem. Det gjelder også regnskapsføreren og oss i Daltek. ViaVet følger kravene i forskrift om journal for dyrehelsepersonell og personvernreglene (GDPR)."),
+    ("Hvem kan lese journalene?", "Bare veterinærene i praksisen. Regnskapsføreren og vi i Daltek kan ikke lese journalene. Hver endring lagres med tidspunkt og hvem som gjorde den."),
     ("Hva skjer etter 30 dager?", "Du får beskjed før prøveperioden er over. Vil du fortsette, velger du hvordan du vil betale. Vil du ikke, trekkes ingenting, og du kan logge inn og hente ut det du har lagt inn i 90 dager."),
     ("Får jeg med meg dataene hvis jeg slutter?", "Ja. Du laster ned alt selv, når som helst, på mobil, nettbrett og PC, uten å bestille eller betale for det: en full kopi og et lesbart journalutdrag per kunde. Journalene skal oppbevares i ti år, også om du bytter system eller legger ned praksisen."),
     ("Hvem står bak?", "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026."),
@@ -219,12 +219,12 @@ forside = """
 </div></section>
 
 <section class="flate mork"><div class="innhold to">
-<div><h2>Bare du kan lese journalene dine</h2>
-<p>Hver veterinær har bare tilgang til sine egne journaler. Ingen andre kan lese dem, heller ikke regnskapsføreren eller vi i Daltek. Regnskapsføreren får egen bruker uten kostnad og ser kunder, oppdrag og fakturagrunnlag.</p>
-<p>ViaVet følger kravene i forskrift om journal for dyrehelsepersonell og personvernreglene (GDPR). Du inngår en databehandleravtale med oss før du legger inn data.</p>
+<div><h2>Hvem som kan lese journalene</h2>
+<p>Bare veterinærene i praksisen kan lese journalene. Regnskapsføreren og vi i Daltek kan ikke det. Regnskapsføreren får egen bruker uten kostnad og ser kunder, oppdrag og fakturagrunnlag.</p>
+<p>Hver endring i journalen lagres med tidspunkt og hvem som gjorde den, og du kan hente ut journalen per kunde i tidsrekkefølge. Du inngår en databehandleravtale med oss før du legger inn data.</p>
 <p><a href="{{P}}sikkerhet/">Les om sikkerhet og dine data</a></p></div>
 <div class="rull"><table>
-<thead><tr><th scope="col">Hvem ser hva</th><th scope="col">Du</th><th scope="col">Regnskapsfører</th><th scope="col">Daltek</th></tr></thead>
+<thead><tr><th scope="col">Hvem ser hva</th><th scope="col">Veterinær</th><th scope="col">Regnskapsfører</th><th scope="col">Daltek</th></tr></thead>
 <tbody>
 <tr><th scope="row">Kunder og oppdrag</th><td class="ja">Ja</td><td class="ja">Ja</td><td>Ved support</td></tr>
 <tr><th scope="row">Fakturagrunnlag</th><td class="ja">Ja</td><td class="ja">Ja</td><td>Ved support</td></tr>
