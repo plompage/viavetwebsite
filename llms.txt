@@ -1,0 +1,24 @@
+# ViaVet
+
+> ViaVet er et norsk journalsystem for veterinærer i produksjonsdyrpraksis. Veterinæren registrerer dyr, diagnose, legemidler og tjenester på telefonen under gårdsbesøket. Når besøket er fullført, er journalen skrevet, rapporten til Dyrehelseportalen klar til å kopieres inn, og fakturagrunnlaget klart for regnskapet.
+
+Fakta (oppdatert 16. desember 2026):
+
+- Målgruppe: veterinærer som jobber med storfe, sau, geit og gris ute hos bonden, alene eller i vaktlag.
+- Pris: 590 kr per veterinær per måned eks. mva. 5 690 kr for 12 måneder. Regnskapsfører har gratis bruker. 30 dager gratis prøveperiode uten kort.
+- Virker uten dekning. Åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC.
+- Journalene krypteres på enheten. Regnskapsføreren ser fakturagrunnlaget, ikke journalene.
+- Regnskap: ordrefil for Duett.
+- Dyrehelseportalen: rapporten kopieres inn. Direkte kobling finnes ikke ennå.
+- Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
+- Har ikke: timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør.
+- Leverandør: Daltek AS, Follebu i Gausdal. Kontakt: post@viavet.no
+
+## Sider
+
+- [Forside og priser](https://viavet.no/): hva ViaVet gjør gjennom en arbeidsdag, pris og spørsmål og svar
+- [Sikkerhet og dine data](https://viavet.no/sikkerhet/): kryptering, tilgang, eksport og sletting
+- [Velge journalsystem](https://viavet.no/journalsystem-produksjonsdyr/): krav fra Mattilsynet og sju spørsmål til leverandøren
+- [ViaVet eller Dyrejournal](https://viavet.no/viavet-eller-dyrejournal/): pris og funksjoner side om side
+- [Verktøy](https://viavet.no/verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)
+- [Hvem som står bak](https://viavet.no/om/)
