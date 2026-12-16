@@ -30,7 +30,7 @@
 
   function svar() {
     return {
-      vet: 'Bare meg',
+      vaktlag: valgt('vaktlag')[0] || '',
       dyr: valgt('dyr').join(', '),
       regnskap: valgt('regnskap')[0] || '',
       kundeliste: valgt('kundeliste')[0] || '',
@@ -41,7 +41,7 @@
   /* Oppstartslappen fylles ut etter hvert som svarene kommer */
   function oppdaterLapp() {
     var s = svar();
-    ['dyr', 'regnskap', 'kundeliste'].forEach(function (n) {
+    ['dyr', 'vaktlag', 'regnskap', 'kundeliste'].forEach(function (n) {
       var el = document.querySelector('[data-rad="' + n + '"]');
       el.textContent = s[n] || 'ikke valgt';
       el.classList.toggle('tom', !s[n]);
@@ -96,7 +96,7 @@
     function l(navn, verdi) { return navn + ': ' + (verdi || 'ikke oppgitt'); }
     return ['Hei,', '', 'Jeg vil prøve ViaVet i 30 dager.', '',
       l('Navn', s.navn), l('E-post', s.epost), l('Mobil', s.mobil), l('Praksis', s.praksis), '',
-      l('Dyr', s.dyr), l('Regnskap', s.regnskap), l('Kundeliste', s.kundeliste), '',
+      l('Dyr', s.dyr), l('Vaktlag', s.vaktlag), l('Regnskap', s.regnskap), l('Kundeliste', s.kundeliste), '',
       'Sendt fra viavet.no/bli-kunde'].join('\n');
   }
   function epostlenke(s) {
@@ -124,7 +124,7 @@
     if (!window.fetch) return reserve();
     var knapp = document.getElementById('kunde-send'), tekst = knapp.textContent;
     sender = true; knapp.disabled = true; knapp.textContent = 'Sender …';
-    var data = { navn: s.navn, epost: s.epost, mobil: s.mobil, praksis: s.praksis, vet: s.vet, dyr: s.dyr,
+    var data = { navn: s.navn, epost: s.epost, mobil: s.mobil, praksis: s.praksis, vet: s.vaktlag ? 'Vaktlag ' + s.vaktlag.toLowerCase() : '', dyr: s.dyr,
       regnskap: s.regnskap, kundeliste: s.kundeliste, kilde: 'viavet.no/bli-kunde', nettsted: felt('k-kontroll') };
     var avbryt = window.AbortController ? new AbortController() : null;
     var klokke = setTimeout(function () { if (avbryt) avbryt.abort(); }, 8000);
