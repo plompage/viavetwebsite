@@ -276,3 +276,6 @@ details p{color:var(--koks);max-width:40em}
 .fremhev{border-left:6px solid var(--gul);background:rgba(255,255,255,.06);padding:18px 20px;margin:26px 0;border-radius:0 10px 10px 0}
 .fremhev h3{margin:0 0 8px;font-size:22px;color:var(--hvit)}
 .fremhev p{margin:0}
+.tekstfelt textarea{width:100%;font:inherit;font-size:18px;line-height:1.45;padding:13px 14px;border:2px solid var(--sort);border-radius:8px;background:var(--hvit);color:var(--sort);min-height:160px;resize:vertical}
+.tekstfelt textarea[aria-invalid=true]{border-color:var(--haster);background:#FFF6EF}
+.tekstfelt input:focus-visible,.tekstfelt textarea:focus-visible{outline:3px solid var(--gul);outline-offset:2px}

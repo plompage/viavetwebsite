@@ -86,7 +86,7 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 <nav aria-label="Veiledning"><strong>Veiledning</strong>
 <a href="{p}journalsystem-produksjonsdyr/">Velge journalsystem</a><a href="{p}viavet-eller-dyrejournal/">ViaVet eller Dyrejournal</a><a href="{p}verktoy/#medisinpriser">Priskalkulator for medisiner</a><a href="{p}verktoy/">Fristkalkulator</a></nav>
 <nav aria-label="Kontakt"><strong>Kontakt</strong>
-<a href="mailto:{EPOST}">{EPOST}</a><a href="{APP}">Logg inn i appen</a><span>Ingen informasjonskapsler og ingen sporing</span></nav>
+<a href="{p}kontakt/">Kontakt oss</a><a href="{APP}">Logg inn i appen</a><span>Ingen informasjonskapsler og ingen sporing</span></nav>
 </div></footer>
 {skript.replace("{{P}}", p)}
 </body>
@@ -307,7 +307,7 @@ sikkerhet = """
 </tbody></table></div>
 
 <h2>Spørsmål om personvern eller avtalen?</h2>
-<p>Skriv til <a href="mailto:{{EPOST}}">{{EPOST}}</a>, så svarer vi.</p>
+<p><a href="{{P}}kontakt/?tema=personvern">Send oss en melding</a>, så svarer vi.</p>
 <p class="oppdatert">Sist oppdatert {{DATO}}.</p>
 </div></article>
 """
@@ -470,6 +470,58 @@ verktoy = """
 </div></article>
 """
 
+
+# ---------- Kontakt ----------
+kontakt = """
+<section class="hode"><div class="innhold">
+<p class="smuler"><a href="{{P}}">ViaVet</a> / Kontakt oss</p>
+<h1>Kontakt oss</h1>
+<p class="ingress">Velg hva det gjelder og skriv meldingen din, så svarer vi på e-post.</p>
+</div></section>
+<article class="artikkel"><div class="innhold smal">
+<noscript><div class="svar"><p>Skjemaet trenger JavaScript. Du kan også sende en e-post til <a href="mailto:{{EPOST}}">{{EPOST}}</a>.</p></div></noscript>
+<form id="kontakt-skjema" novalidate data-epost="{{EPOST}}">
+<fieldset class="sporsmal" style="margin-top:0"><legend>Hva gjelder det?</legend>
+<div class="valgrad"><label><input type="radio" name="tema" value="Spørsmål om ViaVet" data-kode="viavet"><span>Spørsmål om ViaVet</span></label><label><input type="radio" name="tema" value="Pris og avtale" data-kode="pris"><span>Pris og avtale</span></label><label><input type="radio" name="tema" value="Personvern og data" data-kode="personvern"><span>Personvern og data</span></label><label><input type="radio" name="tema" value="Hjelp med appen" data-kode="hjelp"><span>Hjelp med appen</span></label><label><input type="radio" name="tema" value="Samarbeid" data-kode="samarbeid"><span>Samarbeid</span></label><label><input type="radio" name="tema" value="Annet" data-kode="annet"><span>Annet</span></label></div>
+<p class="feil" id="kt-tema-feil" role="alert"></p></fieldset>
+<div class="tekstfelt"><label for="kt-navn">Navn</label>
+<input id="kt-navn" name="navn" type="text" autocomplete="name" autocapitalize="words" aria-describedby="kt-navn-feil">
+<p class="feil" id="kt-navn-feil" role="alert"></p></div>
+<div class="tekstfelt"><label for="kt-epost">E-post</label>
+<input id="kt-epost" name="epost" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" aria-describedby="kt-epost-feil">
+<p class="feil" id="kt-epost-feil" role="alert"></p></div>
+<div class="tekstfelt"><label for="kt-telefon">Telefon <small>(valgfritt)</small></label>
+<input id="kt-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div class="tekstfelt"><label for="kt-praksis">Praksis eller foretak <small>(valgfritt)</small></label>
+<input id="kt-praksis" name="praksis" type="text" autocomplete="organization"></div>
+<div class="tekstfelt"><label for="kt-melding">Melding</label>
+<textarea id="kt-melding" name="melding" rows="7" maxlength="4000" aria-describedby="kt-melding-feil"></textarea>
+<p class="feil" id="kt-melding-feil" role="alert"></p></div>
+<div class="lese" aria-hidden="true"><label for="kt-kontroll">La dette feltet stå tomt</label><input id="kt-kontroll" name="kontrollfelt" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="videre"><button class="knapp" type="submit" id="kt-send">Send meldingen</button></div>
+<p class="trygg">Meldingen lagres i Sverige. Vi bruker opplysningene bare til å svare deg.</p>
+</form>
+
+<div id="kt-ferdig" class="ferdig" hidden>
+<div id="kt-direkte">
+<p class="merke">Mottatt</p>
+<h2 tabindex="-1">Takk for meldingen</h2>
+<p>Vi svarer til <strong id="kt-adresse"></strong>.</p>
+</div>
+<div id="kt-reserve" hidden>
+<p class="merke">Ett trykk igjen</p>
+<h2 tabindex="-1">Send e-posten som åpnet seg</h2>
+<p>Vi fikk ikke sendt meldingen direkte. E-postprogrammet ditt skal i stedet ha åpnet en ferdig utfylt e-post til {{EPOST}}. Trykk send der.</p>
+<div class="boks"><h3>Åpnet det seg ingen e-post?</h3>
+<p>Kopier meldingen og send den til <a href="mailto:{{EPOST}}">{{EPOST}}</a>.</p>
+<pre id="kt-tekst" tabindex="0"></pre>
+<div class="medknapper"><button type="button" class="knapp gronn liten" id="kt-kopier">Kopier meldingen</button></div>
+<p id="kt-status" class="kilde" role="status" style="margin:12px 0 0"></p></div>
+</div>
+</div>
+</div></article>
+"""
+
 blikunde = """
 <section class="hode"><div class="innhold">
 <p class="smuler"><a href="{{P}}">ViaVet</a> / Bli kunde</p>
@@ -615,6 +667,7 @@ def main():
     shutil.copy(ROT / "src/site.js", UT / "js/site.js")
     shutil.copy(ROT / "src/verktoy.js", UT / "js/verktoy.js")
     shutil.copy(ROT / "src/bli-kunde.js", UT / "js/bli-kunde.js")
+    shutil.copy(ROT / "src/kontakt.js", UT / "js/kontakt.js")
     shutil.copy(ROT / "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2", UT / "fonts/archivo.woff2")
     shutil.copy(ROT / "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", UT / "fonts/plex-mono-500.woff2")
     bilder()
@@ -634,6 +687,8 @@ def main():
     t = "Verktøy for veterinærer: medisinpriser, VetReg-frist, DVP-frist og tilbakeholdelsestid – ViaVet"; d = "Gratis verktøy for produksjonsdyrveterinærer: salgspris på medisiner per ml med påslag, frist for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over."
     side("verktoy/", t, d, verktoy, aktiv="verktoy", smuler=[("Verktøy", "verktoy/")], skript='<script src="{{P}}js/verktoy.js" defer></script>',
          ld=[{"@type": "WebApplication", "name": "Verktøy for produksjonsdyrveterinærer", "url": BASE + "verktoy/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "nb", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}}])
+    t = "Kontakt oss – ViaVet"; d = "Send en melding til ViaVet om pris, avtale, personvern eller hjelp med appen. Vi svarer på e-post."
+    side("kontakt/", t, d, kontakt, smuler=[("Kontakt oss", "kontakt/")], skript='<script src="{{P}}js/kontakt.js" defer></script>')
     t = "Bli kunde: prøv ViaVet gratis i 30 dager"; d = "Prøv ViaVet gratis i 30 dager med alle funksjoner. Du trenger ikke oppgi betalingskort. Vi svarer med en invitasjon og hjelper deg med kundelisten."
     side("bli-kunde/", t, d, blikunde, aktiv="kunde", smuler=[("Bli kunde", "bli-kunde/")], skript='<script src="{{P}}js/bli-kunde.js" defer></script>')
     # 404 med absolutte stier (GitHub Pages viser den fra alle adresser)
@@ -641,7 +696,7 @@ def main():
     h = (UT / "x404/index.html").read_text(encoding="utf-8").replace('"../', '"/').replace('<link rel="canonical" href="https://viavet.no/x404/">', '<meta name="robots" content="noindex">')
     (UT / "404.html").write_text(h, encoding="utf-8"); shutil.rmtree(UT / "x404")
 
-    stier = ["", "sikkerhet/", "journalsystem-produksjonsdyr/", "viavet-eller-dyrejournal/", "verktoy/", "bli-kunde/"]
+    stier = ["", "sikkerhet/", "journalsystem-produksjonsdyr/", "viavet-eller-dyrejournal/", "verktoy/", "kontakt/", "bli-kunde/"]
     (UT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{s}</loc><lastmod>{DATO}</lastmod></url>\n" for s in stier) + "</urlset>\n", encoding="utf-8")
     roboter = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Bingbot", "Googlebot"]
     (UT / "robots.txt").write_text("# viavet.no er åpen for søkemotorer og KI-søk.\nUser-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {r}\nAllow: /\n\n" for r in roboter) + f"Sitemap: {BASE}sitemap.xml\n", encoding="utf-8")
