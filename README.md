@@ -47,3 +47,7 @@ Appen blir liggende på https://plompage.github.io/vet-oppdrag/. «Logg inn» p�
 ## Kildefilene
 
 Siden lages av `kilde/build.py` fra `kilde/src` og skjermbildene i `kilde/raw`. Etter `npm install` i `kilde` kjøres `python3 build.py`, og innholdet i `kilde/site` kopieres til roten av repositoriet. `CNAME` legges bare til når viavet.no peker hit.
+
+## Kildefilene
+
+Siden lages av `kilde/build.py` fra `kilde/src` og skjermbildene i `kilde/raw`. Etter `npm install` i `kilde` kjøres `python3 build.py`, og innholdet i `kilde/site` kopieres til roten av repositoriet. `CNAME` legges bare til når viavet.no peker hit.

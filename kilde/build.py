@@ -114,7 +114,7 @@ FAQ = [
     ("Hvilke regnskapsprogram virker ViaVet med?", "Ordrefilen lages i dag for Duett, og kundelisten importeres fra Duett slik at kundenumrene er like begge steder. Journal, rapport og fakturagrunnlag virker uansett hvilket program du bruker. Si fra hva du bruker, så ser vi på det."),
     ("Hvem kan lese journalene?", "Bare veterinærene i praksisen, med journalpassordet. Journalene krypteres på telefonen før de sendes, så verken regnskapsføreren eller vi som lager ViaVet kan lese dem."),
     ("Hva skjer etter 30 dager?", "Du får beskjed før prøveperioden er over. Vil du fortsette, velger du hvordan du vil betale. Vil du ikke, trekkes ingenting, og du kan logge inn og hente ut det du har lagt inn i 90 dager."),
-    ("Får jeg med meg dataene hvis jeg slutter?", "Ja. Du kan når som helst laste ned en full kopi av alt du har lagt inn, og et lesbart journalutdrag per kunde."),
+    ("Får jeg med meg dataene hvis jeg slutter?", "Ja. Du laster ned alt selv, når som helst, på mobil, nettbrett og PC, uten å bestille eller betale for det: en full kopi og et lesbart journalutdrag per kunde. Journalene skal oppbevares i ti år, også om du bytter system eller legger ned praksisen."),
     ("Hvem står bak?", "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026."),
 ]
 faq_html = "\n".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
@@ -286,6 +286,7 @@ sikkerhet = """
 <li><strong>Journalutdrag per kunde:</strong> lesbar tekst med alle besøk, dyr, diagnoser, behandlinger og legemidler.</li>
 <li><strong>Fakturagrunnlag og rapporter:</strong> ordrefil til regnskapsprogrammet, varefil, og rapporten til Dyrehelseportalen som tabell.</li>
 </ul>
+<p>Journalopplysninger skal oppbevares i ti år etter <a href="https://lovdata.no/dokument/SF/forskrift/2006-02-20-229">forskrift om journal for dyrehelsepersonell</a>. Det gjelder også om du bytter system eller legger ned praksisen. I ViaVet henter du ut alt selv, på mobil, nettbrett og PC, uten å bestille eller betale for det.</p>
 <p>Velger du å ikke fortsette etter prøveperioden, blir kontoen stående i 90 dager slik at du kan hente ut det du har lagt inn. Slutter du som kunde senere, får du en full eksport, og deretter slettes dataene, også fra sikkerhetskopiene innen 90 dager.</p>
 
 <h2>Journalen krypteres før den forlater telefonen</h2>
@@ -331,9 +332,10 @@ veiledning = """
 <li>Opplysningene skal kunne fremstilles kronologisk.</li>
 <li>Et elektronisk journalsystem må kunne oppsummere undersøkelser, behandlinger, kommunikasjon med dyreholder og forskrivning av resepter.</li>
 <li>Endringer i journalen må kunne spores.</li>
+<li>Journalopplysninger skal oppbevares i ti år. Det gjelder også om du bytter journalsystem eller legger ned praksisen.</li>
 <li>Bruk av legemidler på matproduserende dyr skal rapporteres til Veterinært legemiddelregister (VetReg) innen 7 dager.</li>
 </ul>
-<p class="kilde">Kilder: <a href="https://mattilsynet.no/dyr/dyrehelsepersonell/kravene-ved-journalforing-for-dyrehelsepersonell">Mattilsynet, kravene ved journalføring for dyrehelsepersonell</a> og <a href="https://mattilsynet.no/dyr/dyrehelsepersonell/rapportering-til-vetreg-og-koder-til-resepter">Mattilsynet, rapportering til VetReg</a>.</p>
+<p class="kilde">Kilder: <a href="https://mattilsynet.no/dyr/dyrehelsepersonell/kravene-ved-journalforing-for-dyrehelsepersonell">Mattilsynet, kravene ved journalføring for dyrehelsepersonell</a> , <a href="https://mattilsynet.no/dyr/dyrehelsepersonell/rapportering-til-vetreg-og-koder-til-resepter">Mattilsynet, rapportering til VetReg</a> og <a href="https://lovdata.no/dokument/SF/forskrift/2006-02-20-229">forskrift om journal for dyrehelsepersonell</a>, § 6.</p>
 
 <h2>Sju spørsmål å stille leverandøren</h2>
 <h3>1. Virker det i et fjøs uten dekning?</h3>
@@ -349,7 +351,7 @@ veiledning = """
 <h3>6. Hva koster det for akkurat din praksis?</h3>
 <p>Regn ut prisen for din situasjon. I et vaktsamarbeid der hver veterinær har eget organisasjonsnummer, kan hver enkelt regnes som egen kunde. Spør også hva import av data og integrasjoner koster.</p>
 <h3>7. Får du dataene med deg ut?</h3>
-<p>Spør om du kan laste ned en full kopi selv, i et format du kan lese uten leverandøren, og hvor lenge du har tilgang hvis du sier opp.</p>
+<p>Journalene skal oppbevares i ti år, også etter at du har sluttet å bruke systemet. Spør om du kan laste ned en full kopi selv, om det koster noe, om formatet kan leses uten leverandøren, og hvor lenge du har tilgang hvis du sier opp.</p>
 
 <h2>Slik svarer ViaVet på de sju spørsmålene</h2>
 <div class="rull"><table>
@@ -361,7 +363,7 @@ veiledning = """
 <tr><th scope="row">Mange dyr</th><td>Ja, med resultat per dyr, med eller uten øremerker.</td></tr>
 <tr><th scope="row">Regnskap</th><td>Ordrefil for Duett. Regnskapsfører har egen bruker uten journaltilgang, uten kostnad.</td></tr>
 <tr><th scope="row">Pris</th><td>{{PRIS}} kr per veterinær per måned eks. mva, alt inkludert.</td></tr>
-<tr><th scope="row">Data ut</th><td>Full kopi og journalutdrag per kunde, når som helst.</td></tr>
+<tr><th scope="row">Data ut</th><td>Full kopi og lesbart journalutdrag per kunde. Du laster ned selv, når som helst, uten kostnad.</td></tr>
 </tbody></table></div>
 <p>Trenger du timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør for smådyr, er ViaVet ikke riktig valg. Da bør du se på et klinikksystem. Se også <a href="{{P}}viavet-eller-dyrejournal/">ViaVet eller Dyrejournal</a>.</p>
 <p><a class="knapp gronn" href="{{MAIL}}">Be om prøvetilgang</a></p>
@@ -394,9 +396,14 @@ sammenlign = """
 <tr><th scope="row">Uten dekning</th><td>Ja</td><td>Ikke omtalt på nettsidene deres</td></tr>
 <tr><th scope="row">DVP-besøk, semin for Geno og vaktlag</th><td>Ja</td><td>Ikke omtalt på nettsidene deres</td></tr>
 <tr><th scope="row">Import av data ved oppstart</th><td>Hjelp med kundeliste, prisliste og medisinliste er inkludert</td><td>5 500 kr for import fra tidligere journalsystem</td></tr>
+<tr><th scope="row">Uttak av data når du slutter</th><td>Du laster ned alt selv, når som helst, på mobil, nettbrett og PC. Uten kostnad</td><td>Bestilles fra Dyrejournal og leveres som CSV. 5 500 kr per 14.12.2026</td></tr>
 <tr><th scope="row">Binding</th><td>Ingen</td><td>Ingen</td></tr>
 </tbody></table></div>
-<p class="kilde">Alle priser er eks. mva. Dyrejournals priser og funksjoner er lest {{DATO}} fra <a href="https://www.dyrejournal.no/v2/siste-nytt/priser/20">prislisten</a> og <a href="https://www.dyrejournal.no/v2/om-dyrejournal/om-dyrejournal/5">produktbeskrivelsen</a> deres. De kan ha rabatter og funksjoner som ikke står der. Ser du en feil, skriv til <a href="mailto:{{EPOST}}">{{EPOST}}</a>, så retter vi den.</p>
+<p class="kilde">Alle priser er eks. mva. Dyrejournals priser og funksjoner er lest {{DATO}} fra <a href="https://www.dyrejournal.no/v2/siste-nytt/priser/20">prislisten</a> , <a href="https://www.dyrejournal.no/v2/om-dyrejournal/om-dyrejournal/5">produktbeskrivelsen</a> og <a href="https://dyrejournal.no/v2/Siste%20nytt/">nyhetssaken om oppbevaring av journaler</a> deres. De kan ha rabatter og funksjoner som ikke står der. Ser du en feil, skriv til <a href="mailto:{{EPOST}}">{{EPOST}}</a>, så retter vi den.</p>
+
+<h2>Journalene skal oppbevares i ti år</h2>
+<p>Etter <a href="https://lovdata.no/dokument/SF/forskrift/2006-02-20-229">forskrift om journal for dyrehelsepersonell</a> skal journalopplysninger oppbevares i ti år. Bytter du journalsystem eller legger ned praksisen, må du selv sørge for at journalene tas vare på. Derfor betyr det noe hvordan du får dem ut.</p>
+<p>I ViaVet laster du ned en full kopi og et lesbart journalutdrag per kunde selv, når du vil. Hos Dyrejournal bestilles uttaket, og det koster 5 500 kr eks. mva per 14.12.2026.</p>
 
 <h2>Velg Dyrejournal hvis</h2>
 <ul>
@@ -412,6 +419,7 @@ sammenlign = """
 <li>du ofte står i fjøs uten dekning</li>
 <li>du bruker Duett, eller vil gi regnskapsføreren tilgang uten at hun ser journalene</li>
 <li>du vil ha DVP-besøk, semin for Geno og vaktlaget i samme app</li>
+<li>du vil kunne hente ut journalene dine selv, uten å betale for det</li>
 </ul>
 <p>Er du usikker, prøv ViaVet i 30 dager på egne oppdrag. Det koster ingenting, og du kan laste ned alt du har lagt inn.</p>
 <p><a class="knapp gronn" href="{{MAIL}}">Be om prøvetilgang</a></p>
@@ -525,6 +533,8 @@ def main():
     shutil.copy(ROT / "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2", UT / "fonts/archivo.woff2")
     shutil.copy(ROT / "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", UT / "fonts/plex-mono-500.woff2")
     bilder()
+    for f in ("deling.png", "ikon-180.png", "ikon-512.png"):
+        shutil.copy(ROT / "src/bilder" / f, UT / "bilder" / f)
 
     side("", "ViaVet – journalsystem for produksjonsdyrveterinærer",
          "ViaVet samler inn alt mens du er på gården. Journal, rapport til Dyrehelseportalen og fakturagrunnlag er klare når besøket er fullført. 30 dager gratis.",
@@ -563,6 +573,7 @@ Fakta (oppdatert {DATO_TEKST}):
 - Regnskap: ordrefil for Duett.
 - Dyrehelseportalen: rapporten kopieres inn. Direkte kobling finnes ikke ennå.
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
+- Uttak av data: veterinæren laster ned full kopi og lesbart journalutdrag per kunde selv, når som helst, uten kostnad. Journaler skal etter forskrift om journal for dyrehelsepersonell oppbevares i ti år.
 - Har ikke: timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør.
 - Leverandør: Daltek AS, Follebu i Gausdal. Kontakt: {EPOST}
 
