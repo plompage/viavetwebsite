@@ -297,16 +297,16 @@ sikkerhet = """
 <h2>Bare du kan lese journalene dine</h2>
 <p>Journalene er kryptert, og bare du kan lese dem. Verken regnskapsføreren eller vi i Daltek har tilgang til dem.</p>
 
-<h2>Tilgang, avtale og drift</h2>
+<h2>Dette kan du regne med</h2>
 <div class="rull"><table>
 <tbody>
-<tr><th scope="row">Hvem ser hva</th><td>Du ser alt. Regnskapsføreren ser kunder, oppdrag og fakturagrunnlag, men ikke journalene.</td></tr>
-<tr><th scope="row">Innlogging</th><td>Du logger inn med passord og en kode på telefonen, slik du kjenner fra nettbanken.</td></tr>
-<tr><th scope="row">Avtale</th><td>Du godtar en kundeavtale med databehandleravtale i appen før du legger inn data. Praksisen er behandlingsansvarlig, og Daltek er databehandler.</td></tr>
-<tr><th scope="row">Lagring</th><td>Dataene lagres i Sverige. Du får beskjed minst 30 dager før vi tar i bruk en ny leverandør som skal behandle dem.</td></tr>
-<tr><th scope="row">Sikkerhetskopi</th><td>Vi tar sikkerhetskopi minst én gang i måneden og kontrollerer at den virker.</td></tr>
-<tr><th scope="row">Support</th><td>Skjermbilder du sender oss, kan sladdes før de forlater telefonen, og de slettes når saken er lukket.</td></tr>
-<tr><th scope="row">Sporing</th><td>Verken appen eller denne nettsiden bruker informasjonskapsler til sporing eller annonser. Nettsiden laster ingenting fra andre enn oss.</td></tr>
+<tr><th scope="row">Hvem ser hva</th><td>Du ser alt. Regnskapsføreren ser det som trengs til regnskapet, men ikke journalene.</td></tr>
+<tr><th scope="row">Innlogging</th><td>Innloggingen har to trinn, slik du kjenner fra nettbanken. Ingen kommer inn med bare passordet ditt.</td></tr>
+<tr><th scope="row">Avtale</th><td>Før du starter, godtar du en avtale i appen. Den sier at vi bare bruker opplysningene dine til å levere ViaVet til deg.</td></tr>
+<tr><th scope="row">Lagring</th><td>Dataene lagres i Sverige.</td></tr>
+<tr><th scope="row">Sikkerhetskopi</th><td>Vi tar sikkerhetskopi av alt minst én gang i måneden.</td></tr>
+<tr><th scope="row">Support</th><td>Når du ber om hjelp, kan du skjule opplysninger på skjermbilder før du sender dem. Vi sletter dem når saken er løst.</td></tr>
+<tr><th scope="row">Reklame</th><td>Ingen sporing eller reklame, verken i appen eller på nettsiden.</td></tr>
 </tbody></table></div>
 
 <h2>Spørsmål om personvern eller avtalen?</h2>
