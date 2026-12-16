@@ -11,7 +11,8 @@ EPOST = "post@viavet.no"
 APP = "https://plompage.github.io/vet-oppdrag/"
 DATO = "2026-12-16"
 DATO_TEKST = "16. desember 2026"
-PRIS = "590"
+PRIS = "890"      # ordinær pris per måned uten binding
+LANS = "445"      # lanseringspris: 50 % i to år
 MAIL = f"mailto:{EPOST}?subject=Pr%C3%B8vetilgang%20til%20ViaVet&body=Hei%2C%0A%0AJeg%20vil%20pr%C3%B8ve%20ViaVet.%0A%0ANavn%3A%0APraksis%3A%0ATelefon%3A%0ARegnskapsprogram%3A%0A"
 
 LOGO = '<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6h16a4 4 0 0 1 4 4v14a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V10a4 4 0 0 1 4-4z" fill="#E8B93A"/><circle cx="16" cy="10.5" r="2.2" fill="#1E4230"/><path d="M10.5 15.5 16 25l5.5-9.5" fill="none" stroke="#0E0F0E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>'
@@ -72,7 +73,7 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 <a class="knapp liten" href="{MAIL}">Be om prøvetilgang</a>
 </div></header>
 <main id="hoved">
-{kropp.replace("{{P}}", p).replace("{{MAIL}}", MAIL).replace("{{EPOST}}", EPOST).replace("{{PRIS}}", PRIS).replace("{{DATO}}", DATO_TEKST)}
+{kropp.replace("{{P}}", p).replace("{{MAIL}}", MAIL).replace("{{EPOST}}", EPOST).replace("{{PRIS}}", PRIS).replace("{{LANS}}", LANS).replace("{{DATO}}", DATO_TEKST)}
 </main>
 <footer class="bunn"><div class="innhold">
 <div><a class="logo" href="{p}">{LOGO}ViaVet</a>
@@ -107,7 +108,7 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 # ---------- Forsiden ----------
 FAQ = [
     ("Hva er ViaVet?", "ViaVet er et journalsystem for veterinærer som jobber med produksjonsdyr ute hos bonden. Du registrerer dyr, diagnose, legemidler og tjenester på telefonen under besøket. Når besøket er fullført, er journalen skrevet, rapporten til Dyrehelseportalen klar til å kopieres inn, og fakturagrunnlaget ligger klart for regnskapet."),
-    ("Hva koster ViaVet?", f"{PRIS} kr per veterinær per måned, eks. mva. Betaler du for 12 måneder, er prisen 5 690 kr. Alle funksjoner er med, og regnskapsføreren får egen bruker uten kostnad. De første 30 dagene er gratis, uten kort."),
+    ("Hva koster ViaVet?", f"Ordinær pris er {PRIS} kr per veterinær per måned, eks. mva. Nå er det lanseringspris: {LANS} kr per måned i to år. Betaler du for 12 måneder om gangen, er lanseringsprisen 4 134 kr per år (ordinært 8 268 kr). Etter to år betaler du ordinær pris slik den er da. Alle funksjoner er med, og regnskapsføreren får egen bruker uten kostnad. De første 30 dagene er gratis, uten kort."),
     ("Virker det uten dekning?", "Ja. Uten nett lagres alt på telefonen og sendes når dekningen er tilbake. Du kan starte besøk, skrive journal og fullføre oppdrag i et fjøs uten mobilsignal."),
     ("Må jeg installere noe?", "Nei. ViaVet åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC. På telefonen legger du det på hjemskjermen, så starter det som en vanlig app."),
     ("Er ViaVet koblet direkte til Dyrehelseportalen?", "Ikke ennå. ViaVet lager rapporten med én rad per legemiddel per dyr, og du kopierer den inn i Dyrehelseportalen med ett trykk. En direkte kobling er noe vi arbeider for å få på plass."),
@@ -125,7 +126,7 @@ app_ld = {"@type": "SoftwareApplication", "@id": BASE + "#app", "name": "ViaVet"
           "description": "Journalsystem for produksjonsdyrveterinærer. Journal, rapport til Dyrehelseportalen og fakturagrunnlag er klare når besøket er fullført.",
           "audience": {"@type": "Audience", "audienceType": "Veterinærer i produksjonsdyrpraksis"},
           "featureList": ["Journal per dyr med øremerke", "Rapport til Dyrehelseportalen", "Fakturagrunnlag og ordrefil til Duett", "Virker uten dekning", "DVP-besøk og avtaler", "Semin for Geno", "Vakt og vaktlag", "Egen bruker for regnskapsfører"],
-          "offers": {"@type": "Offer", "price": PRIS, "priceCurrency": "NOK", "description": "Per veterinær per måned, eks. mva. 30 dager gratis."},
+          "offers": {"@type": "Offer", "price": LANS, "priceCurrency": "NOK", "description": f"Lanseringspris per veterinær per måned i to år, eks. mva. Ordinær pris er {PRIS} kr. 30 dager gratis."},
           "publisher": {"@id": BASE + "#org"}}
 
 forside = """
@@ -242,19 +243,21 @@ forside = """
 
 <section class="flate pris" id="pris"><div class="innhold to">
 <div><h2>Prøv det på neste besøk</h2>
-<p class="tall">{{PRIS}} kr<small>per veterinær per måned, eks. mva</small></p>
+<p class="merke">Lanseringspris: halv pris i to år</p>
+<p class="tall"><span class="na">{{LANS}} kr</span> <del><span class="lese">Ordinær pris </span>{{PRIS}} kr</del><small>per veterinær per måned, eks. mva</small></p>
 <p style="margin-top:24px">De første 30 dagene er gratis, med alle funksjoner og på dine egne oppdrag. Du trenger ikke kort, og ingenting trekkes automatisk. Det du legger inn, er ditt og blir med videre.</p>
 <a class="knapp" href="{{MAIL}}">Be om prøvetilgang</a>
 <p style="font-size:15px;margin-top:14px">Knappen åpner en e-post til {{EPOST}}. Vi svarer med en invitasjon og hjelper deg med kundelisten.</p></div>
-<div class="rull"><table>
-<thead><tr><th scope="col">Betal for</th><th scope="col">Pris eks. mva</th><th scope="col">Per måned</th></tr></thead>
+<div><div class="rull"><table class="pristabell">
+<thead><tr><th scope="col">Betal for</th><th scope="col">Per måned</th><th scope="col">Du betaler</th></tr></thead>
 <tbody>
-<tr><th scope="row">1 måned</th><td>590 kr</td><td>590 kr</td></tr>
-<tr><th scope="row">3 måneder</th><td>1 690 kr</td><td>563 kr</td></tr>
-<tr><th scope="row">6 måneder</th><td>3 190 kr</td><td>532 kr</td></tr>
-<tr><th scope="row">12 måneder</th><td>5 690 kr</td><td>474 kr</td></tr>
-<tr><th scope="row">Regnskapsfører</th><td>0 kr</td><td>0 kr</td></tr>
+<tr><th scope="row">1 måned</th><td><del><span class="lese">Ordinær pris </span>890 kr</del> <b>445 kr</b></td><td><del><span class="lese">Ordinær pris </span>890 kr</del> <b>445 kr</b></td></tr>
+<tr><th scope="row">3 måneder</th><td><del><span class="lese">Ordinær pris </span>850 kr</del> <b>425 kr</b></td><td><del><span class="lese">Ordinær pris </span>2 550 kr</del> <b>1 275 kr</b></td></tr>
+<tr><th scope="row">6 måneder</th><td><del><span class="lese">Ordinær pris </span>798 kr</del> <b>399 kr</b></td><td><del><span class="lese">Ordinær pris </span>4 788 kr</del> <b>2 394 kr</b></td></tr>
+<tr><th scope="row">12 måneder</th><td><del><span class="lese">Ordinær pris </span>689 kr</del> <b>344,50 kr</b></td><td><del><span class="lese">Ordinær pris </span>8 268 kr</del> <b>4 134 kr</b></td></tr>
+<tr><th scope="row">Regnskapsfører</th><td><b>0 kr</b></td><td><b>0 kr</b></td></tr>
 </tbody></table></div>
+<p class="vilkar">Alle priser er eks. mva. Den overstrøkne prisen er ordinær pris. Lanseringsprisen gjelder i to år fra du starter og reguleres en gang i året med konsumprisindeksen. Etter to år betaler du ordinær pris slik den er da.</p></div>
 </div></section>
 
 <section class="flate hvit"><div class="innhold smal">
@@ -362,7 +365,7 @@ veiledning = """
 <tr><th scope="row">Dyrehelseportalen</th><td>Rapporten kopieres inn med ett trykk. Direkte sending finnes ikke ennå.</td></tr>
 <tr><th scope="row">Mange dyr</th><td>Ja, med resultat per dyr, med eller uten øremerker.</td></tr>
 <tr><th scope="row">Regnskap</th><td>Ordrefil for Duett. Regnskapsfører har egen bruker uten journaltilgang, uten kostnad.</td></tr>
-<tr><th scope="row">Pris</th><td>{{PRIS}} kr per veterinær per måned eks. mva, alt inkludert.</td></tr>
+<tr><th scope="row">Pris</th><td>Lanseringspris {{LANS}} kr per veterinær per måned i to år, eks. mva. Ordinær pris er {{PRIS}} kr. Alt er inkludert.</td></tr>
 <tr><th scope="row">Data ut</th><td>Full kopi og lesbart journalutdrag per kunde. Du laster ned selv, når som helst, uten kostnad.</td></tr>
 </tbody></table></div>
 <p>Trenger du timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør for smådyr, er ViaVet ikke riktig valg. Da bør du se på et klinikksystem. Se også <a href="{{P}}viavet-eller-dyrejournal/">ViaVet eller Dyrejournal</a>.</p>
@@ -386,7 +389,7 @@ sammenlign = """
 <thead><tr><th scope="col"></th><th scope="col">ViaVet</th><th scope="col">Dyrejournal</th></tr></thead>
 <tbody>
 <tr><th scope="row">Laget for</th><td>Produksjonsdyrpraksis ute hos bonden</td><td>Smådyr, produksjonsdyr og hest, klinikker og enkeltveterinærer</td></tr>
-<tr><th scope="row">Pris for én veterinær</th><td>{{PRIS}} kr per måned</td><td>1 099 kr per måned</td></tr>
+<tr><th scope="row">Pris for én veterinær</th><td>{{PRIS}} kr per måned. Lanseringspris {{LANS}} kr i to år</td><td>1 099 kr per måned</td></tr>
 <tr><th scope="row">Flere veterinærer</th><td>{{PRIS}} kr per veterinær</td><td>549 kr per påfølgende veterinær i samme foretak. Veterinærer med hvert sitt organisasjonsnummer regnes hver for seg</td></tr>
 <tr><th scope="row">Regnskapsfører eller assistent</th><td>0 kr</td><td>219 kr per måned</td></tr>
 <tr><th scope="row">Regnskapsprogram</th><td>Ordrefil for Duett, inkludert</td><td>Tripletex, Fiken, PowerOffice GO eller Duett for 219 kr per måned</td></tr>
@@ -567,7 +570,7 @@ def main():
 Fakta (oppdatert {DATO_TEKST}):
 
 - Målgruppe: veterinærer som jobber med storfe, sau, geit og gris ute hos bonden, alene eller i vaktlag.
-- Pris: {PRIS} kr per veterinær per måned eks. mva. 5 690 kr for 12 måneder. Regnskapsfører har gratis bruker. 30 dager gratis prøveperiode uten kort.
+- Pris: ordinært {PRIS} kr per veterinær per måned eks. mva (8 268 kr for 12 måneder). Lanseringspris: {LANS} kr per måned i to år (4 134 kr for 12 måneder), deretter ordinær pris. Regnskapsfører har gratis bruker. 30 dager gratis prøveperiode uten kort.
 - Virker uten dekning. Åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC.
 - Journalene krypteres på enheten. Regnskapsføreren ser fakturagrunnlaget, ikke journalene.
 - Regnskap: ordrefil for Duett.

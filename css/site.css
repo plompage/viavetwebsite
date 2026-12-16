@@ -125,6 +125,13 @@ thead th{border-bottom:2px solid var(--sort);font-weight:700}
 .pris .tall{font-size:clamp(64px,9vw,128px);font-weight:800;font-stretch:72%;line-height:.9;margin:0}
 .pris .tall small{display:block;font-size:20px;line-height:1.4;font-stretch:100%;font-weight:500;letter-spacing:0;margin-top:12px;color:#DCE3DA}
 .pris p{color:#DCE3DA}
+.lese{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pris p.merke{color:var(--sort);font-size:clamp(12px,3.5vw,17px);margin:0 0 22px}
+.pris .tall del{font-size:.34em;font-weight:600;font-stretch:88%;color:#B9C7BC;text-decoration-thickness:.09em;white-space:nowrap;vertical-align:.95em;margin-left:.15em}
+.pris .tall .na{white-space:nowrap}
+.pristabell del{color:#B9C7BC;margin-right:.45em;white-space:nowrap}
+.pristabell b{color:var(--hvit);white-space:nowrap}
+.pris p.vilkar{font-size:15px;margin-top:16px}
 .pris table{color:var(--hvit)}
 .pris th,.pris td{border-color:#4D6B5A}
 .pris thead th{border-color:var(--hvit)}
