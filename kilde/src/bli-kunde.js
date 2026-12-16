@@ -30,7 +30,7 @@
 
   function svar() {
     return {
-      vet: valgt('vet')[0] || '',
+      vet: 'Bare meg',
       dyr: valgt('dyr').join(', '),
       regnskap: valgt('regnskap')[0] || '',
       kundeliste: valgt('kundeliste')[0] || '',
@@ -41,7 +41,7 @@
   /* Oppstartslappen fylles ut etter hvert som svarene kommer */
   function oppdaterLapp() {
     var s = svar();
-    ['vet', 'dyr', 'regnskap', 'kundeliste'].forEach(function (n) {
+    ['dyr', 'regnskap', 'kundeliste'].forEach(function (n) {
       var el = document.querySelector('[data-rad="' + n + '"]');
       el.textContent = s[n] || 'ikke valgt';
       el.classList.toggle('tom', !s[n]);
@@ -84,11 +84,6 @@
   }
 
   function gyldig(i) {
-    if (i === 0) {
-      var ok = settFeil('k-vet', valgt('vet').length ? '' : 'Velg hvor mange som skal bruke ViaVet.');
-      if (!ok) skjema.querySelector('input[name="vet"]').focus();
-      return ok;
-    }
     if (i === 2) {
       var n = sjekkNavn(), e = sjekkEpost();
       if (!n) document.getElementById('k-navn').focus(); else if (!e) document.getElementById('k-epost').focus();
@@ -101,7 +96,7 @@
     function l(navn, verdi) { return navn + ': ' + (verdi || 'ikke oppgitt'); }
     return ['Hei,', '', 'Jeg vil prøve ViaVet i 30 dager.', '',
       l('Navn', s.navn), l('E-post', s.epost), l('Mobil', s.mobil), l('Praksis', s.praksis), '',
-      l('Veterinærer', s.vet), l('Dyr', s.dyr), l('Regnskap', s.regnskap), l('Kundeliste', s.kundeliste), '',
+      l('Dyr', s.dyr), l('Regnskap', s.regnskap), l('Kundeliste', s.kundeliste), '',
       'Sendt fra viavet.no/bli-kunde'].join('\n');
   }
   function epostlenke(s) {
@@ -151,7 +146,6 @@
   });
   skjema.addEventListener('change', function (e) {
     oppdaterLapp();
-    if (e.target.name === 'vet') settFeil('k-vet', '');
   });
   // Feil vises først når feltet forlates, og forsvinner så snart det er rettet
   document.getElementById('k-navn').addEventListener('blur', function () { if (felt('k-navn')) sjekkNavn(); });

@@ -116,7 +116,7 @@ FAQ = [
     ("Må jeg installere noe?", "Nei. ViaVet åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC. På telefonen legger du det på hjemskjermen, så starter det som en vanlig app."),
     ("Er ViaVet koblet direkte til Dyrehelseportalen?", "Ikke ennå. ViaVet lager rapporten med én rad per legemiddel per dyr, og du kopierer den inn i Dyrehelseportalen med ett trykk. Vi arbeider for å få til en direkte kobling."),
     ("Hvilke regnskapsprogram virker ViaVet med?", "Ordrefilen lages i dag for Duett, og kundelisten importeres fra Duett slik at kundenumrene er like begge steder. Journal, rapport og fakturagrunnlag virker uansett hvilket program du bruker. Si fra hva du bruker, så ser vi på det."),
-    ("Hvem kan lese journalene?", "Bare veterinærene i praksisen. Regnskapsføreren og vi i Daltek kan ikke lese journalene. Hver endring lagres med tidspunkt og hvem som gjorde den."),
+    ("Hvem kan lese journalene?", "Bare du. Verken regnskapsføreren eller vi i Daltek kan lese journalene. Hver endring lagres med tidspunkt og hvem som gjorde den."),
     ("Hva skjer etter 30 dager?", "Du får beskjed før prøveperioden er over. Vil du fortsette, velger du hvordan du vil betale. Vil du ikke, trekkes ingenting, og du kan logge inn og hente ut det du har lagt inn i 90 dager."),
     ("Får jeg med meg dataene hvis jeg slutter?", "Ja. Du laster ned alt selv, når som helst, på mobil, nettbrett og PC, uten å bestille eller betale for det: en full kopi og et lesbart journalutdrag per kunde. Journalene skal oppbevares i ti år, også om du bytter system eller legger ned praksisen."),
     ("Hvem står bak?", "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026."),
@@ -219,12 +219,12 @@ forside = """
 </div></section>
 
 <section class="flate mork"><div class="innhold to">
-<div><h2>Hvem som kan lese journalene</h2>
-<p>Bare veterinærene i praksisen kan lese journalene. Regnskapsføreren og vi i Daltek kan ikke det. Regnskapsføreren får egen bruker uten kostnad og ser kunder, oppdrag og fakturagrunnlag.</p>
+<div><h2>Bare du kan lese journalene dine</h2>
+<p>Bare du kan lese journalene dine. Verken regnskapsføreren eller vi i Daltek kan det. Regnskapsføreren får egen bruker uten kostnad og ser kunder, oppdrag og fakturagrunnlag.</p>
 <p>Hver endring i journalen lagres med tidspunkt og hvem som gjorde den, og du kan hente ut journalen per kunde i tidsrekkefølge. Du inngår en databehandleravtale med oss før du legger inn data.</p>
 <p><a href="{{P}}sikkerhet/">Les om sikkerhet og dine data</a></p></div>
 <div class="rull"><table>
-<thead><tr><th scope="col">Hvem ser hva</th><th scope="col">Veterinær</th><th scope="col">Regnskapsfører</th><th scope="col">Daltek</th></tr></thead>
+<thead><tr><th scope="col">Hvem ser hva</th><th scope="col">Du</th><th scope="col">Regnskapsfører</th><th scope="col">Daltek</th></tr></thead>
 <tbody>
 <tr><th scope="row">Kunder og oppdrag</th><td class="ja">Ja</td><td class="ja">Ja</td><td>Ved support</td></tr>
 <tr><th scope="row">Fakturagrunnlag</th><td class="ja">Ja</td><td class="ja">Ja</td><td>Ved support</td></tr>
@@ -512,9 +512,6 @@ blikunde = """
 
 <div class="trinn">
 <h2 tabindex="-1">Fortell om praksisen</h2>
-<fieldset class="sporsmal"><legend>Hvor mange veterinærer skal bruke ViaVet?</legend>
-<div class="valgrad"><label><input type="radio" name="vet" value="Bare meg"><span>Bare meg</span></label><label><input type="radio" name="vet" value="2 til 4"><span>2 til 4</span></label><label><input type="radio" name="vet" value="5 eller flere"><span>5 eller flere</span></label></div>
-<p class="feil" id="k-vet-feil" role="alert"></p></fieldset>
 <fieldset class="sporsmal"><legend>Hvilke dyr jobber du mest med?</legend>
 <span class="hjelp">Velg alle som passer.</span>
 <div class="valgrad"><label><input type="checkbox" name="dyr" value="Storfe"><span>Storfe</span></label><label><input type="checkbox" name="dyr" value="Sau"><span>Sau</span></label><label><input type="checkbox" name="dyr" value="Geit"><span>Geit</span></label><label><input type="checkbox" name="dyr" value="Gris"><span>Gris</span></label></div></fieldset>
@@ -572,13 +569,12 @@ blikunde = """
 <aside class="lapp" aria-label="Oppstarten din">
 <div class="papir">
 <h3>Oppstarten din <span>ViaVet</span></h3>
-<p><span>Veterinærer</span><span data-rad="vet" class="tom">ikke valgt</span></p>
 <p><span>Dyr</span><span data-rad="dyr" class="tom">ikke valgt</span></p>
 <p><span>Regnskap</span><span data-rad="regnskap" class="tom">ikke valgt</span></p>
 <p><span>Kundeliste</span><span data-rad="kundeliste" class="tom">ikke valgt</span></p>
 <p class="sum"><span>Prøveperiode</span><span>30 dager</span></p>
 <p><span>Å betale nå</span><span>0 kr</span></p>
-<p><span>Deretter per veterinær</span><span>{{LANS}} kr/mnd</span></p>
+<p><span>Deretter</span><span>{{LANS}} kr/mnd</span></p>
 </div>
 <p class="note" id="kunde-note" role="status"></p>
 <p class="note">Lanseringspris i to år, eks. mva. Ordinær pris er {{PRIS}} kr. <a href="{{P}}#pris">Se alle prisene</a></p>
