@@ -118,7 +118,7 @@ FAQ = [
     ("Hvilke regnskapsprogram virker ViaVet med?", "Ordrefilen lages i dag for Duett, og kundelisten importeres fra Duett slik at kundenumrene er like begge steder. Journal, rapport og fakturagrunnlag virker uansett hvilket program du bruker. Si fra hva du bruker, så ser vi på det."),
     ("Hvem kan lese journalene?", "Bare du. Verken regnskapsføreren eller vi i Daltek kan lese journalene. Hver endring lagres med tidspunkt og hvem som gjorde den."),
     ("Hva skjer etter 30 dager?", "Du får beskjed før prøveperioden er over. Vil du fortsette, velger du hvordan du vil betale. Vil du ikke, trekkes ingenting, og du kan logge inn og hente ut det du har lagt inn i 90 dager."),
-    ("Får jeg med meg journalene hvis jeg slutter?", "Ja. Du kan laste ned alle journalene og alt annet du har lagt inn, når du vil. Du trenger ikke spørre oss, og det koster ingenting. Du får både en full kopi og et lesbart journalutdrag per kunde. Journalene skal oppbevares i ti år, også om du bytter system eller legger ned praksisen."),
+    ("Får jeg med meg journalene hvis jeg slutter?", "Ja. Du kan laste ned alle journalene og alt annet du har lagt inn, når du vil, uten ekstra kostnad. Du får både en full kopi og et lesbart journalutdrag per kunde. Journalene skal oppbevares i ti år, også om du bytter system eller legger ned praksisen."),
     ("Hvem står bak?", "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026."),
 ]
 faq_html = "\n".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
@@ -222,7 +222,7 @@ forside = """
 <div><h2>Bare du kan lese journalene dine</h2>
 <p>Bare du kan lese journalene dine. Verken regnskapsføreren eller vi i Daltek kan det. Regnskapsføreren får egen bruker uten kostnad og ser kunder, oppdrag og fakturagrunnlag.</p>
 <p>Hver endring i journalen lagres med tidspunkt og hvem som gjorde den, og du kan hente ut journalen per kunde i tidsrekkefølge. Du inngår en databehandleravtale med oss før du legger inn data.</p>
-<div class="fremhev"><h3>Journalene er dine</h3><p>Du kan laste ned alle journalene og alt annet du har lagt inn, når du vil. Du trenger ikke spørre oss, og det koster ingenting. Det gjelder også om du bytter system eller legger ned praksisen. Journalene skal oppbevares i ti år, og med ViaVet har du dem alltid selv.</p></div>
+<div class="fremhev"><h3>Journalene er dine</h3><p>Du kan laste ned alle journalene og alt annet du har lagt inn, når du vil, uten ekstra kostnad. Det gjelder også om du bytter system eller legger ned praksisen. Journalene skal oppbevares i ti år, og med ViaVet har du dem alltid selv.</p></div>
 <p><a href="{{P}}sikkerhet/">Les om sikkerhet og dine data</a></p></div>
 <div class="rull"><table>
 <thead><tr><th scope="col">Hvem ser hva</th><th scope="col">Du</th><th scope="col">Regnskapsfører</th><th scope="col">Daltek</th></tr></thead>
@@ -281,10 +281,10 @@ sikkerhet = """
 <p class="ingress">Her står hvem som kan lese journalene, hvordan de er beskyttet, og hvordan du henter ut det du har lagt inn.</p>
 </div></section>
 <article class="artikkel"><div class="innhold smal">
-<div class="svar"><p>Journalene er kryptert, og bare du kan lese dem. Du kan laste ned alt du har lagt inn, når du vil, uten å spørre oss og uten å betale.</p></div>
+<div class="svar"><p>Journalene er kryptert, og bare du kan lese dem. Du kan laste ned alt du har lagt inn, når du vil, uten ekstra kostnad.</p></div>
 
 <h2>Journalene er dine</h2>
-<p>Du kan laste ned alle journalene og alt annet du har lagt inn, når du vil. Du trenger ikke spørre oss, og det koster ingenting. Det gjelder også om du bytter system eller legger ned praksisen. Filene kan leses uten ViaVet.</p>
+<p>Du kan laste ned alle journalene og alt annet du har lagt inn, når du vil, uten ekstra kostnad. Det gjelder også om du bytter system eller legger ned praksisen. Filene kan leses uten ViaVet.</p>
 <p>Journalene skal oppbevares i ti år etter <a href="https://lovdata.no/dokument/SF/forskrift/2006-02-20-229">forskrift om journal for dyrehelsepersonell</a>. Med ViaVet har du dem alltid selv.</p>
 <h3>Dette kan du laste ned</h3>
 <ul>
