@@ -11,6 +11,7 @@ Fakta (oppdatert 16. desember 2026):
 - Regnskap: ordrefil for Duett.
 - Dyrehelseportalen: rapporten kopieres inn. Direkte kobling finnes ikke ennå.
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
+- Uttak av data: veterinæren laster ned full kopi og lesbart journalutdrag per kunde selv, når som helst, uten kostnad. Journaler skal etter forskrift om journal for dyrehelsepersonell oppbevares i ti år.
 - Har ikke: timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør.
 - Leverandør: Daltek AS, Follebu i Gausdal. Kontakt: post@viavet.no
 
