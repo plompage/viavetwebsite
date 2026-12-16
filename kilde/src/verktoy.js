@@ -50,7 +50,6 @@
   function nyRad() {
     var r = document.createElement('div'); r.className = 'medrad';
     var navn = inp('text', 'Penovet'), pak = inp('text', 'flaske', 'pakninger'), inn = inp('number', '300'), enh = inp('text', 'ml', 'innholdsenheter'), pris = inp('number', '333');
-    pak.value = 'flaske'; enh.value = 'ml';
     r.appendChild(felt('Medisin', navn)); r.appendChild(felt('Pakning', pak)); r.appendChild(felt('Innhold', inn)); r.appendChild(felt('Enhet', enh)); r.appendChild(felt('Innkjøpspris per pakning', pris));
     var x = document.createElement('button'); x.type = 'button'; x.className = 'fjern'; x.textContent = '×'; x.setAttribute('aria-label', 'Fjern medisinen');
     x.addEventListener('click', function () { r.remove(); if (!rot.children.length) nyRad(); regn(); });
@@ -64,7 +63,7 @@
     var p = tall(paslagEl.value); if (!isFinite(p)) p = 0;
     return Array.prototype.map.call(rot.children, function (r) {
       var f = r._f, inn = tall(f.inn.value), pris = tall(f.pris.value);
-      var pak = f.pak.value.trim() || 'pakning', enh = f.enh.value.trim() || 'enhet';
+      var pak = f.pak.value.trim() || f.pak.placeholder, enh = f.enh.value.trim() || f.enh.placeholder;
       var ok = isFinite(inn) && inn > 0 && isFinite(pris) && pris >= 0;
       var salgPak = ok ? Math.round(pris * (1 + p / 100) * 100) / 100 : NaN;
       var salgEnh = ok ? Math.round(pris * (1 + p / 100) / inn * 100) / 100 : NaN;
