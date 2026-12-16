@@ -11,6 +11,7 @@ EPOST = "post@viavet.no"
 APP = "https://plompage.github.io/vet-oppdrag/"
 DATO = "2026-12-16"
 DATO_TEKST = "16. desember 2026"
+DOMENE_PEKER_HIT = False   # settes til True samme dag som DNS for viavet.no endres
 PRIS = "890"      # ordinær pris per måned uten binding
 LANS = "445"      # lanseringspris: 50 % i to år
 MAIL = f"mailto:{EPOST}?subject=Pr%C3%B8vetilgang%20til%20ViaVet&body=Hei%2C%0A%0AJeg%20vil%20pr%C3%B8ve%20ViaVet.%0A%0ANavn%3A%0APraksis%3A%0ATelefon%3A%0ARegnskapsprogram%3A%0A"
@@ -700,7 +701,9 @@ Fakta (oppdatert {DATO_TEKST}):
 - [Hvem som står bak]({BASE}om/)
 - [Bli kunde]({BASE}bli-kunde/): be om 30 dager gratis prøvetilgang på tre korte steg
 """, encoding="utf-8")
-    (UT / "CNAME").write_text("viavet.no\n")
+    # CNAME lages bare når viavet.no faktisk peker hit. Med filen sender GitHub alle besøk videre til domenet.
+    if DOMENE_PEKER_HIT:
+        (UT / "CNAME").write_text("viavet.no\n")
     (UT / ".nojekyll").write_text("")
     (UT / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1E4230"/><path d="M9 7h14a3.5 3.5 0 0 1 3.5 3.5v12.2A5.3 5.3 0 0 1 21.2 28H10.8a5.3 5.3 0 0 1-5.3-5.3V10.5A3.5 3.5 0 0 1 9 7z" fill="#E8B93A"/><circle cx="16" cy="11" r="1.9" fill="#1E4230"/><path d="M11.2 15.4 16 23.6l4.8-8.2" fill="none" stroke="#0E0F0E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>\n')
 
