@@ -70,7 +70,7 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 {nav("Verktøy", p + "verktoy/", "verktoy")}
 <a href="{APP}">Logg inn</a>
 </nav>
-<a class="knapp liten" href="{MAIL}">Be om prøvetilgang</a>
+<a class="knapp liten" href="{p}bli-kunde/"{' aria-current="page"' if aktiv == "kunde" else ""}>Bli kunde</a>
 </div></header>
 <main id="hoved">
 {kropp.replace("{{P}}", p).replace("{{MAIL}}", MAIL).replace("{{EPOST}}", EPOST).replace("{{PRIS}}", PRIS).replace("{{LANS}}", LANS).replace("{{DATO}}", DATO_TEKST)}
@@ -135,7 +135,7 @@ forside = """
 <p class="hvem">Journalsystem for produksjonsdyrveterinærer</p>
 <h1>Ferdig når du kjører fra gården</h1>
 <p class="ingress">ViaVet samler inn alt mens du står i fjøset. Når du trykker Fullfør, er journalen skrevet, rapporten til Dyrehelseportalen klar og fakturagrunnlaget på plass.</p>
-<div class="valg"><a class="knapp" href="{{MAIL}}">Be om prøvetilgang</a><a class="lenke-lys" href="#dagen">Se en arbeidsdag</a></div>
+<div class="valg"><a class="knapp" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a><a class="lenke-lys" href="#dagen">Se en arbeidsdag</a></div>
 <p class="under">30 dager gratis med alle funksjoner. Uten kort.</p>
 </div>
 <div class="besok" data-besok aria-label="Eksempel: ett besøk blir til journal, rapport og fakturagrunnlag">
@@ -246,8 +246,8 @@ forside = """
 <p class="merke">Lanseringspris: halv pris i to år</p>
 <p class="tall"><span class="na">{{LANS}} kr</span> <del><span class="lese">Ordinær pris </span>{{PRIS}} kr</del><small>per veterinær per måned, eks. mva</small></p>
 <p style="margin-top:24px">De første 30 dagene er gratis, med alle funksjoner og på dine egne oppdrag. Du trenger ikke kort, og ingenting trekkes automatisk. Det du legger inn, er ditt og blir med videre.</p>
-<a class="knapp" href="{{MAIL}}">Be om prøvetilgang</a>
-<p style="font-size:15px;margin-top:14px">Knappen åpner en e-post til {{EPOST}}. Vi svarer med en invitasjon og hjelper deg med kundelisten.</p></div>
+<a class="knapp" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a>
+<p style="font-size:15px;margin-top:14px">Tre korte steg, omtrent ett minutt. Vi svarer med en invitasjon og hjelper deg med kundelisten.</p></div>
 <div><div class="rull"><table class="pristabell">
 <thead><tr><th scope="col">Betal for</th><th scope="col">Per måned</th><th scope="col">Du betaler</th></tr></thead>
 <tbody>
@@ -267,7 +267,7 @@ FAQ_HER
 
 <section class="slutt"><div class="innhold">
 <h2>Ta neste oppdrag i ViaVet</h2>
-<a class="knapp" href="{{MAIL}}">Be om prøvetilgang</a>
+<a class="knapp" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a>
 <p>30 dager gratis. Uten kort. Du kan laste ned alt du har lagt inn, også om du ikke fortsetter.</p>
 </div></section>
 """.replace("FAQ_HER", faq_html)
@@ -369,7 +369,7 @@ veiledning = """
 <tr><th scope="row">Data ut</th><td>Full kopi og lesbart journalutdrag per kunde. Du laster ned selv, når som helst, uten kostnad.</td></tr>
 </tbody></table></div>
 <p>Trenger du timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør for smådyr, er ViaVet ikke riktig valg. Da bør du se på et klinikksystem. Se også <a href="{{P}}viavet-eller-dyrejournal/">ViaVet eller Dyrejournal</a>.</p>
-<p><a class="knapp gronn" href="{{MAIL}}">Be om prøvetilgang</a></p>
+<p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
 <p class="oppdatert">Sist oppdatert {{DATO}}. Regelverket kan endre seg. Kontroller alltid mot Mattilsynets egne sider.</p>
 </div></article>
 """
@@ -425,7 +425,7 @@ sammenlign = """
 <li>du vil kunne hente ut journalene dine selv, uten å betale for det</li>
 </ul>
 <p>Er du usikker, prøv ViaVet i 30 dager på egne oppdrag. Det koster ingenting, og du kan laste ned alt du har lagt inn.</p>
-<p><a class="knapp gronn" href="{{MAIL}}">Be om prøvetilgang</a></p>
+<p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
 <p class="oppdatert">Sist oppdatert {{DATO}}.</p>
 </div></article>
 """
@@ -471,7 +471,7 @@ verktoy = """
 
 <h2>I ViaVet står fristene der av seg selv</h2>
 <p>Når du fører journal i ViaVet, står rapporten til Dyrehelseportalen som gjøremål til den er levert, og kunder med DVP-frist innen 60 dager vises på arbeidsdagen din.</p>
-<p><a class="knapp gronn" href="{{MAIL}}">Be om prøvetilgang</a></p>
+<p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
 <p class="oppdatert">Sist oppdatert {{DATO}}. Kalkulatoren er et hjelpemiddel. Du har selv ansvaret for fristene.</p>
 </div></article>
 """
@@ -492,8 +492,118 @@ om = """
 <h2>Kontakt</h2>
 <p>E-post: <a href="mailto:{{EPOST}}">{{EPOST}}</a></p>
 <p>Daltek AS (under stiftelse)<br>Follebu, Gausdal</p>
-<p><a class="knapp gronn" href="{{MAIL}}">Be om prøvetilgang</a></p>
+<p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
 </div></article>
+"""
+
+blikunde = """
+<section class="hode"><div class="innhold">
+<p class="smuler"><a href="{{P}}">ViaVet</a> / Bli kunde</p>
+<h1>Prøv ViaVet gratis i 30 dager</h1>
+<p class="ingress">Svar på tre korte steg, så setter vi opp ViaVet for praksisen din. Det tar omtrent ett minutt. Du betaler ingenting nå, og du trenger ikke kort.</p>
+</div></section>
+
+<section class="kunde"><div class="innhold">
+<div>
+<noscript><div class="svar"><p>Skjemaet trenger JavaScript. Du kan også sende en e-post til <a href="{{MAIL}}">{{EPOST}}</a>, så svarer vi med en invitasjon.</p></div></noscript>
+<div class="gang" id="kunde-gang"><p class="merke" id="kunde-gang-tekst" role="status">Steg 1 av 3</p><ol aria-hidden="true"><li></li><li></li><li></li></ol></div>
+
+<form id="kunde-skjema" novalidate data-epost="{{EPOST}}" data-endepunkt="">
+
+<div class="trinn">
+<h2 tabindex="-1">Fortell om praksisen</h2>
+<fieldset class="sporsmal"><legend>Hvor mange veterinærer skal bruke ViaVet?</legend>
+<div class="valgrad"><label><input type="radio" name="vet" value="Bare meg"><span>Bare meg</span></label><label><input type="radio" name="vet" value="2 til 4"><span>2 til 4</span></label><label><input type="radio" name="vet" value="5 eller flere"><span>5 eller flere</span></label></div>
+<p class="feil" id="k-vet-feil" role="alert"></p></fieldset>
+<fieldset class="sporsmal"><legend>Hvilke dyr jobber du mest med?</legend>
+<span class="hjelp">Velg alle som passer.</span>
+<div class="valgrad"><label><input type="checkbox" name="dyr" value="Storfe"><span>Storfe</span></label><label><input type="checkbox" name="dyr" value="Sau"><span>Sau</span></label><label><input type="checkbox" name="dyr" value="Geit"><span>Geit</span></label><label><input type="checkbox" name="dyr" value="Gris"><span>Gris</span></label></div></fieldset>
+<div class="videre"><button class="knapp" type="submit">Neste</button></div>
+</div>
+
+<div class="trinn" hidden>
+<h2 tabindex="-1">Slik jobber du i dag</h2>
+<p>Svarene gjør at vi kan ha det riktige klart til deg. Du kan hoppe over det du ikke vet.</p>
+<fieldset class="sporsmal"><legend>Hvor fører du journal i dag?</legend>
+<div class="valgrad"><label><input type="radio" name="journal" value="Dyrejournal"><span>Dyrejournal</span></label><label><input type="radio" name="journal" value="Sanimalis"><span>Sanimalis</span></label><label><input type="radio" name="journal" value="Annet system"><span>Annet system</span></label><label><input type="radio" name="journal" value="Papir eller regneark"><span>Papir eller regneark</span></label></div></fieldset>
+<fieldset class="sporsmal"><legend>Hvilket regnskapsprogram bruker du eller regnskapsføreren?</legend>
+<div class="valgrad"><label><input type="radio" name="regnskap" value="Duett"><span>Duett</span></label><label><input type="radio" name="regnskap" value="Fiken"><span>Fiken</span></label><label><input type="radio" name="regnskap" value="Tripletex"><span>Tripletex</span></label><label><input type="radio" name="regnskap" value="PowerOffice Go"><span>PowerOffice Go</span></label><label><input type="radio" name="regnskap" value="Annet"><span>Annet</span></label><label><input type="radio" name="regnskap" value="Vet ikke"><span>Vet ikke</span></label></div></fieldset>
+<fieldset class="sporsmal"><legend>Vil du ha med kundene dine fra start?</legend>
+<div class="valgrad"><label><input type="radio" name="kundeliste" value="Ja, jeg har en liste"><span>Ja, jeg har en liste</span></label><label><input type="radio" name="kundeliste" value="Ja, men trenger hjelp"><span>Ja, men trenger hjelp</span></label><label><input type="radio" name="kundeliste" value="Nei, jeg starter tomt"><span>Nei, jeg starter tomt</span></label></div></fieldset>
+<div class="videre"><button class="knapp" type="submit">Neste</button><button class="tilbake" type="button">Tilbake</button></div>
+</div>
+
+<div class="trinn" hidden>
+<h2 tabindex="-1">Hvor skal invitasjonen sendes?</h2>
+<div class="tekstfelt"><label for="k-navn">Navn</label>
+<input id="k-navn" name="navn" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="k-navn-feil">
+<p class="feil" id="k-navn-feil" role="alert"></p></div>
+<div class="tekstfelt"><label for="k-epost">E-post</label>
+<input id="k-epost" name="epost" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="k-epost-feil">
+<p class="feil" id="k-epost-feil" role="alert"></p></div>
+<div class="tekstfelt"><label for="k-mobil">Mobil <small>(valgfritt)</small></label>
+<input id="k-mobil" name="mobil" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next"></div>
+<div class="tekstfelt"><label for="k-praksis">Praksis eller foretak <small>(valgfritt)</small></label>
+<input id="k-praksis" name="praksis" type="text" autocomplete="organization" enterkeyhint="send"></div>
+<div class="videre"><button class="knapp" type="submit" id="kunde-send">Send og få invitasjon</button><button class="tilbake" type="button">Tilbake</button></div>
+<p class="trygg">Du betaler ingenting nå, og ingenting trekkes automatisk. Vi bruker opplysningene til å sette opp tilgangen din og svare deg, ikke til noe annet.</p>
+</div>
+</form>
+
+<div id="kunde-ferdig" class="ferdig" hidden>
+<div id="ferdig-epost">
+<p class="merke">Ett trykk igjen</p>
+<h2 tabindex="-1">Send e-posten som åpnet seg</h2>
+<p>E-postprogrammet ditt skal ha åpnet en ferdig utfylt e-post til {{EPOST}}. Trykk send der, så svarer vi med en invitasjon.</p>
+<div class="boks"><h3>Åpnet det seg ingen e-post?</h3>
+<p>Kopier meldingen og send den til <a href="mailto:{{EPOST}}">{{EPOST}}</a> fra e-posten du vanligvis bruker.</p>
+<pre id="kunde-melding" tabindex="0"></pre>
+<div class="medknapper"><button type="button" class="knapp gronn liten" id="kunde-kopier">Kopier meldingen</button><a class="knapp liten lys" id="kunde-apne" href="mailto:{{EPOST}}">Åpne e-posten på nytt</a></div>
+<p id="kunde-status" class="kilde" role="status" style="margin:12px 0 0"></p></div>
+</div>
+<div id="ferdig-direkte" hidden>
+<p class="merke">Mottatt</p>
+<h2 tabindex="-1">Takk, vi har fått svarene dine</h2>
+<p>Du får en invitasjon på e-post.</p>
+</div>
+<p>Invitasjonen sendes til <strong id="ferdig-adresse"></strong>. <button class="tilbake" type="button" id="kunde-endre">Endre svarene</button></p>
+</div>
+</div>
+
+<aside class="lapp" aria-label="Oppstarten din">
+<div class="papir">
+<h3>Oppstarten din <span>ViaVet</span></h3>
+<p><span>Veterinærer</span><span data-rad="vet" class="tom">ikke valgt</span></p>
+<p><span>Dyr</span><span data-rad="dyr" class="tom">ikke valgt</span></p>
+<p><span>Journal i dag</span><span data-rad="journal" class="tom">ikke valgt</span></p>
+<p><span>Regnskap</span><span data-rad="regnskap" class="tom">ikke valgt</span></p>
+<p><span>Kundeliste</span><span data-rad="kundeliste" class="tom">ikke valgt</span></p>
+<p class="sum"><span>Prøveperiode</span><span>30 dager</span></p>
+<p><span>Å betale nå</span><span>0 kr</span></p>
+<p><span>Deretter per veterinær</span><span>{{LANS}} kr/mnd</span></p>
+</div>
+<p class="note" id="kunde-note" role="status"></p>
+<p class="note">Lanseringspris i to år, eks. mva. Ordinær pris er {{PRIS}} kr. <a href="{{P}}#pris">Se alle prisene</a></p>
+</aside>
+</div></section>
+
+<section class="flate hvit"><div class="innhold">
+<h2 style="margin-bottom:36px">Dette skjer etter at du har sendt</h2>
+<ol class="liste rekke">
+<li><strong>Du får en invitasjon</strong><span>Vi svarer på e-post med en lenke til ViaVet. Svaret kommer fra den som har laget appen.</span></li>
+<li><strong>Du legger ViaVet på hjemskjermen</strong><span>Det åpnes i nettleseren på telefon, nettbrett og PC. Du installerer ingenting.</span></li>
+<li><strong>Kundene kommer inn</strong><span>Har du en kundeliste, hjelper vi deg å få den inn før første besøk.</span></li>
+<li><strong>Du tar første besøk</strong><span>Når du trykker Fullfør, er journalen, rapporten til Dyrehelseportalen og fakturagrunnlaget klare.</span></li>
+</ol>
+</div></section>
+
+<section class="flate"><div class="innhold smal">
+<h2 style="margin-bottom:28px">Før du sender</h2>
+<details><summary>Binder jeg meg til noe?</summary><p>Nei. De første 30 dagene er gratis. Du trenger ikke kort, og ingenting trekkes automatisk. Du velger selv om du vil fortsette.</p></details>
+<details><summary>Hva koster det etter prøveperioden?</summary><p>Lanseringsprisen er {{LANS}} kr per veterinær per måned i to år, eks. mva. Betaler du for 12 måneder om gangen, blir det 344,50 kr per måned. Ordinær pris er {{PRIS}} kr. Regnskapsføreren har gratis bruker. <a href="{{P}}#pris">Se alle prisene</a></p></details>
+<details><summary>Må jeg slutte med systemet jeg har i dag?</summary><p>Nei. Du kan ta noen besøk i ViaVet ved siden av det du bruker nå, og bestemme deg etterpå.</p></details>
+<details><summary>Hva om jeg ikke fortsetter?</summary><p>Det du har lagt inn, er ditt. Du laster ned full kopi og lesbart journalutdrag per kunde selv, uten kostnad. <a href="{{P}}sikkerhet/">Les om sikkerhet og dine data</a></p></details>
+</div></section>
 """
 
 feil = """
@@ -533,6 +643,7 @@ def main():
     shutil.copy(ROT / "src/site.css", UT / "css/site.css")
     shutil.copy(ROT / "src/site.js", UT / "js/site.js")
     shutil.copy(ROT / "src/verktoy.js", UT / "js/verktoy.js")
+    shutil.copy(ROT / "src/bli-kunde.js", UT / "js/bli-kunde.js")
     shutil.copy(ROT / "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2", UT / "fonts/archivo.woff2")
     shutil.copy(ROT / "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2", UT / "fonts/plex-mono-500.woff2")
     bilder()
@@ -554,12 +665,14 @@ def main():
          ld=[{"@type": "WebApplication", "name": "Verktøy for produksjonsdyrveterinærer", "url": BASE + "verktoy/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "nb", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}}])
     t = "Hvem som står bak ViaVet – Daltek AS i Gausdal"; d = "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Kontakt oss her."
     side("om/", t, d, om, smuler=[("Hvem som står bak", "om/")])
+    t = "Bli kunde: prøv ViaVet gratis i 30 dager"; d = "Kom i gang med ViaVet på tre korte steg. 30 dager gratis med alle funksjoner, uten kort. Vi svarer med en invitasjon og hjelper deg med kundelisten."
+    side("bli-kunde/", t, d, blikunde, aktiv="kunde", smuler=[("Bli kunde", "bli-kunde/")], skript='<script src="{{P}}js/bli-kunde.js" defer></script>')
     # 404 med absolutte stier (GitHub Pages viser den fra alle adresser)
     side("x404/", "Siden finnes ikke – ViaVet", "Siden finnes ikke.", feil)
     h = (UT / "x404/index.html").read_text(encoding="utf-8").replace('"../', '"/').replace('<link rel="canonical" href="https://viavet.no/x404/">', '<meta name="robots" content="noindex">')
     (UT / "404.html").write_text(h, encoding="utf-8"); shutil.rmtree(UT / "x404")
 
-    stier = ["", "sikkerhet/", "journalsystem-produksjonsdyr/", "viavet-eller-dyrejournal/", "verktoy/", "om/"]
+    stier = ["", "sikkerhet/", "journalsystem-produksjonsdyr/", "viavet-eller-dyrejournal/", "verktoy/", "om/", "bli-kunde/"]
     (UT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{s}</loc><lastmod>{DATO}</lastmod></url>\n" for s in stier) + "</urlset>\n", encoding="utf-8")
     roboter = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Bingbot", "Googlebot"]
     (UT / "robots.txt").write_text("# viavet.no er åpen for søkemotorer og KI-søk.\nUser-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {r}\nAllow: /\n\n" for r in roboter) + f"Sitemap: {BASE}sitemap.xml\n", encoding="utf-8")
@@ -588,6 +701,7 @@ Fakta (oppdatert {DATO_TEKST}):
 - [ViaVet eller Dyrejournal]({BASE}viavet-eller-dyrejournal/): pris og funksjoner side om side
 - [Verktøy]({BASE}verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)
 - [Hvem som står bak]({BASE}om/)
+- [Bli kunde]({BASE}bli-kunde/): be om 30 dager gratis prøvetilgang på tre korte steg
 """, encoding="utf-8")
     (UT / "CNAME").write_text("viavet.no\n")
     (UT / ".nojekyll").write_text("")
