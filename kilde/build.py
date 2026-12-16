@@ -68,9 +68,11 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 {nav("Pris", p + "#pris", "pris")}
 {nav("Sikkerhet", p + "sikkerhet/", "sikkerhet")}
 {nav("Verktøy", p + "verktoy/", "verktoy")}
-<a href="{APP}">Logg inn</a>
 </nav>
+<div class="toppvalg">
+<a class="knapp liten omriss" href="{APP}">Logg inn</a>
 <a class="knapp liten" href="{p}bli-kunde/"{' aria-current="page"' if aktiv == "kunde" else ""}>Bli kunde</a>
+</div>
 </div></header>
 <main id="hoved">
 {kropp.replace("{{P}}", p).replace("{{MAIL}}", MAIL).replace("{{EPOST}}", EPOST).replace("{{PRIS}}", PRIS).replace("{{LANS}}", LANS).replace("{{DATO}}", DATO_TEKST)}
@@ -132,9 +134,9 @@ app_ld = {"@type": "SoftwareApplication", "@id": BASE + "#app", "name": "ViaVet"
 forside = """
 <section class="apning"><div class="innhold">
 <div>
-<p class="hvem">Journalsystem for produksjonsdyrveterinærer</p>
-<h1>Journal, rapport og fakturagrunnlag fra samme registrering</h1>
-<p class="ingress">Du registrerer dyr, behandling og tjenester på telefonen under besøket. ViaVet bruker opplysningene i journalen, i rapporten til Dyrehelseportalen og i fakturagrunnlaget.</p>
+<p class="hvem">For veterinærer i produksjonsdyrpraksis</p>
+<h1>Journalsystem for gårdsbesøk</h1>
+<p class="ingress">Du fører journalen på telefonen i fjøset, også uten dekning. Rapporten til Dyrehelseportalen og fakturagrunnlaget lages fra de samme opplysningene.</p>
 <div class="valg"><a class="knapp" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a><a class="lenke-lys" href="#dagen">Se en arbeidsdag</a></div>
 <p class="under">Alle funksjoner er med i prøveperioden. Du trenger ikke oppgi betalingskort.</p>
 </div>

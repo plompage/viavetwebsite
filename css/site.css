@@ -16,7 +16,7 @@ a{color:var(--gronn);text-underline-offset:3px}
 a:hover{color:var(--gronn-dyp)}
 :focus-visible{outline:3px solid var(--gul);outline-offset:3px;border-radius:2px}
 h1,h2,h3{font-stretch:78%;font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+h1,h2,h3{overflow-wrap:break-word;hyphens:manual}
 h1{font-size:clamp(46px,7.4vw,104px);line-height:.94}
 h2{font-size:clamp(32px,4.2vw,56px)}
 h3{font-size:24px;line-height:1.15;font-stretch:88%}
@@ -262,3 +262,14 @@ details p{color:var(--koks);max-width:40em}
   *{transition:none!important}
 }
 @media print{.topp nav,.knapp,.besok-fot button{display:none}}
+
+/* Toppen: Logg inn og Bli kunde samlet til høyre, adskilt fra menyen */
+.toppvalg{display:flex;gap:10px;align-items:center}
+.toppvalg .knapp{min-height:44px;display:inline-flex;align-items:center}
+.knapp.omriss{background:transparent;color:var(--hvit);box-shadow:inset 0 0 0 2px var(--hvit)}
+.knapp.omriss:hover{background:var(--hvit);color:var(--sort)}
+.knapp:focus-visible,.topp nav a:focus-visible,.logo:focus-visible{outline:3px solid var(--gul);outline-offset:3px}
+@media (max-width:560px){.toppvalg{gap:8px}.toppvalg .knapp{padding:10px 14px}.topp .innhold{column-gap:12px}.topp nav{order:3;width:100%;gap:0 18px}}
+@media (max-width:380px){.logo{font-size:21px}.logo svg{width:28px;height:28px}.toppvalg .knapp{padding:10px 12px;font-size:15px}}
+.apning h1{font-size:clamp(40px,5.6vw,80px);line-height:.98}
+@media (max-width:380px){.apning h1{font-size:36px}}
