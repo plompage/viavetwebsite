@@ -82,7 +82,7 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 <div><a class="logo" href="{p}">{LOGO}ViaVet</a>
 <p>Journalsystem for produksjonsdyrveterinærer. Utviklet og levert av Daltek AS (under stiftelse), Follebu i Gausdal.</p></div>
 <nav aria-label="Om ViaVet"><strong>ViaVet</strong>
-<a href="{p}#dagen">Arbeidsdagen</a><a href="{p}#pris">Pris og prøveperiode</a><a href="{p}sikkerhet/">Sikkerhet og dine data</a><a href="{p}om/">Hvem som står bak</a></nav>
+<a href="{p}#dagen">Arbeidsdagen</a><a href="{p}#pris">Pris og prøveperiode</a><a href="{p}sikkerhet/">Sikkerhet og dine data</a></nav>
 <nav aria-label="Veiledning"><strong>Veiledning</strong>
 <a href="{p}journalsystem-produksjonsdyr/">Velge journalsystem</a><a href="{p}viavet-eller-dyrejournal/">ViaVet eller Dyrejournal</a><a href="{p}verktoy/">Fristkalkulator</a><a href="{p}verktoy/#medisinpriser">Priskalkulator for medisiner</a></nav>
 <nav aria-label="Kontakt"><strong>Kontakt</strong>
@@ -119,7 +119,6 @@ FAQ = [
     ("Hvem kan lese journalene?", "Bare du. Verken regnskapsføreren eller vi i Daltek kan lese journalene. Hver endring lagres med tidspunkt og hvem som gjorde den."),
     ("Hva skjer etter 30 dager?", "Du får beskjed før prøveperioden er over. Vil du fortsette, velger du hvordan du vil betale. Vil du ikke, trekkes ingenting, og du kan logge inn og hente ut det du har lagt inn i 90 dager."),
     ("Får jeg med meg journalene hvis jeg slutter?", "Ja. Du kan laste ned alle journalene og alt annet du har lagt inn, når du vil, uten ekstra kostnad. Du får både en full kopi og et lesbart journalutdrag per kunde. Journalene skal oppbevares i ti år, også om du bytter system eller legger ned praksisen."),
-    ("Hvem står bak?", "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026."),
 ]
 faq_html = "\n".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in FAQ)
 faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
@@ -238,8 +237,7 @@ forside = """
 <div class="bilde"><img src="{{P}}bilder/ku.webp" width="800" height="1000" loading="lazy" alt="Rødbrun ku med bjelle på skogsbeite."></div>
 <div><h2>Utviklet sammen med en veterinær</h2>
 <p>ViaVet er utviklet i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026, og de fleste endringene bygger på erfaringene hennes fra gårdsbesøk.</p>
-<p>Har du et spørsmål, finner en feil eller savner noe, kan du sende oss en melding fra appen.</p>
-<p><a href="{{P}}om/">Hvem som står bak ViaVet</a></p></div>
+<p>Har du et spørsmål, finner en feil eller savner noe, kan du sende oss en melding fra appen.</p></div>
 </div></section>
 
 <section class="flate pris" id="pris"><div class="innhold to">
@@ -473,26 +471,6 @@ verktoy = """
 </div></article>
 """
 
-# ---------- Om ----------
-om = """
-<section class="hode"><div class="innhold">
-<p class="smuler"><a href="{{P}}">ViaVet</a> / Hvem som står bak</p>
-<h1>Hvem som står bak ViaVet</h1>
-<p class="ingress">ViaVet er utviklet og levert av Daltek AS, et lite programvareselskap i Follebu i Gausdal.</p>
-</div></section>
-<article class="artikkel"><div class="innhold smal">
-<h2>Bakgrunn</h2>
-<p>ViaVet begynte som et verktøy for én produksjonsdyrveterinær i Gudbrandsdalen. Hun skrev journal i notatbok i fjøset, førte legemidlene inn i Dyrehelseportalen etterpå og skrev fakturaene om kvelden. De samme opplysningene ble skrevet tre ganger.</p>
-<p>Appen ble bygget rundt arbeidsdagen hennes, og har vært i daglig bruk i praksisen siden november 2026. De fleste endringene bygger på erfaringene hennes fra gårdsbesøk.</p>
-<h2>Kontaktperson</h2>
-<p>Erik Duhamel står bak ViaVet. Skriver du til oss, får du svar fra ham.</p>
-<h2>Kontakt</h2>
-<p>E-post: <a href="mailto:{{EPOST}}">{{EPOST}}</a></p>
-<p>Daltek AS (under stiftelse)<br>Follebu, Gausdal</p>
-<p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
-</div></article>
-"""
-
 blikunde = """
 <section class="hode"><div class="innhold">
 <p class="smuler"><a href="{{P}}">ViaVet</a> / Bli kunde</p>
@@ -657,8 +635,6 @@ def main():
     t = "Verktøy for veterinærer: VetReg-frist, DVP-frist, tilbakeholdelsestid og medisinpriser – ViaVet"; d = "Gratis verktøy for produksjonsdyrveterinærer: frist for rapportering til VetReg, neste DVP-besøk, når tilbakeholdelsestiden er over, og salgspris på medisiner per ml med påslag."
     side("verktoy/", t, d, verktoy, aktiv="verktoy", smuler=[("Verktøy", "verktoy/")], skript='<script src="{{P}}js/verktoy.js" defer></script>',
          ld=[{"@type": "WebApplication", "name": "Verktøy for produksjonsdyrveterinærer", "url": BASE + "verktoy/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "nb", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}}])
-    t = "Hvem som står bak ViaVet – Daltek AS i Gausdal"; d = "ViaVet er utviklet av Daltek AS i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Kontakt oss her."
-    side("om/", t, d, om, smuler=[("Hvem som står bak", "om/")])
     t = "Bli kunde: prøv ViaVet gratis i 30 dager"; d = "Prøv ViaVet gratis i 30 dager med alle funksjoner. Du trenger ikke oppgi betalingskort. Vi svarer med en invitasjon og hjelper deg med kundelisten."
     side("bli-kunde/", t, d, blikunde, aktiv="kunde", smuler=[("Bli kunde", "bli-kunde/")], skript='<script src="{{P}}js/bli-kunde.js" defer></script>')
     # 404 med absolutte stier (GitHub Pages viser den fra alle adresser)
@@ -666,7 +642,7 @@ def main():
     h = (UT / "x404/index.html").read_text(encoding="utf-8").replace('"../', '"/').replace('<link rel="canonical" href="https://viavet.no/x404/">', '<meta name="robots" content="noindex">')
     (UT / "404.html").write_text(h, encoding="utf-8"); shutil.rmtree(UT / "x404")
 
-    stier = ["", "sikkerhet/", "journalsystem-produksjonsdyr/", "viavet-eller-dyrejournal/", "verktoy/", "om/", "bli-kunde/"]
+    stier = ["", "sikkerhet/", "journalsystem-produksjonsdyr/", "viavet-eller-dyrejournal/", "verktoy/", "bli-kunde/"]
     (UT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{s}</loc><lastmod>{DATO}</lastmod></url>\n" for s in stier) + "</urlset>\n", encoding="utf-8")
     roboter = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Bingbot", "Googlebot"]
     (UT / "robots.txt").write_text("# viavet.no er åpen for søkemotorer og KI-søk.\nUser-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {r}\nAllow: /\n\n" for r in roboter) + f"Sitemap: {BASE}sitemap.xml\n", encoding="utf-8")
@@ -694,7 +670,6 @@ Fakta (oppdatert {DATO_TEKST}):
 - [Velge journalsystem]({BASE}journalsystem-produksjonsdyr/): krav fra Mattilsynet og sju spørsmål til leverandøren
 - [ViaVet eller Dyrejournal]({BASE}viavet-eller-dyrejournal/): pris og funksjoner side om side
 - [Verktøy]({BASE}verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)
-- [Hvem som står bak]({BASE}om/)
 - [Bli kunde]({BASE}bli-kunde/): be om 30 dager gratis prøvetilgang på tre korte steg
 """, encoding="utf-8")
     # CNAME lages bare når viavet.no faktisk peker hit. Med filen sender GitHub alle besøk videre til domenet.
