@@ -458,8 +458,8 @@ verktoy = """
 <output id="tb-svar" for="tb-dato tb-dager" aria-live="polite"><small>Velg dato for siste behandling og antall døgn fra preparatomtalen.</small></output>
 <p class="kilde" style="margin:14px 0 0">Kontroller alltid mot preparatomtalen. Ved økologisk produksjon gjelder lengre tilbakeholdelsestid.</p></div>
 
-<h2>Frister i Viavet</h2>
-<p>Når du fører journal i Viavet, står rapporten til Dyrehelseportalen som gjøremål til den er levert, og kunder med DVP-frist innen 60 dager vises på arbeidsdagen din.</p>
+<h2>Også i Viavet</h2>
+<p>Verktøyene på denne siden er også bygget inn i Viavet.</p>
 <p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
 <p class="oppdatert">Sist oppdatert {{DATO}}. Kalkulatoren er et hjelpemiddel. Du har selv ansvaret for fristene.</p>
 </div></article>
