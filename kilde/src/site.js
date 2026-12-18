@@ -34,5 +34,14 @@
     })();
   }
   if (knapp) knapp.addEventListener('click', spill);
-  if (!rolig) spill();
+  // Starter når eksempelet kommer til syne, så det også vises på mobil der det ligger lenger ned
+  if (!rolig) {
+    vis(0); rot.classList.add('spiller');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { io.disconnect(); spill(); }
+      }, { threshold: 0.3 });
+      io.observe(rot.querySelector('.skjerm') || rot);
+    } else spill();
+  }
 })();
