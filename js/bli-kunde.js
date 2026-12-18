@@ -5,7 +5,6 @@
   if (!skjema) return;
   document.documentElement.classList.add('js');
 
-  var EPOST = skjema.dataset.epost;
   // Mottaket er funksjonen ny_bestilling i databasen til ViaVet. Nøkkelen er den åpne nøkkelen som også står i appen:
   // den kan bare legge inn en bestilling, ikke lese eller endre noe.
   // Bare de ekte adressene sender til den ekte databasen. Alle andre adresser, og ?test=1, sender til testdatabasen.
@@ -99,19 +98,13 @@
       l('Dyr', s.dyr), l('Vaktlag', s.vaktlag), l('Regnskap', s.regnskap), l('Kundeliste', s.kundeliste), '',
       'Sendt fra viavet.no/bli-kunde'].join('\n');
   }
-  function epostlenke(s) {
-    return 'mailto:' + EPOST + '?subject=' + encodeURIComponent('Prøvetilgang til ViaVet – ' + s.navn) + '&body=' + encodeURIComponent(melding(s));
-  }
 
   function visFerdig(direkte) {
     var s = svar();
     skjema.hidden = true; gang.hidden = true; ferdig.hidden = false;
-    document.getElementById('ferdig-epost').hidden = direkte;
-    document.getElementById('ferdig-direkte').hidden = !direkte;
-    document.getElementById('kunde-melding').textContent = melding(s);
-    document.getElementById('kunde-apne').href = epostlenke(s);
+    document.getElementById('ferdig-direkte').hidden = false;
     document.getElementById('ferdig-adresse').textContent = s.epost;
-    var h = ferdig.querySelector(direkte ? '#ferdig-direkte h2' : '#ferdig-epost h2');
+    var h = ferdig.querySelector('#ferdig-direkte h2');
     h.focus({ preventScroll: true });
     ferdig.scrollIntoView({ block: 'start' });
   }
@@ -120,7 +113,13 @@
   function send() {
     if (sender) return;
     var s = svar();
-    function reserve() { window.location.href = epostlenke(s); visFerdig(false); }
+    var sendfeil = document.getElementById('kunde-sendfeil');
+    sendfeil.hidden = true;
+    // Kom ikke bestillingen fram, står svarene fortsatt i skjemaet, så den kan sendes på nytt
+    function reserve() {
+      sendfeil.textContent = 'Bestillingen ble ikke sendt. Sjekk at du er på nett, og prøv igjen om litt. Svarene dine står fortsatt i skjemaet.';
+      sendfeil.hidden = false; sendfeil.setAttribute('tabindex', '-1'); sendfeil.focus();
+    }
     if (!window.fetch) return reserve();
     var knapp = document.getElementById('kunde-send'), tekst = knapp.textContent;
     sender = true; knapp.disabled = true; knapp.textContent = 'Sender …';
@@ -157,13 +156,6 @@
   });
 
   document.getElementById('kunde-endre').addEventListener('click', function () { vis(trinn.length - 1, true); });
-  document.getElementById('kunde-kopier').addEventListener('click', function () {
-    var tekst = document.getElementById('kunde-melding').textContent;
-    var status = document.getElementById('kunde-status');
-    function ok() { status.textContent = 'Meldingen er kopiert. Lim den inn i en e-post til ' + EPOST + '.'; }
-    function nei() { status.textContent = 'Kunne ikke kopiere. Marker teksten over og kopier den selv.'; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst).then(ok, nei); else nei();
-  });
 
   oppdaterLapp();
   vis(0, false);

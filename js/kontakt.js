@@ -5,7 +5,6 @@
   if (!skjema) return;
   document.documentElement.classList.add('js');
 
-  var EPOST = skjema.dataset.epost;
   // Mottaket er funksjonen ny_henvendelse i databasen. Nøkkelen er den åpne nøkkelen som også står i appen:
   // den kan bare legge inn en henvendelse, ikke lese eller endre noe.
   // Bare de ekte adressene sender til den ekte databasen. Alle andre adresser, og ?test=1, sender til testdatabasen.
@@ -62,11 +61,8 @@
     skjema.hidden = true;
     var ferdig = document.getElementById('kt-ferdig');
     ferdig.hidden = false;
-    document.getElementById('kt-direkte').hidden = !direkte;
-    document.getElementById('kt-reserve').hidden = direkte;
     document.getElementById('kt-adresse').textContent = s.epost;
-    document.getElementById('kt-tekst').textContent = tekst(s);
-    var h = ferdig.querySelector(direkte ? '#kt-direkte h2' : '#kt-reserve h2');
+    var h = ferdig.querySelector('#kt-direkte h2');
     h.focus({ preventScroll: true });
     ferdig.scrollIntoView({ block: 'start' });
   }
@@ -76,9 +72,12 @@
     e.preventDefault();
     if (sender || !gyldig()) return;
     var s = svar();
+    var sendfeil = document.getElementById('kt-sendfeil');
+    sendfeil.hidden = true;
+    // Kom ikke meldingen fram, står den fortsatt i skjemaet, så den kan sendes på nytt
     function reserve() {
-      window.location.href = 'mailto:' + EPOST + '?subject=' + encodeURIComponent('ViaVet: ' + s.tema) + '&body=' + encodeURIComponent(tekst(s));
-      visFerdig(false);
+      sendfeil.textContent = 'Meldingen ble ikke sendt. Sjekk at du er på nett, og prøv igjen om litt. Det du skrev, står fortsatt i skjemaet.';
+      sendfeil.hidden = false; sendfeil.setAttribute('tabindex', '-1'); sendfeil.focus();
     }
     if (!window.fetch) return reserve();
     var knapp = document.getElementById('kt-send'), kt = knapp.textContent;
@@ -103,10 +102,4 @@
   });
   skjema.addEventListener('change', function (e) { if (e.target.name === 'tema') settFeil('kt-tema', ''); });
 
-  document.getElementById('kt-kopier').addEventListener('click', function () {
-    var t = document.getElementById('kt-tekst').textContent, st = document.getElementById('kt-status');
-    function ok() { st.textContent = 'Meldingen er kopiert. Lim den inn i en e-post til ' + EPOST + '.'; }
-    function nei() { st.textContent = 'Kunne ikke kopiere. Marker teksten over og kopier den selv.'; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, nei); else nei();
-  });
 })();

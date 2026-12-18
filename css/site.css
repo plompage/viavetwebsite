@@ -279,3 +279,5 @@ details p{color:var(--koks);max-width:40em}
 .tekstfelt textarea{width:100%;font:inherit;font-size:18px;line-height:1.45;padding:13px 14px;border:2px solid var(--sort);border-radius:8px;background:var(--hvit);color:var(--sort);min-height:160px;resize:vertical}
 .tekstfelt textarea[aria-invalid=true]{border-color:var(--haster);background:#FFF6EF}
 .tekstfelt input:focus-visible,.tekstfelt textarea:focus-visible{outline:3px solid var(--gul);outline-offset:2px}
+
+.sendfeil{margin:12px 0 0;padding:10px 12px;border-left:4px solid #b3261e;background:#fdecea;color:#5f1410;border-radius:6px;font-size:16px}

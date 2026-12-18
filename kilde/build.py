@@ -19,7 +19,7 @@ MAIL = f"mailto:{EPOST}?subject=Pr%C3%B8vetilgang%20til%20ViaVet&body=Hei%2C%0A%
 LOGO = '<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6h16a4 4 0 0 1 4 4v14a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V10a4 4 0 0 1 4-4z" fill="#E8B93A"/><circle cx="16" cy="10.5" r="2.2" fill="#1E4230"/><path d="M10.5 15.5 16 25l5.5-9.5" fill="none" stroke="#0E0F0E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>'
 
 ORG = {"@type": "Organization", "@id": BASE + "#org", "name": "ViaVet", "url": BASE,
-       "logo": BASE + "bilder/ikon-512.png", "email": EPOST,
+       "logo": BASE + "bilder/ikon-512.png", 
        "parentOrganization": {"@type": "Organization", "name": "Daltek AS"},
        "address": {"@type": "PostalAddress", "addressLocality": "Follebu", "addressRegion": "Innlandet", "addressCountry": "NO"}}
 
@@ -396,7 +396,7 @@ sammenlign = """
 <tr><th scope="row">Uttak av data når du slutter</th><td>Du laster ned alt selv, når som helst, på mobil, nettbrett og PC. Uten kostnad</td><td>Bestilles fra Dyrejournal og leveres som CSV. 5 500 kr per 14.12.2026</td></tr>
 <tr><th scope="row">Binding</th><td>Ingen</td><td>Ingen</td></tr>
 </tbody></table></div>
-<p class="kilde">Alle priser er eks. mva. Dyrejournals priser og funksjoner er lest {{DATO}} fra <a href="https://www.dyrejournal.no/v2/siste-nytt/priser/20">prislisten</a> , <a href="https://www.dyrejournal.no/v2/om-dyrejournal/om-dyrejournal/5">produktbeskrivelsen</a> og <a href="https://dyrejournal.no/v2/Siste%20nytt/">nyhetssaken om oppbevaring av journaler</a> deres. De kan ha rabatter og funksjoner som ikke står der. Ser du en feil, skriv til <a href="mailto:{{EPOST}}">{{EPOST}}</a>, så retter vi den.</p>
+<p class="kilde">Alle priser er eks. mva. Dyrejournals priser og funksjoner er lest {{DATO}} fra <a href="https://www.dyrejournal.no/v2/siste-nytt/priser/20">prislisten</a> , <a href="https://www.dyrejournal.no/v2/om-dyrejournal/om-dyrejournal/5">produktbeskrivelsen</a> og <a href="https://dyrejournal.no/v2/Siste%20nytt/">nyhetssaken om oppbevaring av journaler</a> deres. De kan ha rabatter og funksjoner som ikke står der. Ser du en feil, <a href="{{P}}kontakt/">si fra til oss</a>, så retter vi den.</p>
 
 <h2>Journalene skal oppbevares i ti år</h2>
 <p>Etter <a href="https://lovdata.no/dokument/SF/forskrift/2006-02-20-229">forskrift om journal for dyrehelsepersonell</a> skal journalopplysninger oppbevares i ti år. Bytter du journalsystem eller legger ned praksisen, må du selv sørge for at journalene tas vare på. Derfor betyr det noe hvordan du får dem ut.</p>
@@ -479,8 +479,8 @@ kontakt = """
 <p class="ingress">Velg hva det gjelder og skriv meldingen din, så svarer vi på e-post.</p>
 </div></section>
 <article class="artikkel"><div class="innhold smal">
-<noscript><div class="svar"><p>Skjemaet trenger JavaScript. Du kan også sende en e-post til <a href="mailto:{{EPOST}}">{{EPOST}}</a>.</p></div></noscript>
-<form id="kontakt-skjema" novalidate data-epost="{{EPOST}}">
+<noscript><div class="svar"><p>Skjemaet trenger JavaScript. Slå på JavaScript i nettleseren for å sende meldingen.</p></div></noscript>
+<form id="kontakt-skjema" novalidate>
 <fieldset class="sporsmal" style="margin-top:0"><legend>Hva gjelder det?</legend>
 <div class="valgrad"><label><input type="radio" name="tema" value="Spørsmål om ViaVet" data-kode="viavet"><span>Spørsmål om ViaVet</span></label><label><input type="radio" name="tema" value="Pris og avtale" data-kode="pris"><span>Pris og avtale</span></label><label><input type="radio" name="tema" value="Personvern og data" data-kode="personvern"><span>Personvern og data</span></label><label><input type="radio" name="tema" value="Hjelp med appen" data-kode="hjelp"><span>Hjelp med appen</span></label><label><input type="radio" name="tema" value="Samarbeid" data-kode="samarbeid"><span>Samarbeid</span></label><label><input type="radio" name="tema" value="Annet" data-kode="annet"><span>Annet</span></label></div>
 <p class="feil" id="kt-tema-feil" role="alert"></p></fieldset>
@@ -499,6 +499,7 @@ kontakt = """
 <p class="feil" id="kt-melding-feil" role="alert"></p></div>
 <div class="lese" aria-hidden="true"><label for="kt-kontroll">La dette feltet stå tomt</label><input id="kt-kontroll" name="kontrollfelt" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="videre"><button class="knapp" type="submit" id="kt-send">Send meldingen</button></div>
+<p id="kt-sendfeil" class="sendfeil" role="alert" hidden></p>
 <p class="trygg">Meldingen lagres i Sverige. Vi bruker opplysningene bare til å svare deg.</p>
 </form>
 
@@ -507,16 +508,6 @@ kontakt = """
 <p class="merke">Mottatt</p>
 <h2 tabindex="-1">Takk for meldingen</h2>
 <p>Vi svarer til <strong id="kt-adresse"></strong>.</p>
-</div>
-<div id="kt-reserve" hidden>
-<p class="merke">Ett trykk igjen</p>
-<h2 tabindex="-1">Send e-posten som åpnet seg</h2>
-<p>Vi fikk ikke sendt meldingen direkte. E-postprogrammet ditt skal i stedet ha åpnet en ferdig utfylt e-post til {{EPOST}}. Trykk send der.</p>
-<div class="boks"><h3>Åpnet det seg ingen e-post?</h3>
-<p>Kopier meldingen og send den til <a href="mailto:{{EPOST}}">{{EPOST}}</a>.</p>
-<pre id="kt-tekst" tabindex="0"></pre>
-<div class="medknapper"><button type="button" class="knapp gronn liten" id="kt-kopier">Kopier meldingen</button></div>
-<p id="kt-status" class="kilde" role="status" style="margin:12px 0 0"></p></div>
 </div>
 </div>
 </div></article>
@@ -531,10 +522,10 @@ blikunde = """
 
 <section class="kunde"><div class="innhold">
 <div>
-<noscript><div class="svar"><p>Skjemaet trenger JavaScript. Du kan også sende en e-post til <a href="{{MAIL}}">{{EPOST}}</a>, så svarer vi med en invitasjon.</p></div></noscript>
+<noscript><div class="svar"><p>Skjemaet trenger JavaScript. Slå på JavaScript i nettleseren for å sende bestillingen.</p></div></noscript>
 <div class="gang" id="kunde-gang"><p class="merke" id="kunde-gang-tekst" role="status">Steg 1 av 3</p><ol aria-hidden="true"><li></li><li></li><li></li></ol></div>
 
-<form id="kunde-skjema" novalidate data-epost="{{EPOST}}">
+<form id="kunde-skjema" novalidate>
 
 <div class="trinn">
 <h2 tabindex="-1">Fortell om praksisen</h2>
@@ -570,21 +561,12 @@ blikunde = """
 <input id="k-praksis" name="praksis" type="text" autocomplete="organization" enterkeyhint="send"></div>
 <div class="lese" aria-hidden="true"><label for="k-kontroll">La dette feltet stå tomt</label><input id="k-kontroll" name="kontrollfelt" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="videre"><button class="knapp" type="submit" id="kunde-send">Send og få invitasjon</button><button class="tilbake" type="button">Tilbake</button></div>
+<p id="kunde-sendfeil" class="sendfeil" role="alert" hidden></p>
 <p class="trygg">Du betaler ingenting nå, og ingenting trekkes automatisk. Svarene sendes til ViaVet og lagres i Sverige. Vi bruker dem til å sette opp tilgangen din og svare deg, ikke til noe annet.</p>
 </div>
 </form>
 
 <div id="kunde-ferdig" class="ferdig" hidden>
-<div id="ferdig-epost">
-<p class="merke">Ett trykk igjen</p>
-<h2 tabindex="-1">Send e-posten som åpnet seg</h2>
-<p>Vi fikk ikke sendt bestillingen direkte. E-postprogrammet ditt skal i stedet ha åpnet en ferdig utfylt e-post til {{EPOST}}. Trykk send der, så svarer vi med en invitasjon.</p>
-<div class="boks"><h3>Åpnet det seg ingen e-post?</h3>
-<p>Kopier meldingen og send den til <a href="mailto:{{EPOST}}">{{EPOST}}</a> fra e-posten du vanligvis bruker.</p>
-<pre id="kunde-melding" tabindex="0"></pre>
-<div class="medknapper"><button type="button" class="knapp gronn liten" id="kunde-kopier">Kopier meldingen</button><a class="knapp liten lys" id="kunde-apne" href="mailto:{{EPOST}}">Åpne e-posten på nytt</a></div>
-<p id="kunde-status" class="kilde" role="status" style="margin:12px 0 0"></p></div>
-</div>
 <div id="ferdig-direkte" hidden>
 <p class="merke">Mottatt</p>
 <h2 tabindex="-1">Takk, bestillingen er mottatt</h2>
@@ -715,7 +697,7 @@ Fakta (oppdatert {DATO_TEKST}):
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
 - Uttak av data: veterinæren laster ned full kopi og lesbart journalutdrag per kunde selv, når som helst, uten kostnad. Journaler skal etter forskrift om journal for dyrehelsepersonell oppbevares i ti år.
 - Har ikke: timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør.
-- Leverandør: Daltek AS, Follebu i Gausdal. Kontakt: {EPOST}
+- Leverandør: Daltek AS, Follebu i Gausdal. Kontakt: kontaktskjemaet på {BASE}kontakt/
 
 ## Sider
 
