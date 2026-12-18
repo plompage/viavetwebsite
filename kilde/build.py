@@ -145,9 +145,9 @@ forside = """
 <p class="gard">Nordre Haugen gård</p>
 <p class="sted" data-status>Kl. 09:41: besøket er fullført</p>
 <ol class="steg">
-<li>Start besøk<small>Grunnhonorar og kjøring legges på</small></li>
-<li><span class="merke">NO 12345 0417</span><small>Subklinisk ketose. Becoplex 20 ml</small></li>
-<li><span class="merke">NO 12345 0522</span><small>Klinisk mastitt, høyre fram. Borgal 2 ml</small></li>
+<li><strong>Nytt oppdrag</strong><small>Sykebesøk, to kyr. I dag</small></li>
+<li><strong>Diagnose og behandling</strong><span class="merke">NO 12345 0417</span><small>Subklinisk ketose. Becoplex 20 ml</small><span class="merke">NO 12345 0522</span><small>Klinisk mastitt. Borgal 2 ml</small></li>
+<li><strong>Varer og tjenester</strong><small>Honorar, kjøring, legemidler</small></li>
 <li class="slutt">Fullfør besøket</li>
 </ol>
 </div>
@@ -159,9 +159,9 @@ forside = """
 <p data-steg="2"><span>0522 0001 / 0417</span><span>Becoplex 20 ml</span></p>
 <p data-steg="3"><span>0522 0001 / 0522</span><span>Borgal 2 ml</span></p></div>
 <div class="papir"><h3>Fakturagrunnlag <span>eks. mva</span></h3>
-<p data-steg="1"><span>Grunnhonorar</span><span>925,00</span></p>
-<p data-steg="1"><span>Kjøring</span><span>393,00</span></p>
-<p data-steg="4"><span>Legemidler</span><span>334,00</span></p>
+<p data-steg="3"><span>Grunnhonorar</span><span>925,00</span></p>
+<p data-steg="3"><span>Kjøring</span><span>393,00</span></p>
+<p data-steg="3"><span>Legemidler</span><span>334,00</span></p>
 <p class="sum" data-steg="4"><span>Sum</span><span>1 652,00</span></p></div>
 </div>
 <div class="besok-fot"><span>Eksempel på et besøk, med oppdiktede data.</span><button type="button" data-spill>Vis på nytt</button></div>

@@ -8,7 +8,7 @@
   var steg = rot.querySelectorAll('.steg li');
   var linjer = rot.querySelectorAll('.papir [data-steg]');
   var rolig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tider = ['09:14', '09:22', '09:31', '09:41'];
+  var tekst = ['Oppdraget er ikke lagt inn', 'Kl. 07:52: oppdraget er lagt inn', 'Kl. 09:14: på gården', 'Kl. 09:35: på gården', 'Kl. 09:41: besøket er fullført'];
   var tid = null;
 
   function vis(n) {
@@ -19,7 +19,7 @@
     for (var j = 0; j < linjer.length; j++) {
       linjer[j].classList.toggle('skjult', Number(linjer[j].getAttribute('data-steg')) > n);
     }
-    if (status) status.textContent = n === 0 ? 'Besøket er ikke startet' : n < 4 ? 'Kl. ' + tider[n - 1] + ' på gården' : 'Kl. 09:41: besøket er fullført';
+    if (status) status.textContent = tekst[n];
   }
   function spill() {
     clearTimeout(tid);

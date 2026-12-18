@@ -306,3 +306,7 @@ details p{color:var(--koks);max-width:40em}
 .medpris li{border-top:1px solid #4D6B5A;padding:8px 0}
 .medpris li:last-child{border-bottom:1px solid #4D6B5A}
 .logg p.kommer{font-size:16px;color:var(--dempet);margin-top:16px}
+.steg li strong{display:block;font-weight:700}
+.steg li .merke{margin-top:8px}
+.steg li small+.merke{margin-top:10px}
+@media (min-width:901px) and (max-height:720px){.steg li .merke{margin-top:5px;font-size:.8em}.steg li small+.merke{margin-top:6px}.steg li small{font-size:13px}.skjerm .gard{font-size:20px}}
