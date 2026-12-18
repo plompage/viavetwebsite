@@ -1,4 +1,4 @@
-/* ViaVet – viavet.no. Farger og skrift følger appen. */
+/* viavet – viavet.no. Farger og skrift følger appen. */
 @font-face{font-family:Archivo;src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(../fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 
@@ -302,3 +302,6 @@ details p{color:var(--koks);max-width:40em}
 .tekstfelt input:focus-visible,.tekstfelt textarea:focus-visible{outline:3px solid var(--gul);outline-offset:2px}
 
 .sendfeil{margin:12px 0 0;padding:10px 12px;border-left:4px solid #b3261e;background:#fdecea;color:#5f1410;border-radius:6px;font-size:16px}
+.medpris{list-style:none;margin:18px 0 0;padding:0;font-size:16px;color:#DCE3DA}
+.medpris li{border-top:1px solid #4D6B5A;padding:8px 0}
+.medpris li:last-child{border-bottom:1px solid #4D6B5A}
