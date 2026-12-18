@@ -305,3 +305,4 @@ details p{color:var(--koks);max-width:40em}
 .medpris{list-style:none;margin:18px 0 0;padding:0;font-size:16px;color:#DCE3DA}
 .medpris li{border-top:1px solid #4D6B5A;padding:8px 0}
 .medpris li:last-child{border-bottom:1px solid #4D6B5A}
+.logg p.kommer{font-size:16px;color:var(--dempet);margin-top:16px}

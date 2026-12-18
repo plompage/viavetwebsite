@@ -114,8 +114,8 @@ FAQ = [
     ("Hva koster viavet?", f"Ordinær pris er {PRIS} kr per veterinær per måned, eks. mva. Nå er det lanseringspris: {LANS} kr per måned i to år. Betaler du for 12 måneder om gangen, er lanseringsprisen 4 134 kr per år (ordinært 8 268 kr). Etter to år betaler du ordinær pris slik den er da. Alle funksjoner er med, og regnskapsføreren får egen bruker uten kostnad. De første 30 dagene er gratis, og du trenger ikke oppgi betalingskort."),
     ("Virker det uten dekning?", "Ja. Uten nett lagres alt på telefonen og sendes når dekningen er tilbake. Du kan starte besøk, skrive journal og fullføre oppdrag i et fjøs uten mobilsignal."),
     ("Må jeg installere noe?", "Nei. viavet åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC. På telefonen legger du det på hjemskjermen, så starter det som en vanlig app."),
-    ("Er viavet koblet direkte til Dyrehelseportalen?", "Ikke ennå. viavet lager rapporten med én rad per legemiddel per dyr, og du kopierer den inn i Dyrehelseportalen med ett trykk. Vi arbeider for å få til en direkte kobling."),
-    ("Hvilke regnskapsprogram virker viavet med?", "Ordrefilen lages i dag for Duett, og kundelisten importeres fra Duett slik at kundenumrene er like begge steder. Journal, rapport og fakturagrunnlag virker uansett hvilket program du bruker. Si fra hva du bruker, så ser vi på det."),
+    ("Er viavet koblet direkte til Dyrehelseportalen?", "Direkte kobling er under utvikling, og vi regner med at den er klar i løpet av januar 2027. Til da lager viavet rapporten med én rad per legemiddel per dyr, og du kopierer den inn i Dyrehelseportalen med ett trykk."),
+    ("Hvilke regnskapsprogram virker viavet med?", "I dag henter du kundelisten fra Duett som fil, og laster ned ordrefilen som leses inn i Duett. Kundenumrene er like begge steder. Direkte kobling til Duett er under utvikling og planlagt klar i løpet av januar 2027. Journal, rapport og fakturagrunnlag virker uansett hvilket program du bruker. Si fra hva du bruker, så ser vi på det."),
     ("Hvem kan lese journalene?", "Bare du. Verken regnskapsføreren eller vi i Daltek kan lese journalene. Hver endring lagres med tidspunkt og hvem som gjorde den."),
     ("Hva skjer etter 30 dager?", "Du får beskjed før prøveperioden er over. Vil du fortsette, velger du hvordan du vil betale. Vil du ikke, trekkes ingenting, og du kan logge inn og hente ut det du har lagt inn i 90 dager."),
     ("Får jeg med meg journalene hvis jeg slutter?", "Ja. Du kan laste ned alle journalene og alt annet du har lagt inn, når du vil, uten ekstra kostnad. Du får både en full kopi og et lesbart journalutdrag per kunde. Journalene skal oppbevares i ti år, også om du bytter system eller legger ned praksisen."),
@@ -191,7 +191,8 @@ forside = """
 <li class="bred">
 <div><p class="kl"><span class="merke">09:41</span></p><h3>Trykk Fullfør</h3>
 <p>Nå trenger du ikke gjøre mer med dette oppdraget. Alt som skal til journalen, rapporten og fakturaen, er på plass.</p>
-<ul><li>Journalen er skrevet</li><li>Rapporten til Dyrehelseportalen er klar til å kopieres inn</li><li>Fakturagrunnlaget er klart, samlet per kunde</li></ul></div>
+<ul><li>Journalen er skrevet</li><li>Rapporten til Dyrehelseportalen er klar til å kopieres inn</li><li>Fakturagrunnlaget er klart, samlet per kunde</li></ul>
+<p class="kommer">Direkte kobling til Dyrehelseportalen og Duett er under utvikling, og er planlagt klar i løpet av januar 2027. Til da kopierer du rapporten inn, og henter og leser inn filer for Duett.</p></div>
 <div class="brett"><img src="{{P}}bilder/fakturering.webp" width="1040" height="610" loading="lazy" alt="Fakturering i viavet på PC: sum for perioden, knappen Last ned ordrefil og én rad per kunde. Oppdiktede data."></div>
 </li>
 </ol>
@@ -350,9 +351,9 @@ veiledning = """
 <tbody>
 <tr><th scope="row">Uten dekning</th><td>Ja. Du registrerer som vanlig, og alt sendes når du får dekning igjen.</td></tr>
 <tr><th scope="row">Dobbeltføring</th><td>Nei. Én registrering gir journal, rapport og fakturagrunnlag.</td></tr>
-<tr><th scope="row">Dyrehelseportalen</th><td>Rapporten kopieres inn med ett trykk. Direkte sending finnes ikke ennå.</td></tr>
+<tr><th scope="row">Dyrehelseportalen</th><td>Rapporten kopieres inn med ett trykk. Direkte kobling er under utvikling og ventes klar i løpet av januar 2027.</td></tr>
 <tr><th scope="row">Mange dyr</th><td>Ja, med resultat per dyr, med eller uten øremerker.</td></tr>
-<tr><th scope="row">Regnskap</th><td>Ordrefil for Duett. Regnskapsfører har egen bruker uten journaltilgang, uten kostnad.</td></tr>
+<tr><th scope="row">Regnskap</th><td>Kundeliste og ordrefil som filer fra og til Duett. Direkte kobling er under utvikling og planlagt klar i løpet av januar 2027. Regnskapsfører har egen bruker uten journaltilgang, uten kostnad.</td></tr>
 <tr><th scope="row">Pris</th><td>Lanseringspris {{LANS}} kr per veterinær per måned i to år, eks. mva. Ordinær pris er {{PRIS}} kr. Alle funksjoner er inkludert.</td></tr>
 <tr><th scope="row">Data ut</th><td>Full kopi og lesbart journalutdrag per kunde. Du laster ned selv, når som helst, uten kostnad.</td></tr>
 </tbody></table></div>
@@ -370,7 +371,7 @@ sammenlign = """
 <p class="ingress">En sammenligning for veterinærer i produksjonsdyrpraksis. Vi lager viavet, så les den med det i tankene. Opplysningene om Dyrejournal er hentet fra deres egne nettsider.</p>
 </div></section>
 <article class="artikkel"><div class="innhold smal">
-<div class="svar"><p>Dyrejournal er et bredt journalsystem for smådyr, produksjonsdyr og hest, med flere integrasjoner. viavet er laget bare for arbeidsdagen ute hos bonden, og koster omtrent halvparten for en veterinær som jobber alene. Trenger du klinikkfunksjoner eller direkte sending til Dyrehelseportalen i dag, passer Dyrejournal best.</p></div>
+<div class="svar"><p>Dyrejournal er et bredt journalsystem for smådyr, produksjonsdyr og hest, med flere integrasjoner. viavet er laget bare for arbeidsdagen ute hos bonden, og koster omtrent halvparten for en veterinær som jobber alene. Trenger du klinikkfunksjoner, passer Dyrejournal best. Direkte kobling til Dyrehelseportalen har Dyrejournal i dag, og i viavet er den under utvikling.</p></div>
 
 <h2>Side om side</h2>
 <div class="rull"><table>
@@ -380,8 +381,8 @@ sammenlign = """
 <tr><th scope="row">Pris for én veterinær</th><td>{{PRIS}} kr per måned. Lanseringspris {{LANS}} kr i to år</td><td>1 099 kr per måned</td></tr>
 <tr><th scope="row">Flere veterinærer</th><td>{{PRIS}} kr per veterinær</td><td>549 kr per påfølgende veterinær i samme foretak. Veterinærer med hvert sitt organisasjonsnummer regnes hver for seg</td></tr>
 <tr><th scope="row">Regnskapsfører eller assistent</th><td>0 kr</td><td>219 kr per måned</td></tr>
-<tr><th scope="row">Regnskapsprogram</th><td>Ordrefil for Duett, inkludert</td><td>Tripletex, Fiken, PowerOffice GO eller Duett for 219 kr per måned</td></tr>
-<tr><th scope="row">Dyrehelseportalen</th><td>Rapporten kopieres inn</td><td>Integrasjon er inkludert</td></tr>
+<tr><th scope="row">Regnskapsprogram</th><td>Filer fra og til Duett, inkludert. Direkte kobling til Duett er under utvikling og planlagt klar i løpet av januar 2027</td><td>Tripletex, Fiken, PowerOffice GO eller Duett for 219 kr per måned</td></tr>
+<tr><th scope="row">Dyrehelseportalen</th><td>Rapporten kopieres inn. Direkte kobling er under utvikling og ventes klar i løpet av januar 2027</td><td>Integrasjon er inkludert</td></tr>
 <tr><th scope="row">Timebestilling, SMS og lager</th><td>Nei</td><td>Ja</td></tr>
 <tr><th scope="row">KI-hjelp til journal</th><td>Ikke ennå</td><td>Ja. Tilkobling til KI-assistent koster 219 kr per måned</td></tr>
 <tr><th scope="row">Uten dekning</th><td>Ja</td><td>Ikke omtalt på nettsidene deres</td></tr>
@@ -686,8 +687,8 @@ Fakta (oppdatert {DATO_TEKST}):
 - Pris: ordinært {PRIS} kr per veterinær per måned eks. mva (8 268 kr for 12 måneder). Lanseringspris: {LANS} kr per måned i to år (4 134 kr for 12 måneder), deretter ordinær pris. Regnskapsfører har gratis bruker. 30 dager gratis prøveperiode uten kort.
 - Virker uten dekning. Åpnes i nettleseren på iPhone, Android, nettbrett, Mac og PC.
 - Journalene er kryptert, og bare veterinæren kan lese dem. Regnskapsføreren ser fakturagrunnlaget, ikke journalene.
-- Regnskap: ordrefil for Duett.
-- Dyrehelseportalen: rapporten kopieres inn. Direkte kobling finnes ikke ennå.
+- Regnskap: kundeliste og ordrefil som filer fra og til Duett. Direkte kobling er under utvikling, planlagt klar i løpet av januar 2027.
+- Dyrehelseportalen: rapporten kopieres inn. Direkte kobling er under utvikling, ventes klar i løpet av januar 2027.
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
 - Uttak av data: veterinæren laster ned full kopi og lesbart journalutdrag per kunde selv, når som helst, uten kostnad. Journaler skal etter forskrift om journal for dyrehelsepersonell oppbevares i ti år.
 - Har ikke: timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør.
