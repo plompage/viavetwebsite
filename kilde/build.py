@@ -7,7 +7,7 @@ from PIL import Image
 ROT = Path(__file__).parent
 UT = ROT / "site"
 BASE = "https://viavet.no/"
-EPOST = "post@viavet.no"
+EPOST = "kontakt@daltek.no"
 APP = "https://app.viavet.no/"
 DATO = "2026-12-16"
 DATO_TEKST = "16. desember 2026"
