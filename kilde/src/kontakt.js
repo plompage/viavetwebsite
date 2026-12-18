@@ -1,4 +1,4 @@
-/* Kontakt oss: meldingen sendes til viavet og vises på adminsiden under Henvendelser.
+/* Kontakt oss: meldingen sendes til Viavet og vises på adminsiden under Henvendelser.
    Når ikke sendingen fram, lages en ferdig utfylt e-post i stedet. Ingenting lagres i nettleseren. */
 (function () {
   var skjema = document.getElementById('kontakt-skjema');

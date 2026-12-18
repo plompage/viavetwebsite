@@ -1,6 +1,6 @@
-# viavet
+# Viavet
 
-> viavet er et norsk journalsystem for veterinærer i produksjonsdyrpraksis. Veterinæren registrerer dyr, diagnose, legemidler og tjenester på telefonen under gårdsbesøket. Når besøket er fullført, er journalen skrevet, rapporten til Dyrehelseportalen klar til å kopieres inn, og fakturagrunnlaget klart for regnskapet.
+> Viavet er et norsk journalsystem for veterinærer i produksjonsdyrpraksis. Veterinæren registrerer dyr, diagnose, legemidler og tjenester på telefonen under gårdsbesøket. Når besøket er fullført, er journalen skrevet, rapporten til Dyrehelseportalen klar til å kopieres inn, og fakturagrunnlaget klart for regnskapet.
 
 Fakta (oppdatert 16. desember 2026):
 
@@ -16,7 +16,7 @@ Fakta (oppdatert 16. desember 2026):
 
 ## Sider
 
-- [Forside og priser](https://viavet.no/): hva viavet gjør gjennom en arbeidsdag, pris og spørsmål og svar
+- [Forside og priser](https://viavet.no/): hva Viavet gjør gjennom en arbeidsdag, pris og spørsmål og svar
 - [Sikkerhet og dine data](https://viavet.no/sikkerhet/): hvem som kan se hva, nedlasting og sletting
 - [Velge journalsystem](https://viavet.no/journalsystem-produksjonsdyr/): krav fra Mattilsynet og sju spørsmål til leverandøren
 - [Verktøy](https://viavet.no/verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)

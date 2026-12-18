@@ -1,11 +1,11 @@
-/* Bli kunde: tre korte steg. Bestillingen sendes til viavet og vises på adminsiden.
+/* Bli kunde: tre korte steg. Bestillingen sendes til Viavet og vises på adminsiden.
    Når ikke sendingen fram, lages en ferdig utfylt e-post i stedet. Ingenting lagres i nettleseren. */
 (function () {
   var skjema = document.getElementById('kunde-skjema');
   if (!skjema) return;
   document.documentElement.classList.add('js');
 
-  // Mottaket er funksjonen ny_bestilling i databasen til viavet. Nøkkelen er den åpne nøkkelen som også står i appen:
+  // Mottaket er funksjonen ny_bestilling i databasen til Viavet. Nøkkelen er den åpne nøkkelen som også står i appen:
   // den kan bare legge inn en bestilling, ikke lese eller endre noe.
   // Bare de ekte adressene sender til den ekte databasen. Alle andre adresser, og ?test=1, sender til testdatabasen.
   var EKTE_ADRESSER = ['viavet.no', 'www.viavet.no', 'plompage.github.io'];
@@ -47,9 +47,9 @@
     });
     var note = document.getElementById('kunde-note');
     if (!s.regnskap) note.textContent = '';
-    else if (s.regnskap === 'Duett') note.textContent = 'viavet lager ordrefil som leses rett inn i Duett.';
+    else if (s.regnskap === 'Duett') note.textContent = 'Viavet lager ordrefil som leses rett inn i Duett.';
     else if (s.regnskap === 'Vet ikke') note.textContent = 'Regnskapsføreren får egen bruker og ser fakturagrunnlaget der, uten kostnad.';
-    else note.textContent = 'viavet lager ordrefil for Duett. Med ' + s.regnskap + ' ser regnskapsføreren fakturagrunnlaget med sin egen bruker, uten kostnad.';
+    else note.textContent = 'Viavet lager ordrefil for Duett. Med ' + s.regnskap + ' ser regnskapsføreren fakturagrunnlaget med sin egen bruker, uten kostnad.';
   }
 
   function vis(i, flyttFokus) {
@@ -93,7 +93,7 @@
 
   function melding(s) {
     function l(navn, verdi) { return navn + ': ' + (verdi || 'ikke oppgitt'); }
-    return ['Hei,', '', 'Jeg vil prøve viavet i 30 dager.', '',
+    return ['Hei,', '', 'Jeg vil prøve Viavet i 30 dager.', '',
       l('Navn', s.navn), l('E-post', s.epost), l('Mobil', s.mobil), l('Praksis', s.praksis), '',
       l('Dyr', s.dyr), l('Vaktlag', s.vaktlag), l('Regnskap', s.regnskap), l('Kundeliste', s.kundeliste), '',
       'Sendt fra viavet.no/bli-kunde'].join('\n');
