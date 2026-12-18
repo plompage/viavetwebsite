@@ -12,7 +12,6 @@ Fakta (oppdatert 16. desember 2026):
 - Dyrehelseportalen: rapporten kopieres inn. Direkte kobling er under utvikling, ventes klar i løpet av januar 2027.
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
 - Uttak av data: veterinæren laster ned full kopi og lesbart journalutdrag per kunde selv, når som helst, uten kostnad. Journaler skal etter forskrift om journal for dyrehelsepersonell oppbevares i ti år.
-- Har ikke: timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør.
 - Leverandør: Daltek AS, Follebu i Gausdal. Kontakt: kontaktskjemaet på https://viavet.no/kontakt/
 
 ## Sider

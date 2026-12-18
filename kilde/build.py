@@ -230,7 +230,7 @@ forside = """
 <section class="flate"><div class="innhold to">
 <div class="bilde"><img src="{{P}}bilder/ku.webp" width="800" height="1000" loading="lazy" alt="Rødbrun ku med bjelle på skogsbeite."></div>
 <div><h2>Laget bare for produksjonsdyrpraksis</h2>
-<p>viavet er laget for veterinærer som kjører fra gård til gård. Her er det ingen timebok, lagerstyring eller andre klinikkfunksjoner du må lete deg forbi.</p>
+<p>viavet er laget for veterinærer som kjører fra gård til gård. Skjermbildene, malene og rapportene er bygget rundt gårdsbesøket.</p>
 <p>viavet er utviklet i Gausdal, sammen med en produksjonsdyrveterinær i Gudbrandsdalen. Appen har vært i daglig bruk i praksisen siden november 2026, og de fleste endringene bygger på erfaringene hennes fra gårdsbesøk.</p>
 <p>Har du et spørsmål, finner en feil eller savner noe, kan du sende oss en melding fra appen.</p></div>
 </div></section>
@@ -358,11 +358,10 @@ veiledning = """
 <tr><th scope="row">Pris</th><td>Lanseringspris {{LANS}} kr per veterinær per måned i to år, eks. mva. Ordinær pris er {{PRIS}} kr. Alle funksjoner er inkludert.</td></tr>
 <tr><th scope="row">Data ut</th><td>Full kopi og lesbart journalutdrag per kunde. Du laster ned selv, når som helst, uten kostnad.</td></tr>
 </tbody></table></div>
-<p>Trenger du timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør for smådyr, er viavet ikke riktig valg. Da bør du se på et klinikksystem.SAMMENLIGN_LENKE</p>
 <p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
 <p class="oppdatert">Sist oppdatert {{DATO}}. Regelverket kan endre seg. Kontroller alltid mot Mattilsynets egne sider.</p>
 </div></article>
-""".replace("SAMMENLIGN_LENKE", ' Se også <a href="{{P}}viavet-eller-dyrejournal/">viavet eller Dyrejournal</a>.' if SAMMENLIGNING else "")
+"""
 
 # ---------- Sammenligning ----------
 sammenlign = """
@@ -693,7 +692,6 @@ Fakta (oppdatert {DATO_TEKST}):
 - Dyrehelseportalen: rapporten kopieres inn. Direkte kobling er under utvikling, ventes klar i løpet av januar 2027.
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
 - Uttak av data: veterinæren laster ned full kopi og lesbart journalutdrag per kunde selv, når som helst, uten kostnad. Journaler skal etter forskrift om journal for dyrehelsepersonell oppbevares i ti år.
-- Har ikke: timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør.
 - Leverandør: Daltek AS, Follebu i Gausdal. Kontakt: kontaktskjemaet på {BASE}kontakt/
 
 ## Sider
