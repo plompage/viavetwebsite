@@ -20,6 +20,5 @@ Fakta (oppdatert 16. desember 2026):
 - [Forside og priser](https://viavet.no/): hva viavet gjør gjennom en arbeidsdag, pris og spørsmål og svar
 - [Sikkerhet og dine data](https://viavet.no/sikkerhet/): hvem som kan se hva, nedlasting og sletting
 - [Velge journalsystem](https://viavet.no/journalsystem-produksjonsdyr/): krav fra Mattilsynet og sju spørsmål til leverandøren
-- [viavet eller Dyrejournal](https://viavet.no/viavet-eller-dyrejournal/): pris og funksjoner side om side
 - [Verktøy](https://viavet.no/verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)
 - [Bli kunde](https://viavet.no/bli-kunde/): be om 30 dager gratis prøvetilgang på tre korte steg

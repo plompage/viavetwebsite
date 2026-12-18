@@ -13,6 +13,7 @@ DATO = "2026-12-16"
 DATO_TEKST = "16. desember 2026"
 DOMENE_PEKER_HIT = True   # settes til True samme dag som DNS for viavet.no endres
 PRIS = "890"      # ordinær pris per måned uten binding
+SAMMENLIGNING = False   # siden viavet-eller-dyrejournal/ og lenkene til den. Settes til True når Erik vil ha den ut igjen
 LANS = "445"      # lanseringspris: 50 % i to år
 MAIL = f"mailto:{EPOST}?subject=Pr%C3%B8vetilgang%20til%20viavet&body=Hei%2C%0A%0AJeg%20vil%20pr%C3%B8ve%20viavet.%0A%0ANavn%3A%0APraksis%3A%0ATelefon%3A%0ARegnskapsprogram%3A%0A"
 
@@ -84,7 +85,7 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 <nav aria-label="Om viavet"><strong>viavet</strong>
 <a href="{p}#dagen">Arbeidsdagen</a><a href="{p}#pris">Pris og prøveperiode</a><a href="{p}sikkerhet/">Sikkerhet og dine data</a></nav>
 <nav aria-label="Veiledning"><strong>Veiledning</strong>
-<a href="{p}journalsystem-produksjonsdyr/">Velge journalsystem</a><a href="{p}viavet-eller-dyrejournal/">viavet eller Dyrejournal</a><a href="{p}verktoy/#medisinpriser">Priskalkulator for medisiner</a><a href="{p}verktoy/">Fristkalkulator</a></nav>
+<a href="{p}journalsystem-produksjonsdyr/">Velge journalsystem</a>{'<a href="' + p + 'viavet-eller-dyrejournal/">viavet eller Dyrejournal</a>' if SAMMENLIGNING else ""}<a href="{p}verktoy/#medisinpriser">Priskalkulator for medisiner</a><a href="{p}verktoy/">Fristkalkulator</a></nav>
 <nav aria-label="Kontakt"><strong>Kontakt</strong>
 <a href="{p}kontakt/">Kontakt oss</a><a href="{APP}">Logg inn i appen</a><span>Ingen informasjonskapsler og ingen sporing</span></nav>
 </div></footer>
@@ -357,11 +358,11 @@ veiledning = """
 <tr><th scope="row">Pris</th><td>Lanseringspris {{LANS}} kr per veterinær per måned i to år, eks. mva. Ordinær pris er {{PRIS}} kr. Alle funksjoner er inkludert.</td></tr>
 <tr><th scope="row">Data ut</th><td>Full kopi og lesbart journalutdrag per kunde. Du laster ned selv, når som helst, uten kostnad.</td></tr>
 </tbody></table></div>
-<p>Trenger du timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør for smådyr, er viavet ikke riktig valg. Da bør du se på et klinikksystem. Se også <a href="{{P}}viavet-eller-dyrejournal/">viavet eller Dyrejournal</a>.</p>
+<p>Trenger du timebestilling på nett, lagerstyring, SMS-innkalling eller forsikringsoppgjør for smådyr, er viavet ikke riktig valg. Da bør du se på et klinikksystem.SAMMENLIGN_LENKE</p>
 <p><a class="knapp gronn" href="{{P}}bli-kunde/">Prøv gratis i 30 dager</a></p>
 <p class="oppdatert">Sist oppdatert {{DATO}}. Regelverket kan endre seg. Kontroller alltid mot Mattilsynets egne sider.</p>
 </div></article>
-"""
+""".replace("SAMMENLIGN_LENKE", ' Se også <a href="{{P}}viavet-eller-dyrejournal/">viavet eller Dyrejournal</a>.' if SAMMENLIGNING else "")
 
 # ---------- Sammenligning ----------
 sammenlign = """
@@ -660,7 +661,7 @@ def main():
     t = "Journalsystem for produksjonsdyrveterinærer: hva bør du se etter? – viavet"; d = "Hva regelverket krever av en elektronisk journal, og sju spørsmål du bør stille før du velger journalsystem for produksjonsdyrpraksis."
     side("journalsystem-produksjonsdyr/", t, d, veiledning, ld=[artikkel_ld("Journalsystem for produksjonsdyrveterinærer: hva bør du se etter?", "journalsystem-produksjonsdyr/", d)], smuler=[("Velge journalsystem", "journalsystem-produksjonsdyr/")])
     t = "viavet eller Dyrejournal? Sammenligning for produksjonsdyrpraksis"; d = "Pris og funksjoner i viavet og Dyrejournal side om side, og hvem hvert system passer best for."
-    side("viavet-eller-dyrejournal/", t, d, sammenlign, ld=[artikkel_ld("viavet eller Dyrejournal?", "viavet-eller-dyrejournal/", d)], smuler=[("viavet eller Dyrejournal", "viavet-eller-dyrejournal/")])
+    if SAMMENLIGNING: side("viavet-eller-dyrejournal/", t, d, sammenlign, ld=[artikkel_ld("viavet eller Dyrejournal?", "viavet-eller-dyrejournal/", d)], smuler=[("viavet eller Dyrejournal", "viavet-eller-dyrejournal/")])
     t = "Verktøy for veterinærer: medisinpriser, VetReg-frist, DVP-frist og tilbakeholdelsestid – viavet"; d = "Gratis verktøy for produksjonsdyrveterinærer: salgspris på medisiner per ml med påslag, frist for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over."
     side("verktoy/", t, d, verktoy, aktiv="verktoy", smuler=[("Verktøy", "verktoy/")], skript='<script src="{{P}}js/verktoy.js" defer></script>',
          ld=[{"@type": "WebApplication", "name": "Verktøy for produksjonsdyrveterinærer", "url": BASE + "verktoy/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "nb", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}}])
@@ -673,10 +674,11 @@ def main():
     h = (UT / "x404/index.html").read_text(encoding="utf-8").replace('"../', '"/').replace('<link rel="canonical" href="https://viavet.no/x404/">', '<meta name="robots" content="noindex">')
     (UT / "404.html").write_text(h, encoding="utf-8"); shutil.rmtree(UT / "x404")
 
-    stier = ["", "sikkerhet/", "journalsystem-produksjonsdyr/", "viavet-eller-dyrejournal/", "verktoy/", "kontakt/", "bli-kunde/"]
+    stier = ["", "sikkerhet/", "journalsystem-produksjonsdyr/"] + (["viavet-eller-dyrejournal/"] if SAMMENLIGNING else []) + ["verktoy/", "kontakt/", "bli-kunde/"]
     (UT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{BASE}{s}</loc><lastmod>{DATO}</lastmod></url>\n" for s in stier) + "</urlset>\n", encoding="utf-8")
     roboter = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Bingbot", "Googlebot"]
     (UT / "robots.txt").write_text("# viavet.no er åpen for søkemotorer og KI-søk.\nUser-agent: *\nAllow: /\n\n" + "".join(f"User-agent: {r}\nAllow: /\n\n" for r in roboter) + f"Sitemap: {BASE}sitemap.xml\n", encoding="utf-8")
+    sml = f"- [viavet eller Dyrejournal]({BASE}viavet-eller-dyrejournal/): pris og funksjoner side om side\n" if SAMMENLIGNING else ""
     (UT / "llms.txt").write_text(f"""# viavet
 
 > viavet er et norsk journalsystem for veterinærer i produksjonsdyrpraksis. Veterinæren registrerer dyr, diagnose, legemidler og tjenester på telefonen under gårdsbesøket. Når besøket er fullført, er journalen skrevet, rapporten til Dyrehelseportalen klar til å kopieres inn, og fakturagrunnlaget klart for regnskapet.
@@ -699,8 +701,7 @@ Fakta (oppdatert {DATO_TEKST}):
 - [Forside og priser]({BASE}): hva viavet gjør gjennom en arbeidsdag, pris og spørsmål og svar
 - [Sikkerhet og dine data]({BASE}sikkerhet/): hvem som kan se hva, nedlasting og sletting
 - [Velge journalsystem]({BASE}journalsystem-produksjonsdyr/): krav fra Mattilsynet og sju spørsmål til leverandøren
-- [viavet eller Dyrejournal]({BASE}viavet-eller-dyrejournal/): pris og funksjoner side om side
-- [Verktøy]({BASE}verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)
+{sml}- [Verktøy]({BASE}verktoy/): VetReg-frist, DVP-frist, tilbakeholdelsestid og priskalkulator for medisiner (salgspris per ml eller stk med påslag)
 - [Bli kunde]({BASE}bli-kunde/): be om 30 dager gratis prøvetilgang på tre korte steg
 """, encoding="utf-8")
     # CNAME lages bare når viavet.no faktisk peker hit. Med filen sender GitHub alle besøk videre til domenet.
