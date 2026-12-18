@@ -11,7 +11,7 @@ EPOST = "kontakt@daltek.no"
 APP = "https://app.viavet.no/"
 DATO = "2026-12-16"
 DATO_TEKST = "16. desember 2026"
-DOMENE_PEKER_HIT = False   # settes til True samme dag som DNS for viavet.no endres
+DOMENE_PEKER_HIT = True   # settes til True samme dag som DNS for viavet.no endres
 PRIS = "890"      # ordinær pris per måned uten binding
 LANS = "445"      # lanseringspris: 50 % i to år
 MAIL = f"mailto:{EPOST}?subject=Pr%C3%B8vetilgang%20til%20ViaVet&body=Hei%2C%0A%0AJeg%20vil%20pr%C3%B8ve%20ViaVet.%0A%0ANavn%3A%0APraksis%3A%0ATelefon%3A%0ARegnskapsprogram%3A%0A"
