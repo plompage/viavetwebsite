@@ -21,7 +21,7 @@ LOGO = '<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path
 
 ORG = {"@type": "Organization", "@id": BASE + "#org", "name": "Viavet", "url": BASE,
        "logo": BASE + "bilder/ikon-512.png", 
-       "parentOrganization": {"@type": "Organization", "name": "Daltek AS"},
+       "parentOrganization": {"@type": "Organization", "name": "Daltek AS", "identifier": "939145044", "address": {"@type": "PostalAddress", "streetAddress": "Øverbygdsvegen 1020", "postalCode": "2656", "addressLocality": "Follebu", "addressCountry": "NO"}},
        "address": {"@type": "PostalAddress", "addressLocality": "Follebu", "addressRegion": "Innlandet", "addressCountry": "NO"}}
 
 
@@ -81,7 +81,7 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 </main>
 <footer class="bunn"><div class="innhold">
 <div><a class="logo" href="{p}">{LOGO}viavet</a>
-<p>Journalsystem for produksjonsdyrveterinærer. Utviklet og levert av Daltek AS (under stiftelse), Follebu i Gausdal.</p></div>
+<p>Journalsystem for produksjonsdyrveterinærer. Utviklet og levert av Daltek AS, org.nr. 939&nbsp;145&nbsp;044, Øverbygdsvegen 1020, 2656 Follebu.</p></div>
 <nav aria-label="Om Viavet"><strong>Viavet</strong>
 <a href="{p}#dagen">Arbeidsdagen</a><a href="{p}#pris">Pris og prøveperiode</a><a href="{p}sikkerhet/">Sikkerhet og dine data</a></nav>
 <nav aria-label="Veiledning"><strong>Veiledning</strong>
@@ -692,7 +692,7 @@ Fakta (oppdatert {DATO_TEKST}):
 - Dyrehelseportalen: rapporten kopieres inn. Direkte kobling er under utvikling, ventes klar i løpet av januar 2027.
 - Også med: DVP-besøk og avtaler, semin for Geno, vakt og vaktlag, lønnsberegning.
 - Uttak av data: veterinæren laster ned full kopi og lesbart journalutdrag per kunde selv, når som helst, uten kostnad. Journaler skal etter forskrift om journal for dyrehelsepersonell oppbevares i ti år.
-- Leverandør: Daltek AS, Follebu i Gausdal. Kontakt: kontaktskjemaet på {BASE}kontakt/
+- Leverandør: Daltek AS, org.nr. 939 145 044, Øverbygdsvegen 1020, 2656 Follebu. Kontakt: kontaktskjemaet på {BASE}kontakt/
 
 ## Sider
 
