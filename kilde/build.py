@@ -493,7 +493,7 @@ kontakt = """
 <div class="lese" aria-hidden="true"><label for="kt-kontroll">La dette feltet stå tomt</label><input id="kt-kontroll" name="kontrollfelt" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="videre"><button class="knapp" type="submit" id="kt-send">Send meldingen</button></div>
 <p id="kt-sendfeil" class="sendfeil" role="alert" hidden></p>
-<p class="trygg">Meldingen lagres i Sverige. Vi bruker opplysningene bare til å svare deg.</p>
+<p class="trygg">Vi bruker opplysningene bare til å svare deg.</p>
 </form>
 
 <div id="kt-ferdig" class="ferdig" hidden>
@@ -555,7 +555,7 @@ blikunde = """
 <div class="lese" aria-hidden="true"><label for="k-kontroll">La dette feltet stå tomt</label><input id="k-kontroll" name="kontrollfelt" type="text" tabindex="-1" autocomplete="off"></div>
 <div class="videre"><button class="knapp" type="submit" id="kunde-send">Send og få invitasjon</button><button class="tilbake" type="button">Tilbake</button></div>
 <p id="kunde-sendfeil" class="sendfeil" role="alert" hidden></p>
-<p class="trygg">Du betaler ingenting nå, og ingenting trekkes automatisk. Svarene sendes til Viavet og lagres i Sverige. Vi bruker dem til å sette opp tilgangen din og svare deg, ikke til noe annet.</p>
+<p class="trygg">Du betaler ingenting nå, og ingenting trekkes automatisk. Vi bruker svarene til å sette opp tilgangen din og svare deg, ikke til noe annet.</p>
 </div>
 </form>
 
