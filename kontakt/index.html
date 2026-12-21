@@ -46,9 +46,9 @@
 <article class="artikkel"><div class="innhold smal">
 <noscript><div class="svar"><p>Skjemaet trenger JavaScript. Slå på JavaScript i nettleseren for å sende meldingen.</p></div></noscript>
 <form id="kontakt-skjema" novalidate>
-<fieldset class="sporsmal" style="margin-top:0"><legend>Hva gjelder det?</legend>
-<div class="valgrad"><label><input type="radio" name="tema" value="Spørsmål om Viavet" data-kode="Viavet"><span>Spørsmål om Viavet</span></label><label><input type="radio" name="tema" value="Pris og avtale" data-kode="pris"><span>Pris og avtale</span></label><label><input type="radio" name="tema" value="Personvern og data" data-kode="personvern"><span>Personvern og data</span></label><label><input type="radio" name="tema" value="Hjelp med appen" data-kode="hjelp"><span>Hjelp med appen</span></label><label><input type="radio" name="tema" value="Samarbeid" data-kode="samarbeid"><span>Samarbeid</span></label><label><input type="radio" name="tema" value="Annet" data-kode="annet"><span>Annet</span></label></div>
-<p class="feil" id="kt-tema-feil" role="alert"></p></fieldset>
+<div class="tekstfelt" style="margin-top:0"><label for="kt-tema">Hva gjelder det?</label>
+<select id="kt-tema" name="tema" aria-describedby="kt-tema-feil"><option value="">Velg</option><option value="Spørsmål om Viavet" data-kode="viavet">Spørsmål om Viavet</option><option value="Pris og avtale" data-kode="pris">Pris og avtale</option><option value="Personvern og data" data-kode="personvern">Personvern og data</option><option value="Hjelp med appen" data-kode="hjelp">Hjelp med appen</option><option value="Samarbeid" data-kode="samarbeid">Samarbeid</option><option value="Annet" data-kode="annet">Annet</option></select>
+<p class="feil" id="kt-tema-feil" role="alert"></p></div>
 <div class="tekstfelt"><label for="kt-navn">Navn</label>
 <input id="kt-navn" name="navn" type="text" autocomplete="name" autocapitalize="words" aria-describedby="kt-navn-feil">
 <p class="feil" id="kt-navn-feil" role="alert"></p></div>
@@ -57,8 +57,6 @@
 <p class="feil" id="kt-epost-feil" role="alert"></p></div>
 <div class="tekstfelt"><label for="kt-telefon">Telefon <small>(valgfritt)</small></label>
 <input id="kt-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel"></div>
-<div class="tekstfelt"><label for="kt-praksis">Praksis eller foretak <small>(valgfritt)</small></label>
-<input id="kt-praksis" name="praksis" type="text" autocomplete="organization"></div>
 <div class="tekstfelt"><label for="kt-melding">Melding</label>
 <textarea id="kt-melding" name="melding" rows="7" maxlength="4000" aria-describedby="kt-melding-feil"></textarea>
 <p class="feil" id="kt-melding-feil" role="alert"></p></div>

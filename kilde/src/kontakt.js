@@ -15,15 +15,15 @@
     : { adresse: 'https://tqevdxcoiotqxascdbxj.supabase.co', nokkel: 'sb_publishable_j1oPE5y9maDECOlNxyPxyg_RNAm9fJ_' };
 
   function felt(id) { return document.getElementById(id).value.trim(); }
-  function tema() { var v = skjema.querySelector('input[name="tema"]:checked'); return v ? v.value : ''; }
+  function tema() { return document.getElementById('kt-tema').value; }
   function svar() {
     return { tema: tema(), navn: felt('kt-navn'), epost: felt('kt-epost'), telefon: felt('kt-telefon'),
-      praksis: felt('kt-praksis'), melding: document.getElementById('kt-melding').value.trim() };
+      praksis: '', melding: document.getElementById('kt-melding').value.trim() };
   }
 
   // Lenker kan velge tema på forhånd, for eksempel kontakt/?tema=personvern
   var valgt = (location.search.match(/[?&]tema=([a-z]+)/) || [])[1];
-  if (valgt) { var r = skjema.querySelector('input[data-kode="' + valgt + '"]'); if (r) r.checked = true; }
+  if (valgt) { var r = skjema.querySelector('option[data-kode="' + valgt + '"]'); if (r) r.selected = true; }
 
   function settFeil(id, tekst) {
     document.getElementById(id + '-feil').textContent = tekst;
@@ -45,8 +45,7 @@
     var forste = null;
     Object.keys(sjekk).forEach(function (id) { if (!sjekk[id]() && !forste) forste = id; });
     if (forste) {
-      var el = forste === 'kt-tema' ? skjema.querySelector('input[name="tema"]') : document.getElementById(forste);
-      el.focus();
+      document.getElementById(forste).focus();
     }
     return !forste;
   }
