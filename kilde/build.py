@@ -14,6 +14,11 @@ DATO_TEKST = "16. desember 2026"
 DOMENE_PEKER_HIT = True   # settes til True samme dag som DNS for viavet.no endres
 PRIS = "890"      # ordinær pris per måned uten binding
 SAMMENLIGNING = False   # siden viavet-eller-dyrejournal/ og lenkene til den. Settes til True når Erik vil ha den ut igjen
+def merke(fil):
+    """Kort merke av innholdet i en fil under src/. Endres filen, endres adressen, og nettleseren henter den på nytt."""
+    import hashlib
+    return hashlib.md5((ROT / "src" / fil).read_bytes()).hexdigest()[:8]
+
 LANS = "445"      # lanseringspris: 50 % i to år
 MAIL = f"mailto:{EPOST}?subject=Pr%C3%B8vetilgang%20til%20viavet&body=Hei%2C%0A%0AJeg%20vil%20pr%C3%B8ve%20viavet.%0A%0ANavn%3A%0APraksis%3A%0ATelefon%3A%0ARegnskapsprogram%3A%0A"
 
@@ -58,7 +63,7 @@ def side(sti, tittel, besk, kropp, ld=None, aktiv="", smuler=None, skript=""):
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}bilder/ikon-180.png">
 <link rel="preload" href="{p}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{p}css/site.css">
+<link rel="stylesheet" href="{p}css/site.css?v={merke("site.css")}">
 <script type="application/ld+json">{graf}</script>
 </head>
 <body>
@@ -652,7 +657,7 @@ def main():
     side("", "Viavet – journalsystem for produksjonsdyrveterinærer",
          "Journalsystem for produksjonsdyrveterinærer. Du registrerer på telefonen under besøket, og Viavet lager journal, rapport til Dyrehelseportalen og fakturagrunnlag. 30 dager gratis.",
          forside, ld=[{"@type": "WebSite", "@id": BASE + "#nettsted", "url": BASE, "name": "Viavet", "inLanguage": "nb", "publisher": {"@id": BASE + "#org"}}, app_ld, faq_ld],
-         skript='<script src="{{P}}js/site.js" defer></script>')
+         skript='<script src="{{P}}js/site.js?v=' + merke("site.js") + '" defer></script>')
     t = "Sikkerhet og dine data – Viavet"; d = "Journalene i Viavet er kryptert, og bare du kan lese dem. Du eier dataene og kan laste ned alt, også etter prøveperioden. Her står hvem som kan se hva."
     side("sikkerhet/", t, d, sikkerhet, aktiv="sikkerhet", smuler=[("Sikkerhet og dine data", "sikkerhet/")])
     t = "Journalsystem for produksjonsdyrveterinærer: hva bør du se etter? – Viavet"; d = "Hva regelverket krever av en elektronisk journal, og sju spørsmål du bør stille før du velger journalsystem for produksjonsdyrpraksis."
@@ -660,12 +665,12 @@ def main():
     t = "Viavet eller Dyrejournal? Sammenligning for produksjonsdyrpraksis"; d = "Pris og funksjoner i Viavet og Dyrejournal side om side, og hvem hvert system passer best for."
     if SAMMENLIGNING: side("viavet-eller-dyrejournal/", t, d, sammenlign, ld=[artikkel_ld("Viavet eller Dyrejournal?", "viavet-eller-dyrejournal/", d)], smuler=[("Viavet eller Dyrejournal", "viavet-eller-dyrejournal/")])
     t = "Verktøy for veterinærer: medisinpriser, VetReg-frist, DVP-frist og tilbakeholdelsestid – Viavet"; d = "Gratis verktøy for produksjonsdyrveterinærer: salgspris på medisiner per ml med påslag, frist for rapportering til VetReg, neste DVP-besøk og når tilbakeholdelsestiden er over."
-    side("verktoy/", t, d, verktoy, aktiv="verktoy", smuler=[("Verktøy", "verktoy/")], skript='<script src="{{P}}js/verktoy.js" defer></script>',
+    side("verktoy/", t, d, verktoy, aktiv="verktoy", smuler=[("Verktøy", "verktoy/")], skript='<script src="{{P}}js/verktoy.js?v=' + merke("verktoy.js") + '" defer></script>',
          ld=[{"@type": "WebApplication", "name": "Verktøy for produksjonsdyrveterinærer", "url": BASE + "verktoy/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "nb", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}}])
     t = "Kontakt oss – Viavet"; d = "Send en melding til Viavet om pris, avtale, personvern eller hjelp med appen. Vi svarer på e-post."
-    side("kontakt/", t, d, kontakt, smuler=[("Kontakt oss", "kontakt/")], skript='<script src="{{P}}js/kontakt.js" defer></script>')
+    side("kontakt/", t, d, kontakt, smuler=[("Kontakt oss", "kontakt/")], skript='<script src="{{P}}js/kontakt.js?v=' + merke("kontakt.js") + '" defer></script>')
     t = "Bli kunde: prøv Viavet gratis i 30 dager"; d = "Prøv Viavet gratis i 30 dager med alle funksjoner. Du trenger ikke oppgi betalingskort. Vi svarer med en invitasjon og hjelper deg med kundelisten."
-    side("bli-kunde/", t, d, blikunde, aktiv="kunde", smuler=[("Bli kunde", "bli-kunde/")], skript='<script src="{{P}}js/bli-kunde.js" defer></script>')
+    side("bli-kunde/", t, d, blikunde, aktiv="kunde", smuler=[("Bli kunde", "bli-kunde/")], skript='<script src="{{P}}js/bli-kunde.js?v=' + merke("bli-kunde.js") + '" defer></script>')
     # 404 med absolutte stier (GitHub Pages viser den fra alle adresser)
     side("x404/", "Siden finnes ikke – Viavet", "Siden finnes ikke.", feil)
     h = (UT / "x404/index.html").read_text(encoding="utf-8").replace('"../', '"/').replace('<link rel="canonical" href="https://viavet.no/x404/">', '<meta name="robots" content="noindex">')
